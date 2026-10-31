@@ -1,0 +1,37 @@
+/* Pippa Design System v2 · top-bar. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-topbar{container-type:inline-size;position:relative;z-index:var(--z-sticky);color:var(--color-text-primary)}
+.pp-topbar--sticky{position:sticky;top:0}
+.pp-topbar--solid{background:var(--color-surface-default);border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-topbar--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border-bottom:var(--stroke-hairline) solid var(--color-border-glass)}
+.pp-topbar--transparent{background:transparent}
+.pp-topbar--floating{margin:var(--space-3);border-radius:var(--radius-full);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}
+.pp-topbar--floating.pp-topbar--solid{border-color:var(--color-border-subtle);box-shadow:var(--shadow-sm)}
+.pp-topbar__row{display:flex;align-items:center;gap:var(--space-2);min-height:56px;padding:var(--space-2) var(--space-3)}
+.pp-topbar--desktop .pp-topbar__row{min-height:64px;padding:var(--space-2) var(--space-6);gap:var(--space-6)}
+.pp-topbar--floating .pp-topbar__row{min-height:56px;padding:6px 6px 6px var(--space-5)}
+.pp-topbar__lead,.pp-topbar__actions{display:flex;align-items:center;gap:var(--space-1);flex:none}
+.pp-topbar__actions{margin-left:auto}
+.pp-topbar__title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em}
+.pp-topbar__title small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--color-text-tertiary)}
+.pp-topbar--large .pp-topbar__title{visibility:hidden}
+.pp-topbar__large{padding:var(--space-1) var(--space-5) var(--space-4);font-family:var(--font-display);font-size:28px;line-height:34px;font-weight:400;letter-spacing:-0.01em}
+.pp-topbar__large small{display:block;font-family:var(--font-text);font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+.pp-topbar__brand{font-family:var(--font-display);font-size:24px;line-height:28px;font-weight:400;letter-spacing:-0.02em;color:var(--color-text-primary);text-decoration:none;flex:none}
+.pp-topbar__nav{display:flex;align-items:center;gap:var(--space-1);flex:1;min-width:0}
+.pp-navlink{display:inline-flex;align-items:center;gap:var(--space-2);height:36px;padding:0 var(--space-4);border-radius:var(--radius-full);color:var(--color-text-secondary);font-size:14px;line-height:20px;text-decoration:none;white-space:nowrap;border:0;background:none;cursor:pointer;font-family:var(--font-text)}
+.pp-navlink:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
+.pp-navlink[aria-current="page"]{background:var(--color-current-bg);color:var(--color-current-fg);font-weight:500}
+.pp-navlink:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-topbar__search{width:240px;flex:none}
+.pp-topbar__menu{display:none}
+.pp-avatar{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-surface-accent);color:var(--color-text-primary);font-size:13px;font-weight:500;flex:none;border:0}
+@container (max-width: 760px){
+  .pp-topbar--desktop .pp-topbar__nav,.pp-topbar--desktop .pp-topbar__search{display:none}
+  .pp-topbar--desktop .pp-topbar__menu{display:inline-flex}
+  .pp-topbar--desktop .pp-topbar__row{padding:var(--space-2) var(--space-4);justify-content:space-between}
+}
+/* TopBar large: title and actions share the first row (no empty bar above the title) */
+.pp-topbar--large{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.pp-topbar--large .pp-topbar__row{grid-column:2;grid-row:1;min-height:0;padding:var(--space-3) var(--space-3) 0 0}
+.pp-topbar--large .pp-topbar__title{display:none}
+.pp-topbar--large .pp-topbar__large{grid-column:1;grid-row:1;min-width:0;padding:var(--space-4) var(--space-2) var(--space-4) var(--space-5)}

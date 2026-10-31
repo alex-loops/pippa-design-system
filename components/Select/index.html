@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · Select</title>
+<link rel="stylesheet" href="../../css/pippa.css">
+<style>
+/* Demo page layout only (section labels, frames, sample imagery). Not part of the component. */
+body{margin:0;padding:24px;background:var(--color-bg-canvas)}
+.sec{margin:0 0 28px}.sec:last-child{margin-bottom:0}
+.lbl{font:500 12px/16px var(--font-text);color:var(--color-text-tertiary);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tagx{font:600 10px/14px var(--font-text);padding:1px 7px;border-radius:999px;background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.tagx.add{background:var(--color-selection-bg);color:var(--color-selection-fg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.cell{display:grid;gap:6px;justify-items:start;padding:4px}
+.cap{font:12px/16px var(--font-text);color:var(--color-text-tertiary)}
+.dark{background:var(--color-bg-canvas);border-radius:var(--radius-xl);padding:20px;background-image:radial-gradient(rgba(127,127,110,.18) 1px,transparent 1.2px);background-size:8px 8px}
+.img{border-radius:var(--radius-xl);padding:24px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 50% at 82% 18%,rgba(217,202,186,.85),transparent 72%),radial-gradient(38% 34% at 70% 26%,rgba(179,157,132,.28),transparent 70%),radial-gradient(60% 55% at 8% 88%,var(--palette-spectral-mint),transparent 70%),radial-gradient(50% 50% at 85% 80%,var(--palette-spectral-peach),transparent 70%),radial-gradient(60% 50% at 30% 15%,var(--palette-spectral-violet),transparent 70%),var(--palette-mist-100)}
+.img::before{content:"";position:absolute;z-index:-1;width:42%;height:46%;right:6%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(81,75,60,.16),rgba(81,75,60,0));filter:blur(18px)}
+.img.dk{background-color:var(--color-bg-canvas);background-image:radial-gradient(40% 35% at 30% 25%,rgba(243,214,218,.42),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(181,227,176,.30),transparent 70%),radial-gradient(35% 25% at 40% 80%,rgba(180,154,230,.26),transparent 70%)}
+.img.dk::before{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+body{font-family:var(--font-text);color:var(--color-text-primary)}
+.demo-back{display:inline-block;margin:0 0 16px;font:500 13px/16px var(--font-text);color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+<a class="demo-back" href="../../index.html">&larr; All components</a>
+<div id="root" class="pp-root"><div class="sec"><p class="lbl">Native select styled as a field. Custom listbox ships with Menu in stage 3b<span class="tagx add">Added</span></p><div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;"><div class="pp-field"><label class="pp-field__label" for="pp-r0">Who can see this</label><div class="pp-control pp-control--select"><select id="pp-r0" class="is-placeholder"><option value="" disabled="" selected="">Choose</option><option value="me">Only you</option><option value="inv">People you invite</option><option value="all">Anyone with the link</option></select><svg class="pp-icon pp-icon--md pp-select__chev" viewBox="0 0 24 24" data-icon="chevron-down" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="pp-field"><label class="pp-field__label" for="pp-r1">Who can see this</label><div class="pp-control pp-control--select"><svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="lock" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"></path></svg><select id="pp-r1"><option value="me" selected="">Only you</option><option value="inv">People you invite</option><option value="all">Anyone with the link</option></select><svg class="pp-icon pp-icon--md pp-select__chev" viewBox="0 0 24 24" data-icon="chevron-down" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="pp-field"><label class="pp-field__label" for="pp-r2">Calendar</label><div class="pp-control pp-control--select is-invalid"><select id="pp-r2" aria-invalid="true" aria-describedby="pp-r2-help" class="is-placeholder"><option value="" disabled="" selected="">Choose a calendar</option><option value="Personal">Personal</option><option value="Work">Work</option></select><svg class="pp-icon pp-icon--md pp-select__chev" viewBox="0 0 24 24" data-icon="chevron-down" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></div><div class="pp-field__meta"><span id="pp-r2-help" class="pp-field__help pp-field__help--error"><svg class="pp-icon pp-icon--sm" viewBox="0 0 24 24" data-icon="alert" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7.5V13M12 16.5v.01"></path></svg><span>Pick a calendar to save to.</span></span></div></div><div class="pp-field"><label class="pp-field__label" for="pp-r3">Region</label><div class="pp-control pp-control--select is-disabled"><select disabled="" id="pp-r3"><option value="EU" selected="">EU</option><option value="US">US</option></select><svg class="pp-icon pp-icon--md pp-select__chev" viewBox="0 0 24 24" data-icon="chevron-down" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></div></div></div></div></div>
+<script src="../../js/core.js"></script>
+<!-- SCRIPTS -->
+</body>
+</html>

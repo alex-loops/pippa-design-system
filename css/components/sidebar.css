@@ -1,0 +1,20 @@
+/* Pippa Design System v2 · sidebar. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-sidebar{display:flex;flex-direction:column;width:264px;min-height:100%;gap:var(--space-4);padding:var(--space-5) var(--space-3);background:var(--color-surface-default);border-right:var(--stroke-hairline) solid var(--color-border-subtle);color:var(--color-text-primary);transition:width .32s cubic-bezier(.2,0,0,1);overflow:hidden}
+.pp-sidebar--collapsed{width:72px}
+.pp-sidebar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:0 var(--space-2) var(--space-2) var(--space-3);min-height:44px}
+.pp-sidebar--collapsed .pp-sidebar__head{padding:0;justify-content:center}
+.pp-sidebar--collapsed .pp-sidebar__brand{display:none}
+.pp-sidebar__brand{font-family:var(--font-display);font-size:24px;line-height:28px;letter-spacing:-0.02em;white-space:nowrap}
+.pp-sidebar__sec{display:grid;gap:2px}
+.pp-sidebar__sectitle{font-size:12px;line-height:16px;font-weight:500;color:var(--color-text-tertiary);padding:var(--space-2) var(--space-3) var(--space-1);white-space:nowrap}
+.pp-sidebar--collapsed .pp-sidebar__sectitle{visibility:hidden;height:var(--space-3);padding:0}
+.pp-sideitem{display:flex;align-items:center;gap:var(--space-3);width:100%;height:var(--size-control-md);padding:0 var(--space-3);border:0;border-radius:var(--radius-full);background:none;color:var(--color-text-secondary);font-family:var(--font-text);font-size:15px;line-height:20px;text-align:left;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s cubic-bezier(.2,0,0,1)}
+.pp-sideitem .pp-icon{flex:none}
+.pp-sideitem__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pp-sideitem:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
+.pp-sideitem:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
+.pp-sideitem[aria-current="page"]{background:var(--color-current-bg);color:var(--color-current-fg);font-weight:500}
+.pp-sideitem:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
+.pp-sidebar--collapsed .pp-sideitem{justify-content:center;padding:0;width:var(--size-control-md);margin:0 auto}
+.pp-sidebar--collapsed .pp-sideitem__label,.pp-sidebar--collapsed .pp-count{display:none}
+.pp-sidebar__foot{margin-top:auto;padding-top:var(--space-3);border-top:var(--stroke-hairline) solid var(--color-border-subtle)}

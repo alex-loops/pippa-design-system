@@ -1,0 +1,24 @@
+/* Pippa Design System v2 · banner. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-banner{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);border-radius:var(--radius-lg);border:var(--stroke-hairline) solid transparent;color:var(--color-text-primary)}
+.pp-banner__icon{flex:none;margin-top:1px}
+.pp-banner__body{flex:1;min-width:0;display:grid;gap:2px}
+.pp-banner__title{font-size:15px;line-height:22px;font-weight:500}
+.pp-banner__text{font-size:14px;line-height:21px;color:var(--color-text-secondary)}
+.pp-banner__actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
+.pp-banner__close{margin:-8px -8px -8px 0}
+.pp-banner--info{background:var(--color-feedback-info-bg)}
+.pp-banner--info .pp-banner__icon{color:var(--color-feedback-info-fg)}
+.pp-banner--success{background:var(--color-feedback-success-bg)}
+.pp-banner--success .pp-banner__icon{color:var(--color-feedback-success-fg)}
+.pp-banner--warning{background:var(--color-feedback-warning-bg)}
+.pp-banner--warning .pp-banner__icon{color:var(--color-feedback-warning-fg)}
+.pp-banner--error{background:var(--color-feedback-error-bg)}
+.pp-banner--error .pp-banner__icon{color:var(--color-feedback-error-fg)}
+.pp-banner--neutral{background:var(--color-surface-default);border-color:var(--color-border-subtle)}
+.pp-banner--neutral .pp-banner__icon{color:var(--color-text-secondary)}
+.pp-banner--page{border-radius:0;padding:var(--space-3) var(--space-6);align-items:center}
+.pp-banner--page .pp-banner__body{grid-auto-flow:column;justify-content:start;gap:var(--space-2)}
+.pp-banner--page .pp-banner__actions{margin-top:0}
+@container (max-width: 560px){
+  .pp-banner--page .pp-banner__body{grid-auto-flow:row}
+}

@@ -1,0 +1,11 @@
+/* Pippa Design System v2 · empty-state. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-empty{display:grid;justify-items:center;text-align:center;gap:var(--space-3);padding:var(--space-10) var(--space-6);max-width:440px;margin:0 auto}
+.pp-empty--compact{padding:var(--space-6) var(--space-4);gap:var(--space-2)}
+.pp-empty__art{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface-accent);color:var(--color-text-primary);margin-bottom:var(--space-2)}
+.pp-empty--compact .pp-empty__art{width:48px;height:48px;margin-bottom:0}
+.pp-empty__art .pp-icon{width:28px;height:28px;stroke-width:1.5}
+.pp-empty--compact .pp-empty__art .pp-icon{width:20px;height:20px}
+.pp-empty__title{margin:0;font-size:22px;line-height:28px;font-weight:400;letter-spacing:-0.01em}
+.pp-empty--compact .pp-empty__title{font-size:17px;line-height:24px;font-weight:500}
+.pp-empty__text{margin:0;font-size:15px;line-height:22px;color:var(--color-text-secondary)}
+.pp-empty__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2)}

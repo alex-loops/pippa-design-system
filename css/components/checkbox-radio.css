@@ -1,0 +1,23 @@
+/* Pippa Design System v2 · checkbox-radio. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-check{display:flex;gap:var(--space-3);align-items:flex-start;min-height:var(--size-target-min);padding:11px 0;cursor:pointer;color:var(--color-text-primary)}
+.pp-check__box{position:relative;flex:none;width:22px;height:22px;margin:0;appearance:none;-webkit-appearance:none;border-radius:7px;border:var(--stroke-control) solid var(--color-border-strong);background:var(--color-surface-raised);cursor:pointer;display:grid;place-items:center;transition:background-color .15s cubic-bezier(.2,0,0,1),border-color .15s}
+.pp-check__box::after{content:"";width:10px;height:6px;border-left:2px solid var(--color-action-on-primary);border-bottom:2px solid var(--color-action-on-primary);transform:rotate(-45deg) translate(1px,-1px) scale(.4);opacity:0;transition:all .15s cubic-bezier(.2,0,0,1)}
+.pp-check__box:checked,.pp-check__box:indeterminate{background:var(--color-control-checked);border-color:var(--color-control-checked)}
+.pp-check__box:checked::after{opacity:1;transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.pp-check__box:indeterminate::after{opacity:1;width:10px;height:0;border-left:0;border-bottom:2px solid var(--color-action-on-primary);transform:none}
+.pp-check__box--radio{border-radius:50%}
+.pp-check__box--radio::after{display:none}
+.pp-check__box--radio:checked{background:radial-gradient(circle closest-side,var(--color-action-on-primary) 0,var(--color-action-on-primary) 4.5px,var(--color-control-checked) 5.5px)}
+.pp-check__box:hover{border-color:var(--color-text-secondary)}
+.pp-check__box:checked:hover{border-color:var(--color-control-checked)}
+.pp-check__box:focus-visible,.pp-check__box.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-check.is-invalid .pp-check__box:not(:checked){border-color:var(--color-feedback-error-fg)}
+.pp-check__text{display:grid;gap:2px;font-size:15px;line-height:22px;margin-top:-0px}
+.pp-check__desc{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+.pp-check.is-disabled{cursor:not-allowed;color:var(--color-text-disabled)}
+.pp-check.is-disabled .pp-check__box{opacity:var(--opacity-disabled);cursor:not-allowed}
+.pp-check.is-disabled .pp-check__desc{color:var(--color-text-disabled)}
+.pp-radiogroup{border:0;margin:0;padding:0;min-width:0}
+.pp-radiogroup legend{padding:0;margin-bottom:var(--space-1);font-size:13px;line-height:16px;font-weight:500}
+.pp-radiogroup__items{display:grid}
+.pp-radiogroup--horizontal .pp-radiogroup__items{display:flex;flex-wrap:wrap;column-gap:var(--space-6)}

@@ -1,0 +1,10 @@
+/* Pippa Design System v2 · button-group. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-btn-group{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.pp-btn-group--vertical{flex-direction:column;align-items:stretch}
+.pp-btn-group--end{justify-content:flex-end}
+.pp-btn-group--center{justify-content:center}
+.pp-btn-group--between{justify-content:space-between}
+@media (max-width: 479px){
+  .pp-btn-group--stack-mobile{flex-direction:column-reverse;align-items:stretch}
+  .pp-btn-group--stack-mobile .pp-btn{width:100%}
+}

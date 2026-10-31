@@ -1,0 +1,20 @@
+/* Pippa Design System v2 · slider. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-slider{display:grid;gap:var(--space-2);min-width:0}
+.pp-slider__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3)}
+.pp-slider__value{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.pp-slider__row{display:flex;align-items:center;gap:var(--space-3);color:var(--color-text-secondary)}
+.pp-slider input{--p:50%;flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:var(--size-target-min);background:none;cursor:pointer;margin:0}
+.pp-slider input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--color-control-on) 0 var(--p),var(--color-control-track) var(--p) 100%)}
+.pp-slider input::-moz-range-track{height:6px;border-radius:3px;background:var(--color-control-track)}
+.pp-slider input::-moz-range-progress{height:6px;border-radius:3px;background:var(--color-control-on)}
+.pp-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--color-surface-raised);border:var(--stroke-control) solid var(--color-control-on);box-shadow:var(--shadow-sm)}
+.pp-slider input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--color-surface-raised);border:var(--stroke-control) solid var(--color-control-on);box-shadow:var(--shadow-sm)}
+.pp-slider input:focus-visible{outline:none}
+.pp-slider input:focus-visible::-webkit-slider-thumb{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-slider input:focus-visible::-moz-range-thumb{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-slider input:disabled{cursor:not-allowed;opacity:var(--opacity-disabled)}
+@media (prefers-reduced-motion: reduce){
+  .pp-root *,[data-theme] *{transition:none!important;animation-duration:.001s!important}
+}
+.pp-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-full);background:var(--color-surface-sunken);color:var(--color-text-secondary);font-size:12px;line-height:16px;font-weight:500;font-variant-numeric:tabular-nums}
+[aria-selected="true"]>.pp-count,[aria-current="page"]>.pp-count,[aria-current="true"]>.pp-count{background:var(--color-surface-default);color:var(--color-text-primary)}

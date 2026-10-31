@@ -1,0 +1,25 @@
+/* Pippa Design System v2 · surface. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-surface{border-radius:var(--radius-lg);color:var(--color-text-primary);position:relative}
+.pp-surface--radius-md{border-radius:var(--radius-md)}
+.pp-surface--radius-xl{border-radius:var(--radius-xl)}
+.pp-surface--radius-full{border-radius:var(--radius-full)}
+.pp-surface--pad-none{padding:0}
+.pp-surface--pad-sm{padding:var(--space-3) var(--space-4)}
+.pp-surface--pad-md{padding:var(--space-5)}
+.pp-surface--pad-lg{padding:var(--space-6)}
+.pp-surface--solid{background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-surface--raised{background:var(--color-surface-raised);border:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-surface--sunken{background:var(--color-surface-sunken);border:var(--stroke-hairline) solid transparent}
+.pp-surface--elev-0{box-shadow:var(--shadow-none)}
+.pp-surface--elev-1{box-shadow:var(--shadow-sm)}
+.pp-surface--elev-2{box-shadow:var(--shadow-md)}
+.pp-surface--elev-3{box-shadow:var(--shadow-lg)}
+.pp-surface--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}
+.pp-surface--glass-expressive{background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 55%,rgba(255,255,255,.10)),var(--color-surface-glass-expressive);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(160%);backdrop-filter:blur(var(--blur-md)) saturate(160%);border:var(--stroke-hairline) solid var(--color-border-glass-expressive);box-shadow:var(--shadow-glass-expressive)}
+[data-theme="dark"] .pp-surface--glass-expressive,.pp-surface--glass-expressive[data-theme="dark"]{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(255,255,255,.03)),var(--color-surface-glass-expressive)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default)}
+}
+@media (prefers-reduced-transparency: reduce){
+  .pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}
+}

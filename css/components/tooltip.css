@@ -1,0 +1,6 @@
+/* Pippa Design System v2 · tooltip. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-tipwrap{position:relative;display:inline-flex}
+.pp-tooltip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);z-index:var(--z-toast);max-width:240px;width:max-content;padding:6px 10px;border-radius:var(--radius-xs);background:var(--color-surface-inverse);color:var(--color-text-inverse);font-family:var(--font-text);font-size:13px;line-height:18px;font-weight:400;pointer-events:none;box-shadow:var(--shadow-sm);animation:pp-fade .12s ease-out}
+.pp-tooltip--bottom{bottom:auto;top:calc(100% + 8px)}
+.pp-tooltip__kbd{font-family:var(--font-mono);font-size:11px;opacity:.75;margin-left:6px}
+@keyframes pp-fade{from{opacity:0}}

@@ -1,0 +1,8 @@
+/* Pippa Design System v2 · popover. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-popover--panel{min-width:260px;max-width:min(340px,90vw);max-height:none;padding:var(--space-4);overflow:visible}
+.pp-popover--top{top:auto;bottom:calc(100% + 6px);transform-origin:bottom left}
+.pp-popover--center{left:50%;transform:translateX(-50%);animation:pp-fade .14s ease-out}
+.pp-popover__head{display:flex;align-items:flex-start;gap:var(--space-2);margin-bottom:var(--space-2)}
+.pp-popover__title{flex:1;font-size:15px;line-height:22px;font-weight:500;padding-top:6px}
+.pp-popover__body{font-size:14px;line-height:21px;color:var(--color-text-secondary)}
+.pp-popover__foot{display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-4)}

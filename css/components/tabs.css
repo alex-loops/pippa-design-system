@@ -1,0 +1,20 @@
+/* Pippa Design System v2 · tabs. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-tabs{display:grid;gap:var(--space-5);min-width:0}
+.pp-tablist{position:relative;display:flex;gap:var(--space-1);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.pp-tablist.is-fit{-webkit-mask-image:none;mask-image:none}
+.pp-tablist::-webkit-scrollbar{display:none}
+.pp-tab{position:relative;flex:none;display:inline-flex;align-items:center;gap:var(--space-2);height:var(--size-control-md);padding:0 var(--space-4);border:0;background:none;color:var(--color-text-secondary);font-family:var(--font-text);font-size:15px;line-height:20px;font-weight:400;cursor:pointer;white-space:nowrap;transition:color .12s cubic-bezier(.2,0,0,1),background-color .2s cubic-bezier(.2,0,0,1)}
+.pp-tabs--sm .pp-tab{height:var(--size-control-sm);padding:0 var(--space-3);font-size:13px}
+.pp-tabs--full .pp-tab{flex:1;justify-content:center}
+.pp-tab:hover,.pp-tab.is-hover{color:var(--color-text-primary)}
+.pp-tab:focus-visible,.pp-tab.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px;border-radius:var(--radius-sm)}
+.pp-tab:disabled{color:var(--color-text-disabled);cursor:not-allowed}
+.pp-tabs--underline .pp-tablist{gap:0;box-shadow:inset 0 calc(-1 * var(--stroke-hairline)) 0 var(--color-border-default)}
+.pp-tabs--underline .pp-tab::after{content:"";position:absolute;left:var(--space-3);right:var(--space-3);bottom:0;height:var(--stroke-focus);border-radius:var(--stroke-focus);background:transparent;transition:background-color .2s cubic-bezier(.2,0,0,1)}
+.pp-tabs--underline .pp-tab[aria-selected="true"]{color:var(--color-text-primary);font-weight:500}
+.pp-tabs--underline .pp-tab[aria-selected="true"]::after{background:var(--color-current-bg)}
+.pp-tabs--pill .pp-tab{border-radius:var(--radius-full)}
+.pp-tabs--pill .pp-tab:hover{background:var(--color-surface-sunken)}
+.pp-tabs--pill .pp-tab[aria-selected="true"]{background:var(--color-current-bg);color:var(--color-current-fg);font-weight:500}
+.pp-tabpanel{min-width:0}
+.pp-tabpanel:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:4px;border-radius:var(--radius-sm)}

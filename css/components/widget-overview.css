@@ -1,0 +1,14 @@
+/* Pippa Design System v2 · widget-overview. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-widget{display:grid;gap:var(--space-4);min-width:0}
+.pp-widget__row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4)}
+.pp-widget__label{font-size:15px;line-height:22px;font-weight:500}
+.pp-widget__sub{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
+/* Dot matrix: one type treatment, three sizes, two renderings. Sizes = type styles numeral-dot (default), numeral-dot-lg, label-dot. */
+.pp-dot{font-family:var(--font-dotmatrix);font-weight:700;font-size:40px;line-height:40px;letter-spacing:.04em;color:var(--color-text-primary);font-variant-numeric:tabular-nums;text-transform:uppercase;font-synthesis:none;white-space:nowrap}
+.pp-dot--lg{font-size:64px;line-height:64px}
+.pp-dot--label{font-size:28px;line-height:32px}
+.pp-dot--outline{font-weight:800;-webkit-text-fill-color:transparent;-webkit-text-stroke:var(--stroke-dot-outline) currentColor;paint-order:stroke}
+.pp-dot--on-glass{color:var(--color-text-on-glass)}
+@media (forced-colors:active){.pp-dot--outline{-webkit-text-fill-color:currentColor;-webkit-text-stroke:0}}
+.pp-overview .pp-dot{font-size:40px;line-height:40px}
+.pp-overview--lg .pp-dot{font-size:64px;line-height:64px}

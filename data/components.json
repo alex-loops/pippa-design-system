@@ -1,0 +1,3226 @@
+{
+  "$description": "Pippa Design System v1.0 component definitions. Generated from the approved component documentation, bundle and token bindings.",
+  "version": "1.0.0",
+  "namespace": "PippaDS",
+  "components": [
+    {
+      "name": "ApprovalCard",
+      "group": "Pippa",
+      "export": "ApprovalCard",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Pip prepares an action; this card asks for a clear yes before anything happens.",
+      "source": "PDF: 'Save your day — Personal calendar — Only you — Save to calendar / Edit — Awaiting your approval'.",
+      "anatomy": "Icon → title → what and who (icon rows) → approve · edit → status line.",
+      "properties": [
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": "Question or action"
+        },
+        {
+          "name": "details",
+          "figmaType": "List",
+          "values": "icon, label"
+        },
+        {
+          "name": "approveLabel / editLabel",
+          "figmaType": "Text",
+          "values": "Outcome verbs"
+        },
+        {
+          "name": "status",
+          "figmaType": "Variant",
+          "values": "pending · approved"
+        }
+      ],
+      "states": "Pending shows a warm status dot. Approved swaps to a check, keeps Undo.",
+      "responsive": "Full width on phones, side column on desktop.",
+      "accessibility": [
+        "Status line is `role=status`.",
+        "Approve label names the outcome ('Save to calendar', 'Send')."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "color-surface-glass",
+          "radius-xl"
+        ],
+        "icon": [
+          "color-surface-accent"
+        ],
+        "status": [
+          "color-feedback-warning-fg",
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon",
+        "Surface"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§11",
+        "rule": "Title is the action; details say where and who can see it; 'Waiting for your approval'; after approval name the actor and keep Undo: 'Pip booked a table for 12:30'."
+      },
+      "figma": "Component `ApprovalCard`: Status × Treatment. Vertical Auto Layout centred, padding 20, gap 16; actions vertical Fill.",
+      "documentation": "components/docs/ApprovalCard.md",
+      "preview": "components/previews/ApprovalCard.html",
+      "screenshot": "visual-reference/screenshots/ApprovalCard.png"
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "export": "Badge",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Small status or category label, plus count and pip indicators on icons.",
+      "source": "PDF: count dot on navigation and 'New' style labels. Added: full tone set, outline, sizes, pip.",
+      "anatomy": "Pill → [dot or icon] → label. Count: number in a terracotta pill anchored to an icon's top-right. Pip: 10px dot.",
+      "properties": [
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "neutral · brand · info · success · warning · error"
+        },
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "soft (default) · outline · count · pip"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 20 · md 24"
+        },
+        {
+          "name": "dot / icon",
+          "figmaType": "Boolean / instance swap",
+          "values": ""
+        },
+        {
+          "name": "max",
+          "figmaType": "Number",
+          "values": "Count shows 99+ above max"
+        }
+      ],
+      "states": "Static. Badges are never interactive; wrap them in a Button or Chip if they need to be.",
+      "responsive": "Never truncates; keep labels to 1–2 words.",
+      "accessibility": [
+        "Tone is always paired with words (and optionally an icon), never colour alone.",
+        "Counts and pips carry an accessible label ('3 new', 'Unread messages')."
+      ],
+      "tokens": {
+        "tones": [
+          "color-surface-sunken",
+          "color-surface-accent",
+          "color-feedback-info-bg",
+          "color-feedback-info-fg",
+          "color-feedback-success-bg",
+          "color-feedback-success-fg",
+          "color-feedback-warning-bg",
+          "color-feedback-warning-fg",
+          "color-feedback-error-bg",
+          "color-feedback-error-fg"
+        ],
+        "count": [
+          "color-feedback-error-fg",
+          "color-action-on-primary"
+        ],
+        "shape": [
+          "radius-full"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §7",
+        "rule": "One or two words stating a status: 'Saved', 'Not saved', 'Updating', 'Only you'. Never 'Failed' or 'Sync'."
+      },
+      "figma": "Component set `Badge`: Tone × Variant × Size, booleans Dot / Icon. Auto Layout horizontal, Hug × Fixed 20/24, padding H 8/10, gap 4, radius full. `Badge/Count` and `Badge/Pip` as separate components for anchoring to icons (absolute position −4, −4).",
+      "documentation": "components/docs/Badge.md",
+      "preview": "components/previews/Badge.html",
+      "screenshot": "visual-reference/screenshots/Badge.png"
+    },
+    {
+      "name": "Banner",
+      "group": "Feedback",
+      "export": "Banner",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Inline message about the state of a page or section, with optional actions.",
+      "source": "Added (the PDF has no alert patterns; tones follow the proposed status colours).",
+      "anatomy": "Icon → title → description → actions → dismiss.",
+      "properties": [
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "info · success · warning · error · neutral"
+        },
+        {
+          "name": "layout",
+          "figmaType": "Variant",
+          "values": "inline (card) · page (full-width bar)"
+        },
+        {
+          "name": "title / description",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "actions",
+          "figmaType": "Slot",
+          "values": "1–2 small buttons"
+        },
+        {
+          "name": "dismissible",
+          "figmaType": "Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Static; dismiss removes it. Error and warning announce immediately (`role=alert`); others are polite (`role=status`).",
+      "responsive": "Inline banners fill their container. Page banners put title, text and action on one line and stack below 560px (container query).",
+      "accessibility": [
+        "Icon plus title make tone clear without colour.",
+        "Messages say what happened and what to do next.",
+        "Dismiss is a labelled button; don't auto-dismiss banners."
+      ],
+      "tokens": {
+        "tones": [
+          "color-feedback-*-bg",
+          "color-feedback-*-fg"
+        ],
+        "neutral": [
+          "color-surface-default",
+          "color-border-subtle"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary"
+        ],
+        "shape": [
+          "radius-lg",
+          "space-4"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§7, §8",
+        "rule": "Title states the fact; body adds the consequence or the safe state; actions name the fix ('Reconnect calendar', 'Try again')."
+      },
+      "figma": "Component set `Banner`: Tone × Layout, booleans Title / Description / Actions / Dismiss. Auto Layout horizontal, Fill × Hug, padding 16 (page: 12×24), gap 12, radius lg (page: 0).",
+      "documentation": "components/docs/Banner.md",
+      "preview": "components/previews/Banner.html",
+      "screenshot": "visual-reference/screenshots/Banner.png"
+    },
+    {
+      "name": "BottomNav",
+      "group": "Navigation",
+      "export": "BottomNav",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Primary navigation on phones: 3–5 destinations, optional voice action in the centre.",
+      "source": "PDF: floating pill bar with ink current and the Speak action. Added: docked variant with labels, badges, safe-area handling.",
+      "anatomy": "Bar → items (indicator · icon · label · badge) → optional centre voice IconButton.",
+      "properties": [
+        {
+          "name": "items",
+          "figmaType": "List",
+          "values": "3–5: value, label, icon, badge"
+        },
+        {
+          "name": "labels",
+          "figmaType": "Variant",
+          "values": "always (docked) · current (floating compact)"
+        },
+        {
+          "name": "floating",
+          "figmaType": "Boolean",
+          "values": "Default true"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass (permitted: floating navigation)"
+        },
+        {
+          "name": "centerAction",
+          "figmaType": "Boolean + instance",
+          "values": "Voice action; use with 2 or 4 items so it sits centred"
+        }
+      ],
+      "states": "Docked: current = ink pill behind the icon, label in primary weight. Compact: current expands to an ink pill with icon + label; others are icon-only with hidden labels. With a centre action, below 340px the current label also hides.",
+      "responsive": "Phones and small tablets only (< `bp-lg`); replaced by Sidebar or TopBar links on desktop. Respects `env(safe-area-inset-bottom)`. Floating bar max 480px wide, centred.",
+      "accessibility": [
+        "`<nav>` with label; items `aria-current=page`.",
+        "Icon-only items keep their text label for screen readers.",
+        "Badges have a text label ('2 new'); targets ≥ 44px."
+      ],
+      "tokens": {
+        "bar": [
+          "color-surface-default",
+          "color-border-subtle",
+          "shadow-md",
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-sm",
+          "shadow-glass",
+          "radius-full"
+        ],
+        "current": [
+          "color-current-bg",
+          "color-current-fg"
+        ],
+        "badge": [
+          "color-feedback-error-fg",
+          "color-action-on-primary"
+        ],
+        "voice": [
+          "color-action-accent",
+          "size-control-lg"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §6",
+        "rule": "Destinations use the standard names: Today, Plan, Create, Connect. Voice action accessible name: 'Speak to Pip'."
+      },
+      "figma": "Component `BottomNav`: Labels × Treatment × Floating × Items (3/4/5). Bar Auto Layout horizontal, padding 6, gap 4, space-around, radius full (floating). `BottomNavItem`: Current × Labels, vertical Auto Layout (docked: indicator 56×30 + label) or horizontal pill (compact).",
+      "documentation": "components/docs/BottomNav.md",
+      "preview": "components/previews/BottomNav.html",
+      "screenshot": "visual-reference/screenshots/BottomNav.png"
+    },
+    {
+      "name": "Breadcrumbs",
+      "group": "Navigation",
+      "export": "Breadcrumbs",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Shows where a page sits in the hierarchy and links back up it.",
+      "source": "Added (desktop pattern; the PDF's 'A day in London' header implies hierarchy).",
+      "anatomy": "Ordered list → links (icon · label) → chevron separators → current page (plain text). Collapsed: first · … · last levels. Mobile: one back link.",
+      "properties": [
+        {
+          "name": "items",
+          "figmaType": "List",
+          "values": "label, href, icon"
+        },
+        {
+          "name": "maxItems",
+          "figmaType": "Number",
+          "values": "Default 4; middle collapses into …"
+        }
+      ],
+      "states": "Current page = primary text, medium weight, `aria-current=page` (no ink pill: breadcrumbs show location, not a selectable destination). Links: hover underline + sunken fill.",
+      "responsive": "Container query: below 480px the trail becomes '← Parent'. Long labels truncate at 200px with ellipsis.",
+      "accessibility": [
+        "`<nav aria-label=Breadcrumb>` with an `<ol>`.",
+        "Separators are decorative.",
+        "The … button is labelled with the number of hidden levels."
+      ],
+      "tokens": {
+        "links": [
+          "color-text-secondary",
+          "color-text-primary",
+          "color-surface-sunken",
+          "radius-full"
+        ],
+        "separator": [
+          "color-text-tertiary",
+          "size-icon-sm"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Repeat page titles exactly."
+      },
+      "figma": "Component `Breadcrumbs`: Levels (2–5) × Collapsed × Mobile. Auto Layout horizontal, wrap, gap 4; `Crumb` component (Link/Current/Ellipsis) with padding H 8, Fixed 32 height.",
+      "documentation": "components/docs/Breadcrumbs.md",
+      "preview": "components/previews/Breadcrumbs.html",
+      "screenshot": "visual-reference/screenshots/Breadcrumbs.png"
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "export": "Button",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Pill-shaped action with one label and optional leading or trailing icon; the main way people act in Pippa.",
+      "source": "PDF: primary ('Explore →'), tonal, outline, accent ('Speak'), disabled ('Unavailable'). The PDF's generic 'Create new +' and 'Learn more' labels are shown as 'New plan +' and 'How it works', following Voice and tone (labels name the outcome). Added: ghost (low-emphasis dismiss), danger (destructive), loading state, sizes sm and lg.",
+      "anatomy": "Container (pill) → [icon start] → label → [icon end] → [spinner, loading only].",
+      "properties": [
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "primary · tonal · outline · accent · ghost · danger"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 36 · md 44 · lg 56"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · hover · focus · pressed · disabled · loading (Figma only; code derives it)"
+        },
+        {
+          "name": "iconStart / iconEnd",
+          "figmaType": "Boolean + instance swap",
+          "values": "Icon names"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Sentence case, verb first"
+        },
+        {
+          "name": "fullWidth",
+          "figmaType": "Boolean",
+          "values": "Fill container"
+        }
+      ],
+      "states": "Hover darkens or tints one step. Pressed scales to 98% and steps darker. Focus adds the 2px ring at 2px offset. Disabled uses `color-action-disabled` and ignores input. Loading hides content, keeps width, shows a spinner and sets `aria-busy`.",
+      "responsive": "One primary per view. Below `bp-md`, primary actions in forms and sheets go full width (`fullWidth` or `ButtonGroup stackOnMobile`). Labels never wrap; shorten instead.",
+      "accessibility": [
+        "Native `<button>`; links that navigate use `<a>` with the same classes.",
+        "Minimum target 44×44 on touch; `sm` needs surrounding padding to meet it.",
+        "Label states the outcome ('Save to calendar', not 'Submit').",
+        "Accent is reserved for voice and positive intent; don't use it as a second primary."
+      ],
+      "tokens": {
+        "primary": [
+          "color-action-primary",
+          "color-action-primary-hover",
+          "color-action-primary-pressed",
+          "color-action-on-primary"
+        ],
+        "tonal": [
+          "color-action-secondary",
+          "color-action-secondary-hover",
+          "color-action-on-secondary",
+          "shadow-sm"
+        ],
+        "outline": [
+          "color-border-strong",
+          "color-action-on-secondary",
+          "color-surface-sunken"
+        ],
+        "accent": [
+          "color-action-accent",
+          "color-action-accent-hover",
+          "color-action-on-accent"
+        ],
+        "ghost": [
+          "color-text-primary",
+          "color-surface-sunken"
+        ],
+        "danger": [
+          "color-feedback-error-bg",
+          "color-feedback-error-fg"
+        ],
+        "disabled": [
+          "color-action-disabled",
+          "color-action-on-disabled"
+        ],
+        "shape": [
+          "radius-full",
+          "size-control-sm",
+          "size-control-md",
+          "size-control-lg",
+          "space-2",
+          "stroke-focus",
+          "color-focus-ring"
+        ],
+        "type": [
+          "label-md",
+          "label-sm",
+          "label-lg"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5",
+        "rule": "Verb + object naming the outcome, 1–3 words: 'Save to calendar', 'Keep plan', 'Delete plan'. Brand verbs 'Explore' and 'Speak' may stand alone. Never OK, Submit or Learn more."
+      },
+      "figma": "Component set `Button`: Variant × Size × State (6 × 3 × 6 = 108 variants), booleans Icon start / Icon end, instance swaps for both icons, text property Label. Auto Layout horizontal, Hug × Fixed height (36/44/56), padding H 16/22/28, gap 6/8/8, align center, radius full. Text style `label-md` (`label-sm` at sm). Bind fills and text to semantic variables; the focus ring is a 2px stroke outside with a 2px gap (use an outer frame, since Figma strokes have no offset).",
+      "documentation": "components/docs/Button.md",
+      "preview": "components/previews/Button.html",
+      "screenshot": "visual-reference/screenshots/Button.png"
+    },
+    {
+      "name": "ButtonGroup",
+      "group": "Actions",
+      "export": "ButtonGroup",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Lays out related buttons with consistent spacing, alignment and mobile stacking.",
+      "source": "PDF: the three-button hero trio (relabelled Explore / New plan / How it works) and the 'Save to calendar / Edit' pair. Added: alignment and stack-on-mobile behaviour.",
+      "anatomy": "Container → 2–3 buttons, primary last in horizontal layouts (first when stacked).",
+      "properties": [
+        {
+          "name": "orientation",
+          "figmaType": "Variant",
+          "values": "horizontal · vertical"
+        },
+        {
+          "name": "align",
+          "figmaType": "Variant",
+          "values": "start · center · end · between"
+        },
+        {
+          "name": "stackOnMobile",
+          "figmaType": "Boolean",
+          "values": "Default true: below 480px stacks full width, primary on top"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Group name for screen readers"
+        }
+      ],
+      "states": "None of its own.",
+      "responsive": "Horizontal wraps when space runs out. With `stackOnMobile`, below 480px buttons stack in reverse order so the primary sits on top and fills the width.",
+      "accessibility": [
+        "Max one primary per group.",
+        "Order in the DOM matches reading order; visual reversal on mobile keeps focus order logical (primary is last in DOM, first visually)."
+      ],
+      "tokens": {
+        "gap": [
+          "space-3"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5",
+        "rule": "One primary. The safe alternative is always present and named: 'Cancel', 'Not now', 'Keep plan'."
+      },
+      "figma": "Component `ButtonGroup` with Orientation variant. Auto Layout horizontal (wrap on) or vertical, gap `space-3`, Hug (Fill when vertical). Children are Button instances.",
+      "documentation": "components/docs/ButtonGroup.md",
+      "preview": "components/previews/ButtonGroup.html",
+      "screenshot": "visual-reference/screenshots/ButtonGroup.png"
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "export": "Checkbox",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Square checkbox for independent on/off choices and lists, with indeterminate parent state.",
+      "source": "PDF: lilac checkbox (made accessible with `color-control-checked`). Added: indeterminate, description, error.",
+      "anatomy": "Box → check or dash → label → [description].",
+      "properties": [
+        {
+          "name": "checked",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "indeterminate",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "label / description",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · hover · focus · disabled · error"
+        }
+      ],
+      "states": "Checked: lilac fill with white check (selection signal). Indeterminate: lilac with dash. Error: terracotta border plus message.",
+      "responsive": "Rows keep 44px min height; label wraps under itself, not under the box.",
+      "accessibility": [
+        "Native checkbox input wrapped in its label.",
+        "Use Switch, not Checkbox, for settings that take effect immediately."
+      ],
+      "tokens": {
+        "box": [
+          "color-border-strong",
+          "color-surface-raised",
+          "color-control-checked",
+          "color-action-on-primary",
+          "stroke-control"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-tertiary"
+        ],
+        "focus": [
+          "color-focus-ring"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6, §10",
+        "rule": "Consent is never pre-ticked. Labels in the person's voice where they state agreement: 'I agree to the terms'."
+      },
+      "figma": "Component set `Checkbox`: Checked (false/true/mixed) × State, booleans Description. Auto Layout horizontal, gap 12, padding V 11, box 22×22 radius 7, stroke 1.5.",
+      "documentation": "components/docs/Checkbox.md",
+      "preview": "components/previews/Checkbox.html",
+      "screenshot": "visual-reference/screenshots/Checkbox.png"
+    },
+    {
+      "name": "Chip",
+      "group": "Actions",
+      "export": "Chip",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Compact pill for filtering, quick suggestions or removable entries.",
+      "source": "PDF: suggestion chips (Reflect, Plan, Explore) and selectable pills (Students, Builders, Creators; filters such as Nearby, Open now). Added: removable input chip, sizes.",
+      "anatomy": "Pill → [check, filter selected only] → [icon] → label → [remove button].",
+      "properties": [
+        {
+          "name": "kind",
+          "figmaType": "Variant",
+          "values": "filter · suggestion"
+        },
+        {
+          "name": "selected",
+          "figmaType": "Boolean",
+          "values": "Filter only"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 36 · md 44"
+        },
+        {
+          "name": "icon",
+          "figmaType": "Instance swap",
+          "values": "Optional leading icon"
+        },
+        {
+          "name": "onRemove",
+          "figmaType": "Boolean (removable)",
+          "values": "Adds the × button"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · hover · focus · disabled"
+        }
+      ],
+      "states": "Filter selected = lilac fill, check mark, medium weight, `aria-pressed=true`. Suggestion chips perform an action and are never selected.",
+      "responsive": "Chip rows wrap; on narrow screens a single row may scroll horizontally with edge fade (pattern in stage 3b).",
+      "accessibility": [
+        "Selection never relies on lilac alone: the check mark and weight change.",
+        "Remove control has its own label ('Remove Lunch') and is keyboard reachable."
+      ],
+      "tokens": {
+        "filter": [
+          "color-border-strong",
+          "color-selection-bg",
+          "color-selection-fg"
+        ],
+        "suggestion": [
+          "color-action-secondary",
+          "color-action-secondary-hover"
+        ],
+        "remove": [
+          "color-state-hover"
+        ],
+        "shape": [
+          "radius-full",
+          "size-control-sm",
+          "size-control-md"
+        ],
+        "type": [
+          "body-compact",
+          "body-md"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5, §6",
+        "rule": "Filter chips are short filters ('Nearby', 'Open now'). Suggestion chips are short prompts ('Reflect', 'Plan'). Remove buttons say what they remove: 'Remove Lunch'."
+      },
+      "figma": "Component set `Chip`: Kind × Selected × Size × State, booleans Icon / Removable. Auto Layout horizontal, Hug × Fixed 36/44, padding H 14 (10 when selected, to fit the check), gap 6, radius full.",
+      "documentation": "components/docs/Chip.md",
+      "preview": "components/previews/Chip.html",
+      "screenshot": "visual-reference/screenshots/Chip.png"
+    },
+    {
+      "name": "Composer",
+      "group": "Pippa",
+      "export": "Composer",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Text input for talking to Pip, with a voice switch and suggestion chips.",
+      "source": "PDF: 'What's on your mind?' composer with mic and send, and Reflect / Plan / Explore chips.",
+      "anatomy": "Sunken rounded box → auto-growing textarea → hint · voice IconButton · send IconButton → suggestion chips.",
+      "properties": [
+        {
+          "name": "placeholder",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "suggestions",
+          "figmaType": "List",
+          "values": "label, icon, prompt"
+        },
+        {
+          "name": "onSubmit / onVoice",
+          "figmaType": "Events",
+          "values": ""
+        },
+        {
+          "name": "hint",
+          "figmaType": "Text",
+          "values": ""
+        }
+      ],
+      "states": "Focus raises the box with the focus ring. Send is disabled until there's text. Enter sends, Shift + Enter adds a line.",
+      "responsive": "Full width; grows to 200px then scrolls.",
+      "accessibility": [
+        "Visually hidden label; keyboard hint linked with `aria-describedby`.",
+        "Chips fill the box rather than sending, so people stay in control."
+      ],
+      "tokens": {
+        "box": [
+          "color-surface-sunken",
+          "color-surface-raised",
+          "color-focus-ring",
+          "radius-xl"
+        ],
+        "text": [
+          "body-lg",
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "Chip",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§12",
+        "rule": "Placeholder 'What's on your mind?'. Suggestions fill the box; they never send on their own."
+      },
+      "figma": "Component `Composer`: State (empty/typing/focus) × Suggestions. Vertical Auto Layout, gap 12; box padding 12/12/12/16, radius xl.",
+      "documentation": "components/docs/Composer.md",
+      "preview": "components/previews/Composer.html",
+      "screenshot": "visual-reference/screenshots/Composer.png"
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "export": "EmptyState",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Explains why a space is empty and what to do next.",
+      "source": "Added; uses the calm voice from the PDF ('Less noise. Better choices.').",
+      "anatomy": "Icon in a sage circle → title → description → actions.",
+      "properties": [
+        {
+          "name": "icon",
+          "figmaType": "Instance swap",
+          "values": "Brand icons preferred"
+        },
+        {
+          "name": "title / description",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "actions",
+          "figmaType": "Slot",
+          "values": "1–2 buttons"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "page · compact"
+        }
+      ],
+      "states": "Static.",
+      "responsive": "Centred, max 440px. Compact size inside cards and lists.",
+      "accessibility": [
+        "Title is a real heading (`headingLevel`).",
+        "Primary action is the most useful next step, not a dead end."
+      ],
+      "tokens": {
+        "art": [
+          "color-surface-accent",
+          "color-text-primary"
+        ],
+        "text": [
+          "title-md",
+          "body-md",
+          "color-text-secondary"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§9",
+        "rule": "What this space is for, then one next step. Search: echo the query and suggest a fix."
+      },
+      "figma": "Component set `EmptyState`: Size, booleans Description / Actions. Auto Layout vertical, centre, Hug × Hug (max 440), padding 40/24 (compact 24/16), gap 12.",
+      "documentation": "components/docs/EmptyState.md",
+      "preview": "components/previews/EmptyState.html",
+      "screenshot": "visual-reference/screenshots/EmptyState.png"
+    },
+    {
+      "name": "Icon",
+      "group": "Foundations",
+      "export": "Icon",
+      "kind": "component",
+      "origin": "PDF + Added",
+      "summary": "Stroke icons in two tiers: stable utility glyphs shared by every component, and a small set of swappable Pippa brand icons.",
+      "source": "Utility tier: Added (clean temporary set, Lucide-style strokes). Brand tier: concepts from the PDF (voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon); only these are expected to change with final branding.",
+      "anatomy": "24×24 SVG, 1.75 stroke, round caps and joins. Filled glyphs (pause, stop, play, more) for media and overflow only. Every rendered icon carries `data-icon` and `data-icon-tier` for auditing.",
+      "properties": [
+        {
+          "name": "name",
+          "figmaType": "Instance swap",
+          "values": "Utility: arrow-right, arrow-left, plus, minus, check, x, chevron-down, chevron-right, search, send, mic, mic-off, alert, info, calendar, compass, pen, users, sparkle, settings, file, image, trash, lock, bell, home, waveform, heart, leaf, pause, stop, play, more. Brand: voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 16 · md 20 · lg 24"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Only when the icon stands alone and carries meaning"
+        }
+      ],
+      "states": "None. Inherits `currentColor` from its host.",
+      "responsive": "Fixed sizes; never scale with viewport.",
+      "accessibility": [
+        "Decorative by default (`aria-hidden`).",
+        "Icon-only controls get their name from the host (`IconButton label`).",
+        "Never use icon colour alone to signal state."
+      ],
+      "tokens": {
+        "size": [
+          "size-icon-sm",
+          "size-icon-md",
+          "size-icon-lg"
+        ],
+        "colour": [
+          "inherits text token of parent"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§13",
+        "rule": "Icons never carry meaning alone; an accessible name or visible label always does. Brand icons name Pippa concepts (voice, plan, discover), so their labels use the same words."
+      },
+      "figma": "Two component sets. `Icon/Utility` (property `Name`) is the stable set. `Icon/Brand` (property `Name`) holds one variant per brand concept; today each variant contains a nested `Icon/Utility` instance, so replacing a brand icon means editing one variant and every component updates. Components that show a brand concept (voice button, suggestion chips, bottom nav destinations) use `Icon/Brand` instances; everything else uses `Icon/Utility`.",
+      "documentation": "components/docs/Icon.md",
+      "preview": "components/previews/Icon.html",
+      "screenshot": "visual-reference/screenshots/Icon.png"
+    },
+    {
+      "name": "IconButton",
+      "group": "Actions",
+      "export": "IconButton",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "A circular button with one icon and a required accessible label, for compact or repeated actions.",
+      "source": "PDF: round arrow and play/pause/stop/record controls. Added: ghost and outline variants, label requirement, toggle (`pressed`) support.",
+      "anatomy": "Circle container → icon → [spinner].",
+      "properties": [
+        {
+          "name": "icon",
+          "figmaType": "Instance swap",
+          "values": "Icon name"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text (hidden)",
+          "values": "Required; becomes `aria-label` and tooltip"
+        },
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "primary · tonal · outline · accent · ghost"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 36 · md 44 · lg 56"
+        },
+        {
+          "name": "pressed",
+          "figmaType": "Boolean",
+          "values": "Toggle buttons only (e.g. mute)"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "as Button"
+        }
+      ],
+      "states": "Same as Button. Toggle icon buttons also expose `aria-pressed` and change icon (mic ↔ mic-off).",
+      "responsive": "Fixed size; keep at least `space-2` between neighbours.",
+      "accessibility": [
+        "Always provide `label`.",
+        "Use `pressed` only for true toggles; for voice record use the Voice components (stage 3d).",
+        "Group related controls with `ButtonGroup` and a group label."
+      ],
+      "tokens": {
+        "same as Button": [
+          "color-action-*",
+          "radius-full",
+          "size-control-*",
+          "size-icon-*"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5, §13",
+        "rule": "Accessible name is a full action in the same style: 'Start listening', 'Remove stop', 'Close'."
+      },
+      "figma": "Component set `IconButton`: Variant × Size × State. Auto Layout horizontal, Fixed 36/44/56 square, padding 0, center, radius full. Icon instance swap. Label as a hidden text layer or component description for handoff.",
+      "documentation": "components/docs/IconButton.md",
+      "preview": "components/previews/IconButton.html",
+      "screenshot": "visual-reference/screenshots/IconButton.png"
+    },
+    {
+      "name": "Listbox",
+      "group": "Navigation",
+      "export": "Listbox",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Custom dropdown select for choosing one or several values with icons and descriptions.",
+      "source": "Added; completes the form Select with a styled popup. Use native Select when options are plain text.",
+      "anatomy": "Label → field-styled trigger (icon · value · chevron) → popover listbox → options (icon · label · description · check).",
+      "properties": [
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": "value, label, icon, description, disabled"
+        },
+        {
+          "name": "multiple",
+          "figmaType": "Boolean",
+          "values": "Stays open while choosing"
+        },
+        {
+          "name": "placeholder / helperText / error",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm · md · lg (as TextField)"
+        }
+      ],
+      "states": "Selected options use the selection signal: lilac fill, check, medium weight. Keyboard-active option gets an outline (ring inside the lilac when also selected).",
+      "responsive": "Popup matches trigger width. On phones with many options, prefer a bottom sheet (stage 3c).",
+      "accessibility": [
+        "Button with `aria-haspopup=listbox`; `role=listbox`, `option`, `aria-selected`, `aria-activedescendant`.",
+        "Arrows, Home, End, type-ahead, Enter/Space, Esc.",
+        "Label linked to trigger; errors linked via `aria-describedby`."
+      ],
+      "tokens": {
+        "trigger": [
+          "(as TextField)"
+        ],
+        "popover": [
+          "color-surface-raised",
+          "shadow-md",
+          "radius-lg"
+        ],
+        "selected": [
+          "color-selection-bg",
+          "color-selection-fg",
+          "color-control-checked"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §6",
+        "rule": "Placeholder asks plainly: 'Choose a calendar'. Errors say what to pick."
+      },
+      "figma": "Reuse `TextField` control as the trigger (State adds Open). Popover = `Menu` container; `ListboxOption`: Selected × State × Description. Same Auto Layout as MenuItem with a trailing 20px check slot.",
+      "documentation": "components/docs/Listbox.md",
+      "preview": "components/previews/Listbox.html",
+      "screenshot": "visual-reference/screenshots/Listbox.png"
+    },
+    {
+      "name": "MediaCard",
+      "group": "Widgets",
+      "export": "MediaCard",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Card for a suggested place or stop, or a voice note, with artwork and one action.",
+      "source": "PDF: media card layout. The PDF's Focus / Chill Session content is replaced with suggestions and voice notes, which Pippa actually handles. Examples use sample data.",
+      "anatomy": "Artwork (image or soft spectral placeholder, optional badge) → title · mono subtitle → icon action.",
+      "properties": [
+        {
+          "name": "title / subtitle",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "image / imageAlt",
+          "figmaType": "Image",
+          "values": ""
+        },
+        {
+          "name": "badge",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "action",
+          "figmaType": "Instance",
+          "values": "icon, label (required), variant"
+        }
+      ],
+      "states": "Action carries states; card itself is static.",
+      "responsive": "16:10 artwork; 2-up on phones, 3–4-up on desktop.",
+      "accessibility": [
+        "Action label names the item ('Add Gallery visit to your plan', 'Play voice note').",
+        "Decorative artwork has no alt; meaningful photos need one."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "radius-xl",
+          "radius-lg"
+        ],
+        "art": [
+          "palette spectral stops (placeholder only)"
+        ]
+      },
+      "dependsOn": [
+        "Badge",
+        "IconButton",
+        "Surface"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5",
+        "rule": "Action names the item: 'Add Gallery visit to your plan', 'Play voice note'."
+      },
+      "figma": "Component `MediaCard`: Badge × Action. Vertical Auto Layout padding 16, gap 16; artwork frame Fill, ratio 16:10, radius lg.",
+      "documentation": "components/docs/MediaCard.md",
+      "preview": "components/previews/MediaCard.html",
+      "screenshot": "visual-reference/screenshots/MediaCard.png"
+    },
+    {
+      "name": "Menu",
+      "group": "Navigation",
+      "export": "Menu",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "A short list of actions that opens from a button: options, sorting, view settings.",
+      "source": "Added (the PDF has a 'more' affordance but no menu design).",
+      "anatomy": "Trigger (Button or IconButton) → popover → items (icon · label · description · shortcut), groups, separators, checkable items.",
+      "properties": [
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Trigger label / menu name"
+        },
+        {
+          "name": "iconOnly",
+          "figmaType": "Boolean",
+          "values": "Trigger is an IconButton"
+        },
+        {
+          "name": "items",
+          "figmaType": "List",
+          "values": "item · checkbox · radio · group · separator; danger, disabled, shortcut"
+        },
+        {
+          "name": "align",
+          "figmaType": "Variant",
+          "values": "start · end"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid (default) · glass (over imagery only)"
+        }
+      ],
+      "states": "Active item = sunken fill (focus ring when moved by keyboard). Danger = terracotta text, error fill when active. Checked items use the selection signal: lilac fill + check.",
+      "responsive": "Popover 220–320px, max 320px tall then scrolls. On phones, long or complex menus should open as a bottom sheet (stage 3c).",
+      "accessibility": [
+        "`aria-haspopup=menu`, `aria-expanded`; `role=menu`, `menuitem`, `menuitemcheckbox`, `menuitemradio`.",
+        "Arrow keys, Home, End, type-ahead; Enter or Space selects; Esc closes and returns focus to the trigger; click outside closes.",
+        "Destructive items are never first and say what they delete."
+      ],
+      "tokens": {
+        "popover": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "shadow-md",
+          "radius-lg",
+          "z-dropdown"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-md",
+          "shadow-glass"
+        ],
+        "items": [
+          "color-surface-sunken",
+          "color-text-secondary",
+          "radius-md",
+          "size-control-md"
+        ],
+        "checked": [
+          "color-selection-bg",
+          "color-selection-fg",
+          "color-control-checked"
+        ],
+        "danger": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5",
+        "rule": "Items are verbs ('Edit plan', 'Duplicate', 'Delete plan'). Destructive items are last and name what they delete."
+      },
+      "figma": "Component `Menu` (popover): Auto Layout vertical, Hug × Hug (min 220), padding 6, gap 0, radius lg, effect shadow-md. `MenuItem`: Type (item/checkbox/radio) × State (default/active/disabled) × Danger, horizontal, Fill × Hug (min 44), padding H 12, gap 12, radius md. `MenuSeparator`, `MenuGroupLabel` as separate components.",
+      "documentation": "components/docs/Menu.md",
+      "preview": "components/previews/Menu.html",
+      "screenshot": "visual-reference/screenshots/Menu.png"
+    },
+    {
+      "name": "Modal",
+      "group": "Overlays",
+      "export": "Modal",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Focused dialog that blocks the page until the person decides; also destructive confirmations.",
+      "source": "PDF: 'Save your day' approval card (Save to calendar / Edit). Added: sizes, destructive alertdialog, glass option, mobile bottom presentation.",
+      "anatomy": "Scrim → dialog (icon · title · description · close → body → footer ButtonGroup).",
+      "properties": [
+        {
+          "name": "open / onClose",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 400 · md 520 · lg 720"
+        },
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "default · danger (alertdialog)"
+        },
+        {
+          "name": "icon",
+          "figmaType": "Instance swap",
+          "values": ""
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid (default) · glass (over imagery)"
+        },
+        {
+          "name": "dismissible",
+          "figmaType": "Boolean",
+          "values": "Scrim click closes (never for danger)"
+        }
+      ],
+      "states": "Enters with a 240ms rise and scale. Danger: terracotta icon, safe action focused first, scrim click does nothing.",
+      "responsive": "Below 600px it docks to the bottom as a sheet with stacked full-width buttons (primary on top).",
+      "accessibility": [
+        "`role=dialog`/`alertdialog`, `aria-modal`, labelled and described.",
+        "Focus moves in (`data-autofocus` or first control), Tab is trapped, Esc closes, focus returns to the trigger, page scroll locks.",
+        "One modal at a time."
+      ],
+      "tokens": {
+        "scrim": [
+          "color-surface-scrim",
+          "z-overlay"
+        ],
+        "dialog": [
+          "color-surface-raised",
+          "shadow-lg",
+          "radius-xl",
+          "z-modal"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-md",
+          "shadow-glass"
+        ],
+        "icon": [
+          "color-surface-accent",
+          "color-feedback-error-bg",
+          "color-feedback-error-fg"
+        ],
+        "type": [
+          "title-md",
+          "body-md"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§5, §8, §11",
+        "rule": "Title is the decision; description states the consequence and who can see it. Destructive: question title, consequence, 'Keep …' before 'Delete …'."
+      },
+      "figma": "Component set `Modal`: Size × Tone × Treatment, booleans Icon / Body / Footer. Auto Layout vertical, Fill (max per size) × Hug, padding 24, gap 20, radius xl, effect shadow-lg. Scrim is a separate `Overlay` frame; use Figma 'Open overlay' with background dim.",
+      "documentation": "components/docs/Modal.md",
+      "preview": "components/previews/Modal.html",
+      "screenshot": "visual-reference/screenshots/Modal.png"
+    },
+    {
+      "name": "NavigationPatterns",
+      "group": "Navigation",
+      "export": null,
+      "kind": "pattern",
+      "origin": "PDF + Added",
+      "summary": "Reference layouts showing how the navigation components combine on desktop and mobile; not a component itself.",
+      "source": "Composed from PDF patterns (pill navigation, floating bar, Type / Speak) and stage 3b additions.",
+      "anatomy": "Desktop: TopBar (desktop) + Sidebar + Breadcrumbs + Tabs. Mobile: TopBar (large) + SegmentedControl + floating BottomNav with voice action.",
+      "properties": [
+        {
+          "name": "—",
+          "figmaType": "Pattern",
+          "values": "Use as a Figma template page, not a component"
+        }
+      ],
+      "states": "Each region follows its own component rules. Only one Current indicator per navigation level.",
+      "responsive": "≥ `bp-lg`: Sidebar + TopBar links. `bp-md`–`bp-lg`: Sidebar collapses to rail. < `bp-md`: BottomNav replaces Sidebar; TopBar becomes mobile; Breadcrumbs become a back link.",
+      "accessibility": [
+        "One `<nav>` per region, each with a distinct label.",
+        "Skip link to main content on desktop (to add in the app shell)."
+      ],
+      "tokens": {
+        "see components": [
+          "TopBar",
+          "Sidebar",
+          "BottomNav",
+          "Tabs",
+          "Breadcrumbs",
+          "SegmentedControl"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Each navigation level uses the same names across desktop and mobile."
+      },
+      "figma": "Template frames `Desktop / 1440` and `Mobile / 390` built from component instances, using the layout grids from the foundations (12 / 4 columns).",
+      "documentation": "components/docs/NavigationPatterns.md",
+      "preview": "components/previews/NavigationPatterns.html",
+      "screenshot": "visual-reference/screenshots/NavigationPatterns.png"
+    },
+    {
+      "name": "OptionList",
+      "group": "Forms",
+      "export": "OptionList",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Pippa's pill options for picking one or several items, with large tap targets.",
+      "source": "PDF: 'Buy food / Gym / Invest' option pills and the New Plan checklist on glass. Added: multiple mode, descriptions, trailing text, disabled.",
+      "anatomy": "Group label → option pills (indicator · label · description · trailing).",
+      "properties": [
+        {
+          "name": "type",
+          "figmaType": "Variant",
+          "values": "single (radio) · multiple (checkbox)"
+        },
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": ""
+        },
+        {
+          "name": "surface",
+          "figmaType": "Variant",
+          "values": "solid · glass"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "per option: default · hover · focus · selected · disabled"
+        }
+      ],
+      "states": "Selected = lilac fill, medium weight, and the indicator shows the Checkbox's selected mark: lilac gloss fill with a `color-selection-fg` ring and 14px spark, the same in solid, glass and dark. Ring and spark are one vector mask on the 22px indicator grid (`--pp-spark-ring`, `--pp-spark-square`), so they stay concentric at any zoom or display scale.",
+      "responsive": "Full width of its container; max 480px. Long labels wrap inside the pill.",
+      "accessibility": [
+        "Single: `role=radiogroup`, roving tabindex, arrow keys change selection.",
+        "Multiple: each option is `role=checkbox`.",
+        "Spark mark and weight change make selection clear without colour."
+      ],
+      "tokens": {
+        "pill": [
+          "color-action-secondary",
+          "color-action-secondary-hover",
+          "radius-full",
+          "size-control-md"
+        ],
+        "selected": [
+          "color-selection-bg",
+          "color-selection-fg",
+          "color-control-checked"
+        ],
+        "glass": [
+          "color-border-glass"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§2, §6",
+        "rule": "Options read as real choices with an optional consequence line: 'Calm: fewer stops, more breaks'."
+      },
+      "figma": "Component set `Option`: Type × Selected × State, booleans Description / Trailing. Auto Layout horizontal, Fill × Hug (min 44), padding L 12 R 16, gap 12, radius full. `OptionList` vertical, gap 8.",
+      "documentation": "components/docs/OptionList.md",
+      "preview": "components/previews/OptionList.html",
+      "screenshot": "visual-reference/screenshots/OptionList.png"
+    },
+    {
+      "name": "OverviewCard",
+      "group": "Widgets",
+      "export": "OverviewCard",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Overview widget: one key count from the person's Pippa activity (plans this week, requests waiting for approval, replies), shown in the PDF's dot-matrix numerals.",
+      "source": "PDF: dot-matrix readout module. The PDF's 'Your aura — balanced — 83' content is replaced with 'Your overview' and real counts, because Pippa doesn't score people. Examples use sample data. Renamed from `OverviewCard` in v1.0.",
+      "anatomy": "Surface → label · status (mono) → dot-matrix value → optional full-width action.",
+      "properties": [
+        {
+          "name": "value",
+          "figmaType": "Number/Text",
+          "values": "Max 4 characters"
+        },
+        {
+          "name": "label / status",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "action",
+          "figmaType": "Boolean + text",
+          "values": ""
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "md · lg"
+        },
+        {
+          "name": "readout",
+          "figmaType": "Variant",
+          "values": "solid · outline (v2; ring dots, see DotMatrix)"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass (over imagery)"
+        }
+      ],
+      "states": "Static; the action button carries interaction states.",
+      "responsive": "Fills its grid cell; min 200px. Value never wraps.",
+      "accessibility": [
+        "Read as one phrase: 'Your overview: Plans this week, 3'.",
+        "Dot-matrix glyphs are hidden from screen readers; the value is in the group label.",
+        "Only show counts of real things (plans, requests, replies). Never a personal score or judgement."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "color-surface-glass",
+          "radius-xl"
+        ],
+        "type": [
+          "numeral-dot",
+          "numeral-dot-lg",
+          "mono-sm",
+          "title-sm"
+        ],
+        "on glass": [
+          "color-text-secondary"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Surface"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§2, §4",
+        "rule": "Label 'Your overview'; status names what is counted ('Plans this week', 'Waiting for your approval'); value is a real count. Never a personal score. Mark examples as sample data."
+      },
+      "figma": "Component `OverviewCard`: Size × Treatment × Action. Auto Layout vertical, Fill × Hug, padding 20, gap 16; header row horizontal space-between.",
+      "documentation": "components/docs/OverviewCard.md",
+      "preview": "components/previews/OverviewCard.html",
+      "screenshot": "visual-reference/screenshots/OverviewCard.png"
+    },
+    {
+      "name": "PermissionRequest",
+      "group": "Pippa",
+      "export": "PermissionRequest",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Asks for access to data or devices by saying what, why and for how long, with an easy no.",
+      "source": "Added, from the Brand Arrow: transparency, privacy and control ('Guardian, not gatekeeper').",
+      "anatomy": "Icon · question · reason → what Pip reads / where it stays / how to change it → scope choice → Not now · Allow → footnote.",
+      "properties": [
+        {
+          "name": "title / subtitle",
+          "figmaType": "Text",
+          "values": "A question, and the benefit"
+        },
+        {
+          "name": "points",
+          "figmaType": "List",
+          "values": "icon, title, text"
+        },
+        {
+          "name": "scopes",
+          "figmaType": "List",
+          "values": "e.g. this plan only / until I turn it off"
+        },
+        {
+          "name": "allowLabel / denyLabel",
+          "figmaType": "Text",
+          "values": ""
+        }
+      ],
+      "states": "Scope uses OptionList (lilac selection). Afterwards, confirm the outcome inline with a Banner, including how to change it.",
+      "responsive": "Inline card or inside a Modal/Sheet; buttons stack below 480px.",
+      "accessibility": [
+        "Region labelled by its question.",
+        "'Not now' is as easy to reach as 'Allow' and never hidden.",
+        "Ask in context, right before the feature needs it, never at launch."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "radius-xl"
+        ],
+        "icon": [
+          "color-surface-accent"
+        ],
+        "text": [
+          "color-text-secondary",
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "ButtonGroup",
+        "Icon",
+        "OptionList",
+        "Surface"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§10",
+        "rule": "Question title, one-line benefit, what · where · how to change, scope choice, equal 'Allow' and 'Not now'. Settings area: 'Trust and privacy'."
+      },
+      "figma": "Component `PermissionRequest`: Scopes × Points (1–3). Vertical Auto Layout, padding 24, gap 16.",
+      "documentation": "components/docs/PermissionRequest.md",
+      "preview": "components/previews/PermissionRequest.html",
+      "screenshot": "visual-reference/screenshots/PermissionRequest.png"
+    },
+    {
+      "name": "PlanFlow",
+      "group": "Pippa",
+      "export": "PlanFlow",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "A day plan as a timeline of stops that people can reorder, edit and extend.",
+      "source": "PDF: node-flow planner 'A day in London' (Gallery, Lunch, Walk, add a stop).",
+      "anatomy": "Title · rename → ordered list of stops (node · time · title · note · options menu) → 'Add a stop'.",
+      "properties": [
+        {
+          "name": "stops",
+          "figmaType": "List",
+          "values": "time, title, note, icon, status (done/next)"
+        },
+        {
+          "name": "editable",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": ""
+        }
+      ],
+      "states": "Done: sage node with check. Next: ink node (Current). Per-stop menu: edit, move earlier/later, remove.",
+      "responsive": "Single column at all sizes; long titles wrap.",
+      "accessibility": [
+        "Ordered list; status announced ('(next)', '(done)').",
+        "Reordering via menu so it works without drag."
+      ],
+      "tokens": {
+        "nodes": [
+          "color-surface-default",
+          "color-surface-accent",
+          "color-current-bg",
+          "color-current-fg"
+        ],
+        "line": [
+          "color-border-default"
+        ],
+        "add": [
+          "color-border-strong"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton",
+        "Menu"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §11",
+        "rule": "Stops have a time, a name and an optional short note ('Quiet until noon'). Status is spoken: '(next)', '(done)'."
+      },
+      "figma": "Component `Stop`: Status (upcoming/next/done) × Note. Horizontal Auto Layout: node 44 + card (Fill, min 56, radius full). `PlanFlow` vertical, gap 0, connector line as an absolute 2px layer.",
+      "documentation": "components/docs/PlanFlow.md",
+      "preview": "components/previews/PlanFlow.html",
+      "screenshot": "visual-reference/screenshots/PlanFlow.png"
+    },
+    {
+      "name": "Popover",
+      "group": "Overlays",
+      "export": "Popover",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Non-modal floating panel anchored to a trigger, for explanations or small quick edits.",
+      "source": "Added (PDF 'Why this?' explanation pattern in the planner).",
+      "anatomy": "Trigger → panel (title · close → body → footer actions).",
+      "properties": [
+        {
+          "name": "trigger",
+          "figmaType": "Slot",
+          "values": "Any button"
+        },
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "footer",
+          "figmaType": "Slot",
+          "values": "Small buttons"
+        },
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "bottom · top"
+        },
+        {
+          "name": "align",
+          "figmaType": "Variant",
+          "values": "start · center · end"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass (over imagery)"
+        }
+      ],
+      "states": "Opens on click, focus moves inside; Esc or outside click closes and returns focus.",
+      "responsive": "260–340px wide. On phones, longer content should use a Sheet.",
+      "accessibility": [
+        "`role=dialog` (non-modal), labelled by its title; trigger has `aria-expanded` and `aria-haspopup=dialog`.",
+        "Inputs inside stay solid even when the panel is glass."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "shadow-md",
+          "radius-lg"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-md",
+          "shadow-glass"
+        ]
+      },
+      "dependsOn": [
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§11",
+        "rule": "'Why this suggestion?' answers in the person's own terms and states 'Ranked by fit, never by payment.'"
+      },
+      "figma": "Component `Popover`: Treatment × Footer. Auto Layout vertical, Hug (min 260, max 340), padding 16, gap 8, radius lg.",
+      "documentation": "components/docs/Popover.md",
+      "preview": "components/previews/Popover.html",
+      "screenshot": "visual-reference/screenshots/Popover.png"
+    },
+    {
+      "name": "Progress",
+      "group": "Feedback",
+      "export": "Progress",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Shows how far a task has got, as a bar or a ring; the ring also renders the PDF score dials.",
+      "source": "PDF: dial style. The PDF's personal scores (Clarity, Control, Confidence) are replaced with task progress (stops confirmed, replies received, profile set up), because Pippa doesn't score people. Added: linear bar, indeterminate states, sizes. Ring is exported as `ProgressRing`.",
+      "anatomy": "Linear: label · value → track → fill → helper. Ring: track circle → fill arc → centre number (+ caption at lg).",
+      "properties": [
+        {
+          "name": "value / max",
+          "figmaType": "Number",
+          "values": "Omit value for indeterminate"
+        },
+        {
+          "name": "label / helperText",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "Linear sm 4 · md 6 · lg 10; Ring sm 40 · md 72 · lg 112"
+        },
+        {
+          "name": "formatValue",
+          "figmaType": "Function",
+          "values": "e.g. '4 of 6 sessions'"
+        },
+        {
+          "name": "caption",
+          "figmaType": "Text",
+          "values": "Ring lg only"
+        }
+      ],
+      "states": "Fill uses the olive on/active colour. Indeterminate bar slides; indeterminate ring spins. Reduced motion shows a static half-opacity fill.",
+      "responsive": "Bars fill their container; rings keep fixed sizes.",
+      "accessibility": [
+        "`role=progressbar` with `aria-valuenow`, `aria-valuetext` and a label.",
+        "Indeterminate sets `aria-busy`.",
+        "Don't use rings for data comparisons that need axes; use charts."
+      ],
+      "tokens": {
+        "fill": [
+          "color-control-on"
+        ],
+        "track": [
+          "color-control-track"
+        ],
+        "text": [
+          "color-text-secondary",
+          "color-text-tertiary",
+          "mono-sm",
+          "numeral-lg"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§9",
+        "rule": "Name what's happening ('Pip is finding options', 'Saving voice note'); add time only if true; never hold people hostage."
+      },
+      "figma": "Component set `Progress`: Size × Indeterminate; fill is a child frame with width bound to a number variable or set per instance. `ProgressRing`: Size × Value (0/25/50/75/100) using an arc (Figma ellipse arc sweep), centre text property.",
+      "documentation": "components/docs/Progress.md",
+      "preview": "components/previews/Progress.html",
+      "screenshot": "visual-reference/screenshots/Progress.png"
+    },
+    {
+      "name": "RadialMenu",
+      "group": "Pippa",
+      "export": "RadialMenu",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Pippa's petal menu: six destinations around the central mark.",
+      "source": "PDF: Discover / Connect / Create / Plan / Choose / Explore petals around the Pipon.",
+      "anatomy": "Centre IconButton (brand `pipon`) → ring of petal buttons (icon + label).",
+      "properties": [
+        {
+          "name": "items",
+          "figmaType": "List",
+          "values": "value, label, icon (brand concepts), 4–8"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "md 320 · sm 260"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass (over imagery)"
+        },
+        {
+          "name": "open",
+          "figmaType": "Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Current petal = ink. Closing collapses petals into the centre.",
+      "responsive": "sm on phones; it's a home-screen moment, not primary navigation (BottomNav stays).",
+      "accessibility": [
+        "Centre button has `aria-expanded`; petals are `menuitem`s in reading order starting at the top.",
+        "Arrow keys move around the ring; Esc closes."
+      ],
+      "tokens": {
+        "petals": [
+          "color-surface-default",
+          "color-border-subtle",
+          "shadow-sm",
+          "color-surface-glass"
+        ],
+        "current": [
+          "color-current-bg",
+          "color-current-fg"
+        ],
+        "centre": [
+          "color-action-primary"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4",
+        "rule": "Destinations use the standard verbs: Discover, Connect, Create, Plan, Choose, Explore."
+      },
+      "figma": "Component `RadialMenu` with absolutely positioned `Petal` instances (Current × Treatment) at 60° steps, radius 116 (sm 92). Not Auto Layout (circular).",
+      "documentation": "components/docs/RadialMenu.md",
+      "preview": "components/previews/RadialMenu.html",
+      "screenshot": "visual-reference/screenshots/RadialMenu.png"
+    },
+    {
+      "name": "RadioGroup",
+      "group": "Forms",
+      "export": "RadioGroup",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Set of mutually exclusive choices with a group label.",
+      "source": "PDF: radio in the selection set. Added: descriptions, horizontal layout, disabled options.",
+      "anatomy": "Fieldset → legend → radio rows (circle · label · description).",
+      "properties": [
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Group legend"
+        },
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": "value, label, description, disabled"
+        },
+        {
+          "name": "orientation",
+          "figmaType": "Variant",
+          "values": "vertical · horizontal"
+        },
+        {
+          "name": "disabled",
+          "figmaType": "Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Selected: lilac circle with white dot.",
+      "responsive": "Horizontal groups wrap and become vertical below `bp-md` when labels are long.",
+      "accessibility": [
+        "Native radios share a name; arrow keys move selection.",
+        "Legend is required (can be visually hidden)."
+      ],
+      "tokens": {
+        "same as Checkbox": [
+          "color-control-checked",
+          "color-border-strong",
+          "color-surface-raised"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §6",
+        "rule": "Options are parallel and specific ('5 min', '15 min'). No 'Option 1' placeholders."
+      },
+      "figma": "Component `Radio` (Checked × State) plus `RadioGroup` Auto Layout vertical gap 0 (rows carry 44px height), or horizontal gap 24 with wrap.",
+      "documentation": "components/docs/RadioGroup.md",
+      "preview": "components/previews/RadioGroup.html",
+      "screenshot": "visual-reference/screenshots/RadioGroup.png"
+    },
+    {
+      "name": "Screens",
+      "group": "Screens",
+      "export": null,
+      "kind": "pattern",
+      "origin": "PDF + Added",
+      "summary": "Stage 4: the system in realistic product screens (mobile Today, mobile day plan, desktop plan, dark widget board).",
+      "source": "Composed from the PDF's UI concepts and all library components.",
+      "anatomy": "Mobile Today: large TopBar, OverviewCard, Banner, Composer, MediaCards, BottomNav with voice → VoiceSheet. Mobile plan: TopBar, SegmentedControl, PlanFlow, ApprovalCard. Desktop: TopBar, Sidebar, Breadcrumbs, PlanFlow, ApprovalCard, TrustDial, Toast. Dark board: widgets.",
+      "properties": [
+        {
+          "name": "—",
+          "figmaType": "Template",
+          "values": "Use as Figma template frames"
+        }
+      ],
+      "states": "Live: tap the centre voice button, approve the plan to see a toast, reorder stops, change the trust level.",
+      "responsive": "Mobile 390, desktop 1440 layouts from the foundations grid.",
+      "accessibility": [
+        "One h1 per screen (large title).",
+        "Landmarks: header, nav, main."
+      ],
+      "tokens": {
+        "see components": [
+          "OverviewCard",
+          "Composer",
+          "PlanFlow",
+          "ApprovalCard",
+          "TrustDial",
+          "VoiceSheet"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "All",
+        "rule": "Realistic scenarios written to the full guideline."
+      },
+      "figma": "Template frames `Mobile / Today`, `Mobile / Plan`, `Desktop / Plan`, `Widgets / Dark` built from instances.",
+      "documentation": "components/docs/Screens.md",
+      "preview": "components/previews/Screens.html",
+      "screenshot": "visual-reference/screenshots/Screens.png"
+    },
+    {
+      "name": "SearchField",
+      "group": "Forms",
+      "export": "SearchField",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Pill search input with a leading search icon and a clear button.",
+      "source": "PDF: 'Search anything' field. Added: clear button, Esc to clear, small size.",
+      "anatomy": "Pill control → search icon → input → [clear button].",
+      "properties": [
+        {
+          "name": "placeholder",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm · md"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · focus · filled"
+        }
+      ],
+      "states": "Rests on a sunken fill with no border. Focus raises to `color-surface-raised` with the focus border. Clear appears once there is text.",
+      "responsive": "Full width on mobile; max 480px in desktop toolbars.",
+      "accessibility": [
+        "Wrapped in `role=search`; visually hidden label.",
+        "Clear button is labelled and returns focus to the input; Esc also clears."
+      ],
+      "tokens": {
+        "container": [
+          "color-surface-sunken",
+          "color-surface-raised",
+          "radius-full"
+        ],
+        "focus": [
+          "color-focus-ring"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Placeholder invites: 'Search anything'. No-result copy belongs to EmptyState: echo the query, suggest a fix."
+      },
+      "figma": "Component set `SearchField`: Size × State. Auto Layout horizontal, Fill × Fixed 36/44, padding H 16, gap 8, radius full, no stroke at rest.",
+      "documentation": "components/docs/SearchField.md",
+      "preview": "components/previews/SearchField.html",
+      "screenshot": "visual-reference/screenshots/SearchField.png"
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Navigation",
+      "export": "SegmentedControl",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Compact switch between 2–4 modes or ranges, with a sliding ink thumb.",
+      "source": "PDF: Type / Speak switch with dark thumb. Added: sizes, icon-only, full width, disabled option, view vs value modes.",
+      "anatomy": "Sunken track → sliding thumb → options (icon · label).",
+      "properties": [
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": "2–4: value, label, icon, iconOnly, disabled"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 28 · md 36 · lg 44 (inner option height; track adds 8)"
+        },
+        {
+          "name": "fullWidth",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "mode",
+          "figmaType": "Variant",
+          "values": "value (radiogroup) · view (tablist)"
+        }
+      ],
+      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. The thumb slides between options in 200ms (none with reduced motion).",
+      "responsive": "Hug by default; fullWidth on mobile forms and sheets. More than 4 options or long labels → use Tabs.",
+      "accessibility": [
+        "Value mode: `role=radiogroup` + `aria-checked`. View mode: `role=tablist` + `aria-selected`.",
+        "Arrow keys move and select; one tab stop.",
+        "Icon-only options need a label."
+      ],
+      "tokens": {
+        "track": [
+          "color-surface-sunken",
+          "radius-full"
+        ],
+        "thumb": [
+          "color-current-bg",
+          "color-current-fg",
+          "shadow-sm"
+        ],
+        "rest": [
+          "color-text-secondary"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Short parallel labels ('Type', 'Speak'; 'Day', 'Week', 'Month')."
+      },
+      "figma": "Component `SegmentedControl` with Options (2/3/4) × Selected index × Size. Track Auto Layout horizontal, padding 4, gap 0, radius full. Thumb = the selected option's fill (Figma can't slide it; use Smart Animate between Selected variants).",
+      "documentation": "components/docs/SegmentedControl.md",
+      "preview": "components/previews/SegmentedControl.html",
+      "screenshot": "visual-reference/screenshots/SegmentedControl.png"
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "export": "Select",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Field-styled native select for choosing one value from a short list.",
+      "source": "Added. Uses the native control for reliable mobile and screen-reader behaviour; a custom listbox ships with Menu in stage 3b.",
+      "anatomy": "Label → control [icon start · value · chevron] → helper or error.",
+      "properties": [
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": ""
+        },
+        {
+          "name": "placeholder",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "iconStart",
+          "figmaType": "Instance swap",
+          "values": ""
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · focus · error · disabled"
+        }
+      ],
+      "states": "As TextField; placeholder shown in tertiary text.",
+      "responsive": "Fills its column.",
+      "accessibility": [
+        "Every field has a visible label; placeholder is never the label.",
+        "Helper and error text are linked with `aria-describedby`; errors set `aria-invalid`.",
+        "Errors say what to do, with an icon so colour isn't the only cue.",
+        "Prefer RadioGroup or OptionList when there are fewer than 5 options."
+      ],
+      "tokens": {
+        "container": [
+          "color-surface-raised",
+          "color-border-strong",
+          "radius-md",
+          "size-control-sm",
+          "size-control-md",
+          "size-control-lg"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "color-feedback-success-bg"
+        ],
+        "error": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ],
+        "disabled": [
+          "color-action-disabled",
+          "color-action-on-disabled"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-tertiary",
+          "body-md",
+          "label-sm",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §6",
+        "rule": "Use the standard terms: 'Only you', 'People you invite', 'Anyone with the link'."
+      },
+      "figma": "Component set `Select`: State variants, same Auto Layout as TextField with a trailing chevron instance.",
+      "documentation": "components/docs/Select.md",
+      "preview": "components/previews/Select.html",
+      "screenshot": "visual-reference/screenshots/Select.png"
+    },
+    {
+      "name": "Sheet",
+      "group": "Overlays",
+      "export": "Sheet",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Panel that slides in from the bottom (mobile) or side (desktop) for options, filters and secondary tasks.",
+      "source": "PDF: bottom-anchored voice and plan surfaces. Added: side drawers, glass option. The expressive-glass voice sheet is a stage 3d component built on this.",
+      "anatomy": "Scrim → sheet (grab handle on bottom → title · close → scrolling body → sticky footer).",
+      "properties": [
+        {
+          "name": "side",
+          "figmaType": "Variant",
+          "values": "bottom · right · left"
+        },
+        {
+          "name": "open / onClose",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "title / description",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "footer",
+          "figmaType": "Slot",
+          "values": ""
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid (default) · glass (subtle, over imagery)"
+        }
+      ],
+      "states": "Slides in over 320ms; scrim click, close or Esc dismisses.",
+      "responsive": "Phones: bottom, full width, max 85% height. Desktop: right drawer 420px. Left drawer for navigation on tablets.",
+      "accessibility": [
+        "Same dialog behaviour as Modal (focus trap, Esc, return focus, scroll lock).",
+        "Grab handle is decorative; a labelled close button is always present."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-raised",
+          "shadow-lg",
+          "radius-xl",
+          "z-modal"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-lg"
+        ],
+        "handle": [
+          "color-border-default"
+        ],
+        "footer": [
+          "color-border-subtle"
+        ]
+      },
+      "dependsOn": [
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Title names the task ('Plan options', 'Filters'); footer action names the result ('Show results', 'Done')."
+      },
+      "figma": "Component set `Sheet`: Side × Treatment. Bottom: Auto Layout vertical, Fill × Hug (max 85%), radius xl top only. Side: Fixed 420 × Fill. Body frame clips and scrolls; footer pinned.",
+      "documentation": "components/docs/Sheet.md",
+      "preview": "components/previews/Sheet.html",
+      "screenshot": "visual-reference/screenshots/Sheet.png"
+    },
+    {
+      "name": "Sidebar",
+      "group": "Navigation",
+      "export": "Sidebar",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Desktop navigation with grouped destinations, counts and a collapsible rail.",
+      "source": "Added. The PDF shows only mobile and floating navigation; the sidebar carries the same ink current pill to desktop.",
+      "anatomy": "Header (wordmark · collapse) → sections (title · items: icon · label · count) → footer (settings, account).",
+      "properties": [
+        {
+          "name": "sections",
+          "figmaType": "List",
+          "values": "title, items (value, label, icon, count, disabled)"
+        },
+        {
+          "name": "collapsed",
+          "figmaType": "Boolean",
+          "values": "72px rail"
+        },
+        {
+          "name": "collapsible",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "footer",
+          "figmaType": "Slot",
+          "values": ""
+        }
+      ],
+      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. Collapsed: labels hidden, item names in tooltips and accessible labels.",
+      "responsive": "≥ `bp-lg` expanded (264px); between `bp-md` and `bp-lg` collapsed rail; below `bp-md` replaced by BottomNav plus a menu. Always solid: it's a core content surface.",
+      "accessibility": [
+        "`<nav>` with group labels per section.",
+        "Collapse button announces `aria-expanded`.",
+        "Disabled items are `aria-disabled`, still discoverable."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "color-border-subtle"
+        ],
+        "items": [
+          "color-current-bg",
+          "color-current-fg",
+          "color-text-secondary",
+          "color-surface-sunken",
+          "size-control-md",
+          "radius-full"
+        ],
+        "titles": [
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§4, §6",
+        "rule": "Section titles are calm groupings ('Your space'). Settings area is called 'Trust and privacy'."
+      },
+      "figma": "Component `Sidebar`: Collapsed boolean. Auto Layout vertical, Fixed 264/72 × Fill, padding 20/12, gap 16. `SidebarItem`: Current × State × Collapsed, horizontal, Fill × Fixed 44, padding H 12, gap 12, radius full.",
+      "documentation": "components/docs/Sidebar.md",
+      "preview": "components/previews/Sidebar.html",
+      "screenshot": "visual-reference/screenshots/Sidebar.png"
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "export": "Skeleton",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Placeholder shapes that mirror the real layout while content loads.",
+      "source": "Added.",
+      "anatomy": "Text lines, title, circle, rect, pill; group wrapper announces loading.",
+      "properties": [
+        {
+          "name": "shape",
+          "figmaType": "Variant",
+          "values": "text · title · circle · rect · pill"
+        },
+        {
+          "name": "lines",
+          "figmaType": "Number",
+          "values": "Multi-line text"
+        },
+        {
+          "name": "width / height",
+          "figmaType": "Size",
+          "values": ""
+        }
+      ],
+      "states": "Soft shimmer (1.6s); static under reduced motion.",
+      "responsive": "Use the same layout as the loaded content so nothing jumps.",
+      "accessibility": [
+        "Wrap in `SkeletonGroup` (`role=status`, `aria-busy`, hidden 'Loading' text); skeleton shapes themselves are hidden.",
+        "Show skeletons only after ~300ms to avoid flashes."
+      ],
+      "tokens": {
+        "fill": [
+          "color-surface-sunken",
+          "color-surface-default"
+        ],
+        "shape": [
+          "radius-sm",
+          "radius-full"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§9",
+        "rule": "The hidden status label names what's loading: 'Loading your plan'."
+      },
+      "figma": "Component set `Skeleton`: Shape, Fill × Fixed. No shimmer in Figma (static sunken fill).",
+      "documentation": "components/docs/Skeleton.md",
+      "preview": "components/previews/Skeleton.html",
+      "screenshot": "visual-reference/screenshots/Skeleton.png"
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "export": "Slider",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Choose a value along a range, such as volume or session length.",
+      "source": "PDF: volume slider. Added: value readout, icons at ends, formatted value text.",
+      "anatomy": "Label · value → [icon] track (filled olive portion) with thumb [icon].",
+      "properties": [
+        {
+          "name": "min / max / step",
+          "figmaType": "Number",
+          "values": ""
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "showValue",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "iconStart / iconEnd",
+          "figmaType": "Instance swap",
+          "values": ""
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · focus · disabled"
+        }
+      ],
+      "states": "Filled portion uses the olive 'on' colour. Focus ring on the thumb.",
+      "responsive": "Fills its container; keep at least 200px wide.",
+      "accessibility": [
+        "Native range input with `aria-valuetext` (e.g. '25 min').",
+        "44px tall hit area."
+      ],
+      "tokens": {
+        "track": [
+          "color-control-on",
+          "color-control-track"
+        ],
+        "thumb": [
+          "color-surface-raised",
+          "shadow-sm"
+        ],
+        "value": [
+          "mono-sm"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§13",
+        "rule": "Value text is spelled for screen readers: '25 minutes'."
+      },
+      "figma": "Component set `Slider`: State, with a 0–100% fill controlled by a nested frame width. Auto Layout vertical, gap 8; row horizontal, gap 12, height 44.",
+      "documentation": "components/docs/Slider.md",
+      "preview": "components/previews/Slider.html",
+      "screenshot": "visual-reference/screenshots/Slider.png"
+    },
+    {
+      "name": "StatCard",
+      "group": "Widgets",
+      "export": "StatCard",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Card with a titled set of activity counts, e.g. matches this week and accepted.",
+      "source": "PDF: glass metric cards (layout kept). The PDF's Observe / Posture / Represent rates are replaced with real Pippa activity: matches, requests, connections, plans, voice notes. Examples use sample data.",
+      "anatomy": "Icon ring · wide-tracked title → metric list (label · large value · unit).",
+      "properties": [
+        {
+          "name": "title / icon",
+          "figmaType": "Text / instance swap",
+          "values": ""
+        },
+        {
+          "name": "metrics",
+          "figmaType": "List",
+          "values": "label, value, unit (max 3)"
+        },
+        {
+          "name": "onClick",
+          "figmaType": "Boolean",
+          "values": "Whole card becomes a button"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid · glass"
+        }
+      ],
+      "states": "Interactive cards: hover lifts to shadow-md, press scales 99%, focus ring.",
+      "responsive": "Metrics wrap; keep 2 metrics on phones.",
+      "accessibility": [
+        "Metrics are a description list (`dl/dt/dd`).",
+        "Units are words ('plans'), not just symbols."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-default",
+          "color-surface-glass",
+          "radius-xl",
+          "shadow-md"
+        ],
+        "icon": [
+          "color-border-strong"
+        ],
+        "type": [
+          "numeral-lg",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [
+        "Icon",
+        "Surface"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§3",
+        "rule": "Specific numbers with spelled-out units: '18 months'."
+      },
+      "figma": "Component `StatCard`: Treatment × Metrics (1–3) × Interactive. Vertical Auto Layout, padding 20, gap 16; metric = vertical Auto Layout label + value row.",
+      "documentation": "components/docs/StatCard.md",
+      "preview": "components/previews/StatCard.html",
+      "screenshot": "visual-reference/screenshots/StatCard.png"
+    },
+    {
+      "name": "Surface",
+      "group": "Foundations",
+      "export": "Surface",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "The container every card, widget, sheet and floating bar is built on; it owns the solid or glass treatment so components never style their own backgrounds.",
+      "source": "PDF (glass modules and cards) with the approved treatment rules: solid by default, subtle glass optional, expressive glass for the voice sheet only.",
+      "anatomy": "Container → content slot. Treatment sets fill, border, blur and shadow together.",
+      "properties": [
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid (default) · raised · sunken · glass · glass-expressive"
+        },
+        {
+          "name": "padding",
+          "figmaType": "Variant",
+          "values": "none · sm · md · lg"
+        },
+        {
+          "name": "radius",
+          "figmaType": "Variant",
+          "values": "md · lg (default) · xl · full"
+        },
+        {
+          "name": "elevation",
+          "figmaType": "Variant",
+          "values": "0–3 (solid fills only)"
+        },
+        {
+          "name": "theme",
+          "figmaType": "Variant",
+          "values": "inherit · light · dark — sets `data-theme` for widget scopes"
+        }
+      ],
+      "states": "Static. Interactive surfaces (a tappable card) add hover = elevation +1 and the standard focus ring.",
+      "responsive": "Padding steps down one size below `bp-md` (lg → md). Width is always set by the parent layout.",
+      "accessibility": [
+        "Text on glass uses `color-text-primary` or `color-text-secondary` only.",
+        "Glass falls back to solid when blur is unsupported or `prefers-reduced-transparency` is set.",
+        "Forms, inputs and long text never sit directly on expressive glass."
+      ],
+      "tokens": {
+        "solid": [
+          "color-surface-default",
+          "color-border-subtle",
+          "shadow-none"
+        ],
+        "raised": [
+          "color-surface-raised",
+          "shadow-sm",
+          "shadow-md",
+          "shadow-lg"
+        ],
+        "sunken": [
+          "color-surface-sunken"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-sm",
+          "shadow-glass"
+        ],
+        "glass-expressive": [
+          "color-surface-glass-expressive",
+          "color-border-glass-expressive",
+          "blur-md",
+          "shadow-glass-expressive"
+        ],
+        "radius": [
+          "radius-md",
+          "radius-lg",
+          "radius-xl",
+          "radius-full"
+        ],
+        "padding": [
+          "space-3",
+          "space-4",
+          "space-5",
+          "space-6"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§1",
+        "rule": "No copy of its own. Text placed on glass uses primary or secondary styles only."
+      },
+      "figma": "Component set `Surface` with properties Treatment, Padding, Radius, Elevation. Auto Layout vertical, Hug × Hug (Fill in layouts), padding from space variables, gap `space-3`. Glass: Figma has background blur but no `saturate()`; use Layer blur = Background blur 20 (subtle) / 40 (expressive) and fill bound to `color/surface/glass`. The expressive sheen is a second linear-gradient fill and needs manual setup.",
+      "documentation": "components/docs/Surface.md",
+      "preview": "components/previews/Surface.html",
+      "screenshot": "visual-reference/screenshots/Surface.png"
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "export": "Switch",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "On/off control for settings that take effect immediately; the olive 'on' signal.",
+      "source": "PDF: toggle (knob echoes the Pipon). Added: visible On/Off text, check in knob, small size, settings row layout.",
+      "anatomy": "[Row: label + description] → state text → track → knob (check when on).",
+      "properties": [
+        {
+          "name": "checked",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "label / description",
+          "figmaType": "Text",
+          "values": "Row layout when set"
+        },
+        {
+          "name": "showState",
+          "figmaType": "Boolean",
+          "values": "Default true"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm · md"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · hover · focus · disabled"
+        }
+      ],
+      "states": "On = olive track, knob right, check in knob, 'On' text. Off = neutral track, knob left, 'Off'.",
+      "responsive": "Rows: text left, switch right, at every width. Never stack the switch under the label.",
+      "accessibility": [
+        "`role=switch` with `aria-checked`; label linked with `aria-labelledby`.",
+        "Three non-colour cues: knob position, check, On/Off text.",
+        "Change applies immediately; no Save button needed."
+      ],
+      "tokens": {
+        "track": [
+          "color-control-on",
+          "color-control-track"
+        ],
+        "knob": [
+          "color-surface-raised",
+          "shadow-sm"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary",
+          "color-text-tertiary"
+        ],
+        "focus": [
+          "color-focus-ring"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6, §10",
+        "rule": "Label names the feature; description says what changes or what data is kept: 'Keep recordings so you can replay them'."
+      },
+      "figma": "Component set `Switch`: Checked × Size × State. Track 56×32 (44×26 sm), radius full, knob 26 (20) with 3px inset; use Smart Animate between Checked variants. `SwitchRow` wraps it: Auto Layout horizontal, space-between, Fill × Hug, min height 44.",
+      "documentation": "components/docs/Switch.md",
+      "preview": "components/previews/Switch.html",
+      "screenshot": "visual-reference/screenshots/Switch.png"
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "export": "Tabs",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Switches between views of the same content without leaving the page.",
+      "source": "PDF: ink pill navigation (Discover · Plan · Create). Added: underline variant, counts, panels, overflow scrolling, sizes.",
+      "anatomy": "Tab list → tabs (icon · label · count) → panel. Underline variant adds a 2px ink indicator on a hairline baseline.",
+      "properties": [
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "underline (content sections) · pill (top-level, from PDF)"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm 36 · md 44"
+        },
+        {
+          "name": "fullWidth",
+          "figmaType": "Boolean",
+          "values": "Tabs share the width equally"
+        },
+        {
+          "name": "items",
+          "figmaType": "List",
+          "values": "value, label, icon, count, disabled, content"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "per tab: default · hover · focus · current · disabled"
+        }
+      ],
+      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. Hover lifts text to primary (pill adds a sunken fill). Focus ring sits inside the tab.",
+      "responsive": "Tabs never wrap. When they overflow, the list scrolls horizontally with a 24px edge fade and the current tab scrolls into view. Use fullWidth only for 2–4 short tabs on mobile.",
+      "accessibility": [
+        "`role=tablist/tab/tabpanel`, `aria-selected`, `aria-controls`.",
+        "Roving tabindex: Tab enters the list once; arrows, Home and End move and activate.",
+        "Counts carry an accessible label ('4 items')."
+      ],
+      "tokens": {
+        "current": [
+          "color-current-bg",
+          "color-current-fg"
+        ],
+        "rest": [
+          "color-text-secondary",
+          "color-text-primary",
+          "color-surface-sunken",
+          "color-border-default"
+        ],
+        "shape": [
+          "radius-full",
+          "size-control-sm",
+          "size-control-md",
+          "stroke-focus"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "One or two nouns per tab; matching page titles."
+      },
+      "figma": "Component `Tab`: Variant × Size × State, booleans Icon / Count. Auto Layout horizontal, Hug × Fixed 36/44, padding H 12/16, gap 8; underline indicator is an absolutely positioned 2px child. `Tabs` = horizontal Auto Layout of Tab instances, gap 0 (underline) or 4 (pill), clip content on.",
+      "documentation": "components/docs/Tabs.md",
+      "preview": "components/previews/Tabs.html",
+      "screenshot": "visual-reference/screenshots/Tabs.png"
+    },
+    {
+      "name": "TextArea",
+      "group": "Forms",
+      "export": "TextArea",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Multi-line input that grows with its content, with optional character count.",
+      "source": "Added (the PDF's 'What's on your mind?' composer becomes a Pippa-specific Composer in stage 3d, built on this).",
+      "anatomy": "Label → control (textarea) → helper or error · count.",
+      "properties": [
+        {
+          "name": "rows",
+          "figmaType": "Number",
+          "values": "Starting height, default 3"
+        },
+        {
+          "name": "autoResize",
+          "figmaType": "Boolean",
+          "values": "Default on"
+        },
+        {
+          "name": "maxLength",
+          "figmaType": "Number",
+          "values": "Shows count"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "as TextField"
+        }
+      ],
+      "states": "As TextField.",
+      "responsive": "Fills its column; max ~70 characters per line for comfortable reading.",
+      "accessibility": [
+        "Every field has a visible label; placeholder is never the label.",
+        "Helper and error text are linked with `aria-describedby`; errors set `aria-invalid`.",
+        "Errors say what to do, with an icon so colour isn't the only cue."
+      ],
+      "tokens": {
+        "container": [
+          "color-surface-raised",
+          "color-border-strong",
+          "radius-md",
+          "size-control-sm",
+          "size-control-md",
+          "size-control-lg"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "color-feedback-success-bg"
+        ],
+        "error": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ],
+        "disabled": [
+          "color-action-disabled",
+          "color-action-on-disabled"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-tertiary",
+          "body-md",
+          "label-sm",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6, §8",
+        "rule": "Placeholder is a prompt, never the label. Count shows only when a limit matters."
+      },
+      "figma": "Component set `TextArea`: State variants, Auto Layout vertical, control padding 12×16, min height 96, Hug height.",
+      "documentation": "components/docs/TextArea.md",
+      "preview": "components/previews/TextArea.html",
+      "screenshot": "visual-reference/screenshots/TextArea.png"
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "export": "TextField",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Single-line input with label, optional icons, helper or error text and a character count.",
+      "source": "PDF: labelled 'Name' field with focus border. Added: error, read-only, icons, required/optional marks, count, sizes.",
+      "anatomy": "Label (+ Required/Optional) → control [icon start · input · icon end] → helper or error · count.",
+      "properties": [
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Required"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm · md · lg"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · hover · focus · filled · error · disabled · read-only"
+        },
+        {
+          "name": "iconStart / iconEnd",
+          "figmaType": "Boolean + instance swap",
+          "values": ""
+        },
+        {
+          "name": "helperText / error",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "required / optional",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "maxLength + showCount",
+          "figmaType": "Number + Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Hover darkens the border. Focus: border becomes `color-focus-ring` with a soft green halo. Error: terracotta border, icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text.",
+      "responsive": "Fields fill their column. In forms, one column below `bp-md`; two max on desktop. Labels stay above the field at every width.",
+      "accessibility": [
+        "Every field has a visible label; placeholder is never the label.",
+        "Helper and error text are linked with `aria-describedby`; errors set `aria-invalid`.",
+        "Errors say what to do, with an icon so colour isn't the only cue."
+      ],
+      "tokens": {
+        "container": [
+          "color-surface-raised",
+          "color-border-strong",
+          "radius-md",
+          "size-control-sm",
+          "size-control-md",
+          "size-control-lg"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "color-feedback-success-bg"
+        ],
+        "error": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ],
+        "disabled": [
+          "color-action-disabled",
+          "color-action-on-disabled"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-tertiary",
+          "body-md",
+          "label-sm",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6, §8",
+        "rule": "Label is a noun ('Plan name'). Helper text states a consequence ('Shown on plans you share'). Errors say how to fix: 'Add a full address, like alex@pippa.app.'"
+      },
+      "figma": "Component set `TextField`: Size × State, booleans Icon start / Icon end / Helper / Count, text properties Label, Value, Helper. Outer Auto Layout vertical, gap 6, Fill × Hug. Control: horizontal, Fill × Fixed 36/44/56, padding H 12/16/16, gap 8, radius md (sm at size sm), stroke 1.5 inside.",
+      "documentation": "components/docs/TextField.md",
+      "preview": "components/previews/TextField.html",
+      "screenshot": "visual-reference/screenshots/TextField.png"
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "export": "Toast",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Brief confirmation after an action, with optional undo; floats above everything.",
+      "source": "PDF: 'Voice note saved' ink pill with a sage check and close. Added: tones, description, undo action, queue (`ToastProvider` + `useToast`).",
+      "anatomy": "Inverse pill → tone icon in a circle → title (+ description) → action → close.",
+      "properties": [
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "success · info · warning · error"
+        },
+        {
+          "name": "title / description",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "action",
+          "figmaType": "Boolean + text",
+          "values": "e.g. Undo"
+        },
+        {
+          "name": "onClose",
+          "figmaType": "Boolean",
+          "values": "Close button"
+        },
+        {
+          "name": "duration",
+          "figmaType": "Number",
+          "values": "Queue default 5s, 8s with an action"
+        }
+      ],
+      "states": "Enters with a 240ms rise; max 3 visible, newest at the bottom. Timer pauses on hover and focus.",
+      "responsive": "Bottom centre on every size, above the safe area and BottomNav. Max 440px wide; long text wraps into the rounded multi-line form.",
+      "accessibility": [
+        "Toaster is an `aria-live=polite` region; error toasts use `role=alert`.",
+        "Never put the only path to an action in a toast; undo must also exist elsewhere.",
+        "Close and action are real buttons, reachable by keyboard."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-inverse",
+          "color-text-inverse",
+          "shadow-md",
+          "radius-full",
+          "radius-lg",
+          "z-toast"
+        ],
+        "hover": [
+          "color-state-hover-inverse"
+        ],
+        "icon": [
+          "color-action-accent",
+          "color-action-on-accent",
+          "color-feedback-*-bg",
+          "color-feedback-*-fg"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§7",
+        "rule": "Confirms, never asks. Understated success ('Voice note saved'), Undo when reversible."
+      },
+      "figma": "Component set `Toast`: Tone × Lines (1/2) × Action × Close. Auto Layout horizontal, Hug × Hug (min 52), padding 8/8/8/10, gap 12, radius full (2 lines: lg).",
+      "documentation": "components/docs/Toast.md",
+      "preview": "components/previews/Toast.html",
+      "screenshot": "visual-reference/screenshots/Toast.png"
+    },
+    {
+      "name": "Tooltip",
+      "group": "Overlays",
+      "export": "Tooltip",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Short label that appears on hover or focus, mainly for icon-only controls.",
+      "source": "Added.",
+      "anatomy": "Small inverse box above (or below) the trigger, optional shortcut.",
+      "properties": [
+        {
+          "name": "content",
+          "figmaType": "Text",
+          "values": "One short phrase"
+        },
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "top · bottom"
+        },
+        {
+          "name": "shortcut",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "delay",
+          "figmaType": "Number",
+          "values": "Default 400ms on hover; instant on focus"
+        }
+      ],
+      "states": "Shows on hover after a delay, immediately on keyboard focus; Esc hides.",
+      "responsive": "Touch devices don't show tooltips; anything essential must also be visible or in the accessible name.",
+      "accessibility": [
+        "`role=tooltip`, linked by `aria-describedby`.",
+        "Never put interactive content or essential information in a tooltip.",
+        "Icon buttons keep their own `aria-label`; the tooltip adds a visible label."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-inverse",
+          "color-text-inverse",
+          "radius-xs",
+          "shadow-sm"
+        ],
+        "type": [
+          "body-sm",
+          "mono-sm"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "A few words naming the control. Never essential information."
+      },
+      "figma": "Component `Tooltip`: Placement × Shortcut. Auto Layout horizontal, Hug, padding 6×10, radius xs. Use Figma's 'While hovering' overlay in prototypes.",
+      "documentation": "components/docs/Tooltip.md",
+      "preview": "components/previews/Tooltip.html",
+      "screenshot": "visual-reference/screenshots/Tooltip.png"
+    },
+    {
+      "name": "TopBar",
+      "group": "Navigation",
+      "export": "TopBar",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "The top of every screen: identity, navigation and a few actions; mobile and desktop forms.",
+      "source": "PDF: floating glass bar with wordmark and pill links, mobile header with back. Added: large-title variant, responsive collapse, search slot, avatar.",
+      "anatomy": "Mobile: lead (back) · title (+ subtitle) · actions (≤ 2). Large: same row + 28px title block. Desktop: wordmark · nav links · search · actions · avatar.",
+      "properties": [
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "mobile · large · desktop"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "solid (default) · glass (floating over imagery only) · transparent (on widget boards)"
+        },
+        {
+          "name": "floating",
+          "figmaType": "Boolean",
+          "values": "Inset pill bar"
+        },
+        {
+          "name": "sticky",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "title / subtitle",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "back",
+          "figmaType": "Boolean",
+          "values": ""
+        },
+        {
+          "name": "nav",
+          "figmaType": "List",
+          "values": "Desktop links"
+        },
+        {
+          "name": "search / avatar",
+          "figmaType": "Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Nav link current = ink pill, `aria-current=page`. Hover = sunken fill. Icon actions use IconButton ghost.",
+      "responsive": "Desktop bar container-queries itself: below 760px the links and search collapse into icon buttons (search, menu). Below `bp-md` use the mobile variant. Height 56 mobile, 64 desktop.",
+      "accessibility": [
+        "`<header>` landmark with a `<nav aria-label=Main>` for links.",
+        "Large title is the page `<h1>`.",
+        "Max two actions; overflow goes into a Menu."
+      ],
+      "tokens": {
+        "solid": [
+          "color-surface-default",
+          "color-border-subtle"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "color-border-glass",
+          "blur-sm",
+          "shadow-glass"
+        ],
+        "links": [
+          "color-current-bg",
+          "color-current-fg",
+          "color-text-secondary",
+          "color-surface-sunken"
+        ],
+        "type": [
+          "title-sm",
+          "title-lg",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [
+        "IconButton",
+        "SearchField"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§6",
+        "rule": "Titles match the navigation item. Subtitles add time or scope: 'Saturday', '3 this week'."
+      },
+      "figma": "Component `TopBar`: Variant × Treatment. Row Auto Layout horizontal, Fill × Fixed 56/64, padding H 12/24, gap 8/24, space-between. Desktop nav = horizontal Auto Layout of `NavLink` (Current × State). Large title adds a vertical child with padding 4/20/16.",
+      "documentation": "components/docs/TopBar.md",
+      "preview": "components/previews/TopBar.html",
+      "screenshot": "visual-reference/screenshots/TopBar.png"
+    },
+    {
+      "name": "TrustDial",
+      "group": "Pippa",
+      "export": "TrustDial",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "Lets people set how much Pip may do on its own, on a dial with clear stops.",
+      "source": "PDF: 'Your world. Your choice.' dial with tick scale and the Pipon at the centre.",
+      "anatomy": "Tick scale → track arc → olive fill to the current stop → knob → stop labels → value and description.",
+      "properties": [
+        {
+          "name": "stops",
+          "figmaType": "List",
+          "values": "label, short, description (3–5)"
+        },
+        {
+          "name": "value",
+          "figmaType": "Number",
+          "values": "Stop index"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Accessible name"
+        }
+      ],
+      "states": "Fill and active ticks use the olive on/active colour (it's a setting that is switched on to a level). Knob ring shows focus.",
+      "responsive": "Scales to its container, max 360px.",
+      "accessibility": [
+        "`role=slider` with `aria-valuetext` naming the stop.",
+        "Arrow keys, Home, End; drag and click snap to stops.",
+        "Default is the most protective stop."
+      ],
+      "tokens": {
+        "track": [
+          "color-control-track"
+        ],
+        "fill": [
+          "color-control-on"
+        ],
+        "knob": [
+          "color-surface-raised"
+        ],
+        "ticks": [
+          "color-border-strong",
+          "color-text-secondary"
+        ],
+        "type": [
+          "title-md",
+          "body-sm"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§11",
+        "rule": "Each level says what Pip will and won't do. Default is 'Ask me first'."
+      },
+      "figma": "Component `TrustDial`: Value (one variant per stop). Fixed 320×200 vector; value and description in a vertical Auto Layout below.",
+      "documentation": "components/docs/TrustDial.md",
+      "preview": "components/previews/TrustDial.html",
+      "screenshot": "visual-reference/screenshots/TrustDial.png"
+    },
+    {
+      "name": "VoiceButton",
+      "group": "Pippa",
+      "export": "VoiceButton",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "The voice control with four states: ready, listening, paused, saved.",
+      "source": "PDF: voice states Ready / Listening / Paused / Saved.",
+      "anatomy": "Circle (56 or 80) → state icon → optional label below. Listening adds a pulse ring.",
+      "properties": [
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "ready · listening · paused · saved"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "lg 56 · xl 80"
+        },
+        {
+          "name": "showLabel",
+          "figmaType": "Boolean",
+          "values": ""
+        }
+      ],
+      "states": "Ready: sage (`color-voice-ready`). Listening: olive in light, mint in dark (`color-voice-live`), pause icon, pulse ring, `aria-pressed=true`. Paused: tonal with live-coloured ring. Saved: success fill and check.",
+      "responsive": "Fixed sizes. xl only in the voice sheet.",
+      "accessibility": [
+        "Label changes with state ('Start listening', 'Pause listening', 'Resume listening').",
+        "Recording never starts without a deliberate tap; microphone permission uses PermissionRequest first.",
+        "Pulse animation stops under reduced motion; state is still shown by icon and label."
+      ],
+      "tokens": {
+        "ready": [
+          "color-voice-ready",
+          "color-voice-on-ready"
+        ],
+        "live": [
+          "color-voice-live",
+          "color-voice-on-live"
+        ],
+        "paused": [
+          "color-action-secondary"
+        ],
+        "saved": [
+          "color-feedback-success-bg",
+          "color-feedback-success-fg"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§12",
+        "rule": "Visible state words: Speak, Listening, Paused, Saved. Accessible names change with state."
+      },
+      "figma": "Component set `VoiceButton`: State × Size × Label. Fixed circle, icon instance swap (brand `voice`), pulse ring as a hidden layer shown in Listening.",
+      "documentation": "components/docs/VoiceButton.md",
+      "preview": "components/previews/VoiceButton.html",
+      "screenshot": "visual-reference/screenshots/VoiceButton.png"
+    },
+    {
+      "name": "VoiceSheet",
+      "group": "Pippa",
+      "export": "VoiceSheet",
+      "kind": "component",
+      "origin": "PDF",
+      "summary": "The voice capture sheet: live waveform, transcript, Pip's reply and send. The only expressive-glass surface.",
+      "source": "PDF: 'Listening… 00:12' glass panel with waveform, controls and 'Send note', plus Pip's reply bubble.",
+      "anatomy": "Expressive glass sheet → title + timer → waveform → live transcript → Pip reply → controls (discard · VoiceButton xl · Send note).",
+      "properties": [
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "listening · paused · saved"
+        },
+        {
+          "name": "transcript / reply",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "layout",
+          "figmaType": "Variant",
+          "values": "sheet (modal bottom sheet) · card (embedded)"
+        },
+        {
+          "name": "onSend / onDiscard / onClose",
+          "figmaType": "Events",
+          "values": ""
+        }
+      ],
+      "states": "Listening animates the waveform in the live colour; paused shows a still, muted waveform; send moves to saved.",
+      "responsive": "Bottom sheet max 560px; on desktop it can sit as a card in context.",
+      "accessibility": [
+        "Modal dialog with focus trap and Esc (sheet layout).",
+        "Transcript is an `aria-live=polite` region.",
+        "Discard is labelled; nothing is sent without pressing Send note."
+      ],
+      "tokens": {
+        "surface": [
+          "color-surface-glass-expressive",
+          "color-border-glass-expressive",
+          "blur-md",
+          "shadow-glass-expressive",
+          "radius-xl"
+        ],
+        "wave": [
+          "color-voice-live",
+          "color-text-tertiary"
+        ],
+        "type": [
+          "display-statement",
+          "mono-sm",
+          "body-lg"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon",
+        "IconButton",
+        "Surface",
+        "VoiceButton",
+        "Waveform"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "§12",
+        "rule": "Status title ('Listening…'), prompt 'Speak naturally. Pip will write it down.' Pip's reply may use 'I', never claims feelings. Nothing sends without 'Send note'."
+      },
+      "figma": "Component `VoiceSheet`: State × Reply. Vertical Auto Layout, Fill (max 560) × Hug, padding 16/24/24, gap 16. Uses `Surface/Glass expressive`; waveform as a component with Live variant.",
+      "documentation": "components/docs/VoiceSheet.md",
+      "preview": "components/previews/VoiceSheet.html",
+      "screenshot": "visual-reference/screenshots/VoiceSheet.png"
+    }
+  ],
+  "subExports": {
+    "ToastProvider": "Toast",
+    "useToast": "Toast",
+    "ProgressRing": "Progress",
+    "SkeletonGroup": "Skeleton",
+    "Waveform": "VoiceSheet",
+    "registerIcons": "Icon",
+    "resetIcons": "Icon"
+  }
+}

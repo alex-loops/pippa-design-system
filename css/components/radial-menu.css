@@ -1,0 +1,13 @@
+/* Pippa Design System v2 · radial-menu. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-radial{position:relative;width:var(--pp-rs,320px);height:var(--pp-rs,320px);margin:0 auto}
+.pp-radial--sm{--pp-rs:260px}
+.pp-radial__center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.pp-radial__center .pp-btn{width:72px;height:72px}
+.pp-radial__center .pp-icon{width:28px;height:28px}
+.pp-petal{position:absolute;left:50%;top:50%;width:92px;height:84px;margin:-42px 0 0 -46px;display:grid;place-items:center;align-content:center;gap:4px;border-radius:40px 40px 32px 32px;border:var(--stroke-hairline) solid var(--color-border-subtle);background:var(--color-surface-default);color:var(--color-text-primary);font-family:var(--font-text);font-size:13px;line-height:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .32s cubic-bezier(.2,0,0,1),opacity .2s,background-color .12s}
+.pp-radial--sm .pp-petal{width:76px;height:70px;margin:-35px 0 0 -38px;font-size:12px}
+.pp-radial--glass .pp-petal{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border-color:var(--color-border-glass);box-shadow:var(--shadow-glass)}
+.pp-petal:hover{background:var(--color-surface-raised)}
+.pp-petal:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-petal[aria-current="true"]{background:var(--color-current-bg);color:var(--color-current-fg);border-color:transparent}
+.pp-radial--closed .pp-petal{transform:translate(0,0) scale(.4)!important;opacity:0;pointer-events:none}

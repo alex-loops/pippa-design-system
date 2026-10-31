@@ -1,0 +1,19 @@
+/* Pippa Design System v2 · toast. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-toast{display:flex;align-items:center;gap:var(--space-3);min-height:52px;max-width:min(440px,calc(100vw - 32px));padding:8px 8px 8px 10px;border-radius:var(--radius-full);background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--shadow-md);font-size:14px;line-height:20px;pointer-events:auto}
+.pp-toast--multi{border-radius:var(--radius-lg);align-items:flex-start;padding:12px 8px 12px 12px}
+.pp-toast__ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--color-action-accent);color:var(--color-action-on-accent)}
+.pp-toast--error .pp-toast__ic{background:var(--color-feedback-error-bg);color:var(--color-feedback-error-fg)}
+.pp-toast--warning .pp-toast__ic{background:var(--color-feedback-warning-bg);color:var(--color-feedback-warning-fg)}
+.pp-toast--info .pp-toast__ic{background:var(--color-feedback-info-bg);color:var(--color-feedback-info-fg)}
+.pp-toast__ic .pp-icon{width:18px;height:18px;stroke-width:2}
+.pp-toast__body{flex:1;min-width:0}
+.pp-toast__desc{display:block;font-size:13px;line-height:18px;opacity:.8}
+.pp-toast__action{flex:none;height:36px;padding:0 14px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-text-inverse);font:inherit;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pp-toast__action:hover{background:var(--color-state-hover-inverse)}
+.pp-toast__close{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;opacity:.85}
+.pp-toast__close:hover{opacity:1;background:var(--color-state-hover-inverse)}
+.pp-toast__action:focus-visible,.pp-toast__close:focus-visible{outline:var(--stroke-focus) solid var(--color-surface-accent);outline-offset:2px}
+.pp-toaster{position:fixed;left:0;right:0;bottom:calc(var(--space-6) + env(safe-area-inset-bottom,0px));z-index:var(--z-toast);display:flex;flex-direction:column-reverse;align-items:center;gap:var(--space-2);padding:0 var(--space-4);pointer-events:none}
+.pp-toaster--inline{position:absolute}
+.pp-toaster .pp-toast{animation:pp-toast-in .24s cubic-bezier(.2,0,0,1)}
+@keyframes pp-toast-in{from{opacity:0;transform:translateY(12px) scale(.98)}}

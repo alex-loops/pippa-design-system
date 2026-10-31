@@ -1,0 +1,12 @@
+/* Pippa Design System v2 · segmented-control. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-seg{position:relative;display:inline-flex;padding:4px;gap:0;border-radius:var(--radius-full);background:var(--color-surface-sunken);isolation:isolate;max-width:100%}
+.pp-seg--full{display:flex;width:100%}
+.pp-seg__thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:var(--radius-full);background:var(--color-current-bg);box-shadow:var(--shadow-sm);z-index:-1;transition:transform .2s cubic-bezier(.2,0,0,1),width .2s cubic-bezier(.2,0,0,1)}
+.pp-seg__opt{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 var(--space-4);border:0;border-radius:var(--radius-full);background:none;color:var(--color-text-secondary);font-family:var(--font-text);font-size:14px;line-height:20px;cursor:pointer;white-space:nowrap;transition:color .2s cubic-bezier(.2,0,0,1)}
+.pp-seg--sm .pp-seg__opt{height:28px;padding:0 var(--space-3);font-size:13px}
+.pp-seg--lg .pp-seg__opt{height:var(--size-control-md);padding:0 var(--space-5);font-size:15px}
+.pp-seg__opt:hover{color:var(--color-text-primary)}
+.pp-seg__opt[aria-selected="true"],.pp-seg__opt[aria-checked="true"]{color:var(--color-current-fg);font-weight:500}
+.pp-seg__opt:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-seg__opt:disabled{color:var(--color-text-disabled);cursor:not-allowed}
+.pp-seg__opt .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}

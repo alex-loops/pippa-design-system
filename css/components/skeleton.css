@@ -1,0 +1,8 @@
+/* Pippa Design System v2 · skeleton. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-skel{display:block;background:linear-gradient(100deg,var(--color-surface-sunken) 30%,var(--color-surface-default) 50%,var(--color-surface-sunken) 70%);background-size:300% 100%;animation:pp-shimmer 1.6s ease-in-out infinite;border-radius:var(--radius-sm)}
+.pp-skel--text{height:12px;border-radius:6px}
+.pp-skel--title{height:20px;border-radius:8px}
+.pp-skel--circle{border-radius:50%}
+.pp-skel--pill{border-radius:var(--radius-full)}
+.pp-skel-stack{display:grid;gap:var(--space-2)}
+@keyframes pp-shimmer{from{background-position:100% 0}to{background-position:0 0}}

@@ -1,0 +1,634 @@
+{
+  "$description": "Light and dark theme specification for Pippa Design System v2 v1.0, derived 1:1 from tokens/tokens.json.",
+  "policy": {
+    "light": "Default product theme for all screens.",
+    "dark": "Applied to widget boards only in v1.0 (approved). Every semantic token has a dark value, so a full dark product theme needs no new tokens.",
+    "scoping": "Set data-theme=\"dark\" on any container to re-theme everything inside it. No component has a dark-specific variant."
+  },
+  "themes": {
+    "light": {
+      "color": {
+        "color-bg-canvas": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Page background behind everything."
+        },
+        "color-surface-default": {
+          "alias": "{palette-neutral-25}",
+          "resolved": "#FAF8F4",
+          "usage": "Cards, sheets, panels on the canvas."
+        },
+        "color-surface-raised": {
+          "alias": "{palette-neutral-0}",
+          "resolved": "#FFFFFF",
+          "usage": "Popovers, menus, modals: one step above default."
+        },
+        "color-surface-sunken": {
+          "alias": "{palette-neutral-100}",
+          "resolved": "#ECE7DE",
+          "usage": "Option pills, input wells, segmented-control tracks."
+        },
+        "color-surface-inverse": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Inverted blocks: dark promo cards, toasts."
+        },
+        "color-surface-accent": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Brand-tinted panels and highlighted modules."
+        },
+        "color-surface-glass": {
+          "alias": "rgba(255, 255, 255, 0.32)",
+          "resolved": "rgba(255, 255, 255, 0.32)",
+          "usage": "Subtle glass (optional treatment): floating widgets and cards over imagery. PDF spec: 20–40% opacity, 20–60px blur."
+        },
+        "color-surface-glass-expressive": {
+          "alias": "rgba(255, 255, 255, 0.20)",
+          "resolved": "rgba(255, 255, 255, 0.20)",
+          "usage": "Expressive glass (optional, sparing): hero overlays, voice sheet, featured modules. Always with shadow-glass-expressive."
+        },
+        "color-surface-scrim": {
+          "alias": "rgba(22, 22, 17, 0.48)",
+          "resolved": "rgba(22, 22, 17, 0.48)",
+          "usage": "Overlay behind modals and drawers."
+        },
+        "color-text-primary": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Body and headings on canvas and surfaces."
+        },
+        "color-text-secondary": {
+          "alias": "{palette-neutral-600}",
+          "resolved": "#514B3C",
+          "usage": "Supporting copy, descriptions, subtitles."
+        },
+        "color-text-tertiary": {
+          "alias": "{palette-neutral-500}",
+          "resolved": "#6E675A",
+          "usage": "Placeholders, timestamps, meta labels (still ≥4.5:1)."
+        },
+        "color-text-disabled": {
+          "alias": "{palette-neutral-300}",
+          "resolved": "#BFB4A4",
+          "usage": "Disabled labels only. Exempt from contrast; never for content."
+        },
+        "color-text-inverse": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Text on color-surface-inverse."
+        },
+        "color-text-on-glass": {
+          "alias": "{palette-neutral-0}",
+          "resolved": "#FFFFFF",
+          "usage": "Text on glass over photography. Requires the darkening layer in the glass spec."
+        },
+        "color-text-link": {
+          "alias": "{palette-green-700}",
+          "resolved": "#435134",
+          "usage": "Inline links; underline at rest."
+        },
+        "color-action-primary": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Primary button fill ('Explore →')."
+        },
+        "color-action-primary-hover": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Primary button hover."
+        },
+        "color-action-primary-pressed": {
+          "alias": "{palette-neutral-950}",
+          "resolved": "#161611",
+          "usage": "Primary button pressed."
+        },
+        "color-action-on-primary": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Label and icon on primary fill."
+        },
+        "color-action-secondary": {
+          "alias": "{palette-neutral-100}",
+          "resolved": "#ECE7DE",
+          "usage": "Tonal button fill ('Create new +')."
+        },
+        "color-action-secondary-hover": {
+          "alias": "{palette-neutral-200}",
+          "resolved": "#D9CABA",
+          "usage": "Tonal button hover."
+        },
+        "color-action-on-secondary": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Label and icon on tonal fill and on outline buttons."
+        },
+        "color-action-accent": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Voice and positive-intent actions ('Speak')."
+        },
+        "color-action-accent-hover": {
+          "alias": "{palette-green-200}",
+          "resolved": "#C9D5BC",
+          "usage": "Accent hover."
+        },
+        "color-action-on-accent": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Label on accent fill."
+        },
+        "color-action-disabled": {
+          "alias": "{palette-neutral-100}",
+          "resolved": "#ECE7DE",
+          "usage": "Any disabled control fill ('Unavailable')."
+        },
+        "color-action-on-disabled": {
+          "alias": "{palette-neutral-300}",
+          "resolved": "#BFB4A4",
+          "usage": "Label on disabled fill."
+        },
+        "color-selection-bg": {
+          "alias": "{palette-lilac-200}",
+          "resolved": "#E6DDF7",
+          "usage": "Selected pill, chip, list row ('✓ Selected')."
+        },
+        "color-selection-fg": {
+          "alias": "{palette-lilac-700}",
+          "resolved": "#57418F",
+          "usage": "Text and icon on selection-bg."
+        },
+        "color-control-checked": {
+          "alias": "{palette-lilac-600}",
+          "resolved": "#7558B8",
+          "usage": "Checkbox and radio checked fill (accessible replacement for lilac-400)."
+        },
+        "color-control-on": {
+          "alias": "{palette-green-600}",
+          "resolved": "#56663F",
+          "usage": "Toggle track when on, slider fill, progress."
+        },
+        "color-control-track": {
+          "alias": "{palette-neutral-200}",
+          "resolved": "#D9CABA",
+          "usage": "Toggle off track, slider rail."
+        },
+        "color-current-bg": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Current item: active tab, segmented-control thumb, current navigation item. Pair with aria-current or aria-selected."
+        },
+        "color-current-fg": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Label and icon on color-current-bg."
+        },
+        "color-voice-ready": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Voice button ready to listen ('Speak')."
+        },
+        "color-voice-on-ready": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Icon and label on color-voice-ready."
+        },
+        "color-voice-live": {
+          "alias": "{palette-green-600}",
+          "resolved": "#56663F",
+          "usage": "Voice button live / listening. Light deepens to olive, dark brightens to mint, plus pulse ring, pause icon and 'Listening' label."
+        },
+        "color-voice-on-live": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Icon and label on color-voice-live."
+        },
+        "color-state-hover": {
+          "alias": "rgba(127, 127, 110, 0.16)",
+          "resolved": "rgba(127, 127, 110, 0.16)",
+          "usage": "Hover layer for small controls inside filled surfaces (chip remove, toast close)."
+        },
+        "color-state-hover-inverse": {
+          "alias": "rgba(255, 255, 255, 0.12)",
+          "resolved": "rgba(255, 255, 255, 0.12)",
+          "usage": "Hover layer for controls on color-surface-inverse (toast action)."
+        },
+        "color-border-subtle": {
+          "alias": "{palette-neutral-100}",
+          "resolved": "#ECE7DE",
+          "usage": "Card outlines on canvas; barely there."
+        },
+        "color-border-default": {
+          "alias": "{palette-mist-300}",
+          "resolved": "#BDC3C6",
+          "usage": "Dividers and borders (PDF: Mist). Decorative, not for controls."
+        },
+        "color-border-strong": {
+          "alias": "{palette-neutral-500}",
+          "resolved": "#6E675A",
+          "usage": "Input and outline-button borders, unchecked boxes (≥3:1)."
+        },
+        "color-border-glass": {
+          "alias": "rgba(255, 255, 255, 0.16)",
+          "resolved": "rgba(255, 255, 255, 0.16)",
+          "usage": "1px subtle-glass edge. PDF spec: white at 10–20%."
+        },
+        "color-border-glass-expressive": {
+          "alias": "rgba(255, 255, 255, 0.48)",
+          "resolved": "rgba(255, 255, 255, 0.48)",
+          "usage": "Specular 1px edge of expressive glass."
+        },
+        "color-focus-ring": {
+          "alias": "{palette-green-700}",
+          "resolved": "#435134",
+          "usage": "2px keyboard-focus ring with 2px offset, every interactive element."
+        },
+        "color-feedback-success-bg": {
+          "alias": "{palette-green-50}",
+          "resolved": "#F1F4EC",
+          "usage": "Success banner and toast background."
+        },
+        "color-feedback-success-fg": {
+          "alias": "{palette-green-700}",
+          "resolved": "#435134",
+          "usage": "Success text and icon."
+        },
+        "color-feedback-warning-bg": {
+          "alias": "{palette-amber-100}",
+          "resolved": "#F5EAD5",
+          "usage": "Warning background (proposal)."
+        },
+        "color-feedback-warning-fg": {
+          "alias": "{palette-amber-700}",
+          "resolved": "#86561A",
+          "usage": "Warning text and icon (proposal)."
+        },
+        "color-feedback-error-bg": {
+          "alias": "{palette-red-100}",
+          "resolved": "#F6E1DB",
+          "usage": "Error background (proposal)."
+        },
+        "color-feedback-error-fg": {
+          "alias": "{palette-red-600}",
+          "resolved": "#A3412F",
+          "usage": "Error text, icon and field border (proposal)."
+        },
+        "color-feedback-info-bg": {
+          "alias": "{palette-mist-100}",
+          "resolved": "#E8EBEC",
+          "usage": "Neutral information background."
+        },
+        "color-feedback-info-fg": {
+          "alias": "{palette-mist-700}",
+          "resolved": "#4D575C",
+          "usage": "Information text and icon."
+        },
+        "color-dataviz-1": {
+          "alias": "{palette-green-600}",
+          "resolved": "#56663F",
+          "usage": "Series 1 — primary metric (PDF slides chart in olive/sage)."
+        },
+        "color-dataviz-2": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Series 2."
+        },
+        "color-dataviz-3": {
+          "alias": "{palette-clay-300}",
+          "resolved": "#B39D84",
+          "usage": "Series 3 — human / editorial."
+        },
+        "color-dataviz-4": {
+          "alias": "{palette-lilac-400}",
+          "resolved": "#B49AE6",
+          "usage": "Series 4 — spectral."
+        },
+        "color-dataviz-5": {
+          "alias": "{palette-mist-700}",
+          "resolved": "#4D575C",
+          "usage": "Series 5 — neutral reference."
+        }
+      },
+      "shadow": {
+        "shadow-none": "none",
+        "shadow-sm": "0 1px 2px rgba(47, 46, 35, 0.06), 0 1px 1px rgba(47, 46, 35, 0.04)",
+        "shadow-md": "0 4px 16px rgba(47, 46, 35, 0.08)",
+        "shadow-glass": "0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.40)",
+        "shadow-glass-expressive": "0 12px 40px rgba(47, 46, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(255, 255, 255, 0.18)",
+        "shadow-lg": "0 16px 48px rgba(47, 46, 35, 0.14)"
+      }
+    },
+    "dark": {
+      "color": {
+        "color-bg-canvas": {
+          "alias": "#121210",
+          "resolved": "#121210",
+          "usage": "Page background behind everything."
+        },
+        "color-surface-default": {
+          "alias": "{palette-neutral-900}",
+          "resolved": "#22211A",
+          "usage": "Cards, sheets, panels on the canvas."
+        },
+        "color-surface-raised": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Popovers, menus, modals: one step above default."
+        },
+        "color-surface-sunken": {
+          "alias": "{palette-neutral-950}",
+          "resolved": "#161611",
+          "usage": "Option pills, input wells, segmented-control tracks."
+        },
+        "color-surface-inverse": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Inverted blocks: dark promo cards, toasts."
+        },
+        "color-surface-accent": {
+          "alias": "{palette-green-600}",
+          "resolved": "#56663F",
+          "usage": "Brand-tinted panels and highlighted modules."
+        },
+        "color-surface-glass": {
+          "alias": "rgba(34, 33, 26, 0.48)",
+          "resolved": "rgba(34, 33, 26, 0.48)",
+          "usage": "Subtle glass (optional treatment): floating widgets and cards over imagery. PDF spec: 20–40% opacity, 20–60px blur."
+        },
+        "color-surface-glass-expressive": {
+          "alias": "rgba(47, 46, 35, 0.28)",
+          "resolved": "rgba(47, 46, 35, 0.28)",
+          "usage": "Expressive glass (optional, sparing): hero overlays, voice sheet, featured modules. Always with shadow-glass-expressive."
+        },
+        "color-surface-scrim": {
+          "alias": "rgba(0, 0, 0, 0.64)",
+          "resolved": "rgba(0, 0, 0, 0.64)",
+          "usage": "Overlay behind modals and drawers."
+        },
+        "color-text-primary": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Body and headings on canvas and surfaces."
+        },
+        "color-text-secondary": {
+          "alias": "{palette-neutral-200}",
+          "resolved": "#D9CABA",
+          "usage": "Supporting copy, descriptions, subtitles."
+        },
+        "color-text-tertiary": {
+          "alias": "{palette-neutral-300}",
+          "resolved": "#BFB4A4",
+          "usage": "Placeholders, timestamps, meta labels (still ≥4.5:1)."
+        },
+        "color-text-disabled": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Disabled labels only. Exempt from contrast; never for content."
+        },
+        "color-text-inverse": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Text on color-surface-inverse."
+        },
+        "color-text-on-glass": {
+          "alias": "{palette-neutral-0}",
+          "resolved": "#FFFFFF",
+          "usage": "Text on glass over photography. Requires the darkening layer in the glass spec."
+        },
+        "color-text-link": {
+          "alias": "{palette-green-200}",
+          "resolved": "#C9D5BC",
+          "usage": "Inline links; underline at rest."
+        },
+        "color-action-primary": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Primary button fill ('Explore →')."
+        },
+        "color-action-primary-hover": {
+          "alias": "{palette-green-200}",
+          "resolved": "#C9D5BC",
+          "usage": "Primary button hover."
+        },
+        "color-action-primary-pressed": {
+          "alias": "{palette-green-400}",
+          "resolved": "#93A57D",
+          "usage": "Primary button pressed."
+        },
+        "color-action-on-primary": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Label and icon on primary fill."
+        },
+        "color-action-secondary": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Tonal button fill ('Create new +')."
+        },
+        "color-action-secondary-hover": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Tonal button hover."
+        },
+        "color-action-on-secondary": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Label and icon on tonal fill and on outline buttons."
+        },
+        "color-action-accent": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Voice and positive-intent actions ('Speak')."
+        },
+        "color-action-accent-hover": {
+          "alias": "{palette-green-200}",
+          "resolved": "#C9D5BC",
+          "usage": "Accent hover."
+        },
+        "color-action-on-accent": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Label on accent fill."
+        },
+        "color-action-disabled": {
+          "alias": "{palette-neutral-900}",
+          "resolved": "#22211A",
+          "usage": "Any disabled control fill ('Unavailable')."
+        },
+        "color-action-on-disabled": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Label on disabled fill."
+        },
+        "color-selection-bg": {
+          "alias": "{palette-lilac-800}",
+          "resolved": "#3A2F55",
+          "usage": "Selected pill, chip, list row ('✓ Selected')."
+        },
+        "color-selection-fg": {
+          "alias": "{palette-lilac-100}",
+          "resolved": "#F1ECFA",
+          "usage": "Text and icon on selection-bg."
+        },
+        "color-control-checked": {
+          "alias": "{palette-lilac-400}",
+          "resolved": "#B49AE6",
+          "usage": "Checkbox and radio checked fill (accessible replacement for lilac-400)."
+        },
+        "color-control-on": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Toggle track when on, slider fill, progress."
+        },
+        "color-control-track": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Toggle off track, slider rail."
+        },
+        "color-current-bg": {
+          "alias": "{palette-neutral-50}",
+          "resolved": "#F4F2EC",
+          "usage": "Current item: active tab, segmented-control thumb, current navigation item. Pair with aria-current or aria-selected."
+        },
+        "color-current-fg": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Label and icon on color-current-bg."
+        },
+        "color-voice-ready": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Voice button ready to listen ('Speak')."
+        },
+        "color-voice-on-ready": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Icon and label on color-voice-ready."
+        },
+        "color-voice-live": {
+          "alias": "{palette-mint-300}",
+          "resolved": "#B5E3B0",
+          "usage": "Voice button live / listening. Light deepens to olive, dark brightens to mint, plus pulse ring, pause icon and 'Listening' label."
+        },
+        "color-voice-on-live": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Icon and label on color-voice-live."
+        },
+        "color-state-hover": {
+          "alias": "rgba(255, 255, 255, 0.10)",
+          "resolved": "rgba(255, 255, 255, 0.10)",
+          "usage": "Hover layer for small controls inside filled surfaces (chip remove, toast close)."
+        },
+        "color-state-hover-inverse": {
+          "alias": "rgba(0, 0, 0, 0.08)",
+          "resolved": "rgba(0, 0, 0, 0.08)",
+          "usage": "Hover layer for controls on color-surface-inverse (toast action)."
+        },
+        "color-border-subtle": {
+          "alias": "{palette-neutral-800}",
+          "resolved": "#2F2E23",
+          "usage": "Card outlines on canvas; barely there."
+        },
+        "color-border-default": {
+          "alias": "{palette-neutral-700}",
+          "resolved": "#3F3B2F",
+          "usage": "Dividers and borders (PDF: Mist). Decorative, not for controls."
+        },
+        "color-border-strong": {
+          "alias": "{palette-neutral-400}",
+          "resolved": "#9A9081",
+          "usage": "Input and outline-button borders, unchecked boxes (≥3:1)."
+        },
+        "color-border-glass": {
+          "alias": "rgba(255, 255, 255, 0.10)",
+          "resolved": "rgba(255, 255, 255, 0.10)",
+          "usage": "1px subtle-glass edge. PDF spec: white at 10–20%."
+        },
+        "color-border-glass-expressive": {
+          "alias": "rgba(255, 255, 255, 0.18)",
+          "resolved": "rgba(255, 255, 255, 0.18)",
+          "usage": "Specular 1px edge of expressive glass."
+        },
+        "color-focus-ring": {
+          "alias": "{palette-green-200}",
+          "resolved": "#C9D5BC",
+          "usage": "2px keyboard-focus ring with 2px offset, every interactive element."
+        },
+        "color-feedback-success-bg": {
+          "alias": "{palette-green-800}",
+          "resolved": "#2E3824",
+          "usage": "Success banner and toast background."
+        },
+        "color-feedback-success-fg": {
+          "alias": "{palette-green-100}",
+          "resolved": "#E3EAD9",
+          "usage": "Success text and icon."
+        },
+        "color-feedback-warning-bg": {
+          "alias": "#3A2C17",
+          "resolved": "#3A2C17",
+          "usage": "Warning background (proposal)."
+        },
+        "color-feedback-warning-fg": {
+          "alias": "{palette-amber-300}",
+          "resolved": "#E2B46E",
+          "usage": "Warning text and icon (proposal)."
+        },
+        "color-feedback-error-bg": {
+          "alias": "#3D1F19",
+          "resolved": "#3D1F19",
+          "usage": "Error background (proposal)."
+        },
+        "color-feedback-error-fg": {
+          "alias": "{palette-red-300}",
+          "resolved": "#E8A291",
+          "usage": "Error text, icon and field border (proposal)."
+        },
+        "color-feedback-info-bg": {
+          "alias": "#22292C",
+          "resolved": "#22292C",
+          "usage": "Neutral information background."
+        },
+        "color-feedback-info-fg": {
+          "alias": "{palette-mist-100}",
+          "resolved": "#E8EBEC",
+          "usage": "Information text and icon."
+        },
+        "color-dataviz-1": {
+          "alias": "{palette-green-300}",
+          "resolved": "#B3C29F",
+          "usage": "Series 1 — primary metric (PDF slides chart in olive/sage)."
+        },
+        "color-dataviz-2": {
+          "alias": "{palette-green-500}",
+          "resolved": "#6F8259",
+          "usage": "Series 2."
+        },
+        "color-dataviz-3": {
+          "alias": "{palette-clay-300}",
+          "resolved": "#B39D84",
+          "usage": "Series 3 — human / editorial."
+        },
+        "color-dataviz-4": {
+          "alias": "{palette-lilac-400}",
+          "resolved": "#B49AE6",
+          "usage": "Series 4 — spectral."
+        },
+        "color-dataviz-5": {
+          "alias": "{palette-mist-300}",
+          "resolved": "#BDC3C6",
+          "usage": "Series 5 — neutral reference."
+        }
+      },
+      "shadow": {
+        "shadow-none": "none",
+        "shadow-sm": "0 1px 2px rgba(0, 0, 0, 0.40)",
+        "shadow-md": "0 4px 16px rgba(0, 0, 0, 0.48)",
+        "shadow-glass": "0 8px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)",
+        "shadow-glass-expressive": "0 12px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04)",
+        "shadow-lg": "0 16px 48px rgba(0, 0, 0, 0.60)"
+      }
+    }
+  }
+}

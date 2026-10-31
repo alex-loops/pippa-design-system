@@ -1,0 +1,18 @@
+/* Pippa Design System v2 · breadcrumbs. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-bc{container-type:inline-size;min-width:0}
+.pp-bc ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);list-style:none;margin:0;padding:0;font-size:14px;line-height:20px}
+.pp-bc li{display:inline-flex;align-items:center;gap:var(--space-1);min-width:0}
+.pp-bc__sep{color:var(--color-text-tertiary);width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.pp-bc__link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--space-2);border-radius:var(--radius-full);color:var(--color-text-secondary);text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-bc__link:hover{background:var(--color-surface-sunken);color:var(--color-text-primary);text-decoration:underline;text-underline-offset:3px}
+.pp-bc__link:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:1px}
+.pp-bc__current{padding:0 var(--space-2);color:var(--color-text-primary);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.pp-bc__back{display:none}
+@container (max-width: 479px){
+  .pp-bc ol{display:none}
+  .pp-bc__back{display:inline-flex;padding-left:0}
+}
+@container (max-width: 340px){
+  .pp-bottomnav--center.pp-bottomnav--compact .pp-bnitem[aria-current="page"] .pp-bnitem__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pp-bottomnav--center.pp-bottomnav--compact .pp-bnitem{padding:0 10px}
+}

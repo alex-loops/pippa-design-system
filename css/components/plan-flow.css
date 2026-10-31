@@ -1,0 +1,20 @@
+/* Pippa Design System v2 · plan-flow. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-plan{display:grid;gap:var(--space-4)}
+.pp-plan__head{display:flex;align-items:center;gap:var(--space-2)}
+.pp-plan__title{flex:1;margin:0;font-size:22px;line-height:28px;font-weight:400;letter-spacing:-0.01em}
+.pp-plan ol{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.pp-stop{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:var(--space-2) 0}
+.pp-stop::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--color-border-default)}
+.pp-stop:first-child::before{top:50%}
+.pp-stop:last-child::before{bottom:50%}
+.pp-stop:only-child::before{display:none}
+.pp-stop__node{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--shadow-sm);color:var(--color-text-primary)}
+.pp-stop--done .pp-stop__node{background:var(--color-surface-accent)}
+.pp-stop--next .pp-stop__node{background:var(--color-current-bg);color:var(--color-current-fg);border-color:transparent}
+.pp-stop__card{display:flex;align-items:center;gap:var(--space-3);min-height:var(--size-control-lg);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-radius:var(--radius-full);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-stop__time{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--color-text-secondary);flex:none;font-variant-numeric:tabular-nums}
+.pp-stop__name{flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:500}
+.pp-stop__note{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--color-text-tertiary)}
+.pp-plan__add{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--size-control-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:var(--stroke-control) dashed var(--color-border-strong);background:transparent;color:var(--color-text-secondary);font:inherit;font-size:15px;cursor:pointer}
+.pp-plan__add:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
+.pp-plan__add:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}

@@ -1,0 +1,12 @@
+/* Pippa Design System v2 · permission-request. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-perm{display:grid;gap:var(--space-4)}
+.pp-perm__head{display:flex;gap:var(--space-3);align-items:flex-start}
+.pp-perm__icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--color-surface-accent)}
+.pp-perm__title{margin:0;font-size:22px;line-height:28px;font-weight:400}
+.pp-perm__sub{margin:2px 0 0;font-size:14px;line-height:21px;color:var(--color-text-secondary)}
+.pp-perm__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.pp-perm__list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-3);font-size:14px;line-height:21px}
+.pp-perm__list b{display:block;font-weight:500;color:var(--color-text-primary)}
+.pp-perm__list span{color:var(--color-text-secondary)}
+.pp-perm__list .pp-icon{margin-top:1px;color:var(--color-text-secondary)}
+.pp-perm__foot{font-size:12px;line-height:18px;color:var(--color-text-tertiary)}

@@ -1,0 +1,6 @@
+/* Pippa Design System v2 · icon. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-icon{display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pp-icon--sm{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.pp-icon--md{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-icon--lg{width:var(--size-icon-lg);height:var(--size-icon-lg)}
+.pp-icon .pp-fill{fill:currentColor;stroke:none}

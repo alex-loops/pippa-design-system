@@ -1,0 +1,20 @@
+/* Pippa Design System v2 · progress. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-progress{display:grid;gap:var(--space-2);min-width:0}
+.pp-progress__head{display:flex;justify-content:space-between;gap:var(--space-3);font-size:13px;line-height:18px}
+.pp-progress__label{font-weight:500}
+.pp-progress__value{font-family:var(--font-mono);font-size:12px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.pp-progress__track{position:relative;height:6px;border-radius:var(--radius-full);background:var(--color-control-track);overflow:hidden}
+.pp-progress--sm .pp-progress__track{height:4px}
+.pp-progress--lg .pp-progress__track{height:10px}
+.pp-progress__fill{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--color-control-on);transition:width .32s cubic-bezier(.2,0,0,1)}
+.pp-progress--indeterminate .pp-progress__fill{width:35%;animation:pp-indet 1.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pp-indet{from{left:-35%}to{left:100%}}
+.pp-progress__help{font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
+.pp-ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.pp-ring svg{transform:rotate(-90deg);display:block}
+.pp-ring__track{stroke:var(--color-control-track);fill:none}
+.pp-ring__fill{stroke:var(--color-control-on);fill:none;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,0,0,1)}
+.pp-ring--indeterminate svg{animation:pp-spin 1.1s linear infinite}
+.pp-ring__center{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center}
+.pp-ring__num{font-family:var(--font-text);font-weight:300;letter-spacing:-0.02em;line-height:1}
+.pp-ring__cap{font-size:11px;line-height:14px;color:var(--color-text-tertiary);margin-top:2px}

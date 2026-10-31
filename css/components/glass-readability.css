@@ -1,0 +1,7 @@
+/* Pippa Design System v2 · glass-readability. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* Readability on glass: tertiary text is promoted to secondary on every glass surface */
+.pp-surface--glass .pp-widget__sub,.pp-surface--glass-expressive .pp-widget__sub,.pp-surface--glass .pp-field__help,.pp-surface--glass .pp-approve__status,.pp-popover--glass .pp-mitem__desc,.pp-modal--glass .pp-modal__desc,.pp-sheet--glass .pp-modal__desc{color:var(--color-text-secondary)}
+@media (prefers-reduced-motion: reduce){
+  .pp-wave--live i{animation:none;height:var(--h,50%)}
+  .pp-voicebtn::after{animation:none!important}
+}

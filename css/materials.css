@@ -1,0 +1,85 @@
+/* Pippa Design System v2 · materials: the UI kit gloss, glass and glow for every component. Loaded last so it layers over the v1 component styles. */
+/* =================== v2 · UI kit materials (UX+UI+SVG-kit, Oct 2026) ===================
+   Light theme uses the kit's gradients and soft shadow; dark widgets keep the v1 flat tokens.
+   Materials are read through --pp-m-* so dark scopes fall back without duplicate rules. */
+:root,[data-theme="light"]{--pp-m-primary:var(--gradient-dark);--pp-m-tonal:var(--gradient-cream);--pp-m-accent:var(--gradient-sage);--pp-m-selected:var(--gradient-lilac);--pp-m-disabled:var(--gradient-disabled);--pp-m-input:var(--gradient-input);--pp-m-on:var(--gradient-toggle);--pp-m-card:var(--gradient-cream);--pp-m-glass:var(--gradient-glass);--pp-m-glow:var(--gradient-green-glow);--pp-m-edge:rgba(255,255,255,.9);--pp-m-highlight:inset 0 0 0 1px rgba(255,255,255,.65);--pp-m-highlight-dark:inset 0 0 0 1px rgba(255,255,255,.36);--pp-m-shadow:var(--shadow-soft);--pp-icon-knockout:var(--color-bg-canvas)}
+[data-theme="dark"]{--pp-m-primary:var(--color-action-primary);--pp-m-tonal:var(--color-action-secondary);--pp-m-accent:var(--color-action-accent);--pp-m-selected:var(--color-selection-bg);--pp-m-disabled:var(--color-action-disabled);--pp-m-input:var(--color-surface-raised);--pp-m-on:var(--color-control-on);--pp-m-card:var(--color-surface-default);--pp-m-glass:var(--color-surface-glass);--pp-m-glow:var(--color-voice-live);--pp-m-edge:var(--color-border-subtle);--pp-m-highlight:inset 0 0 0 0 transparent;--pp-m-highlight-dark:inset 0 0 0 0 transparent;--pp-m-shadow:var(--shadow-sm);--pp-icon-knockout:var(--color-surface-default)}
+/* Icons: kit glyphs carry their own strokes and nodes */
+.pp-icon--kit{stroke:none;fill:none}
+/* Buttons: gloss fill, hairline white edge, inner highlight, soft shadow */
+.pp-btn--primary{background:var(--pp-m-primary);border-color:var(--pp-m-edge);box-shadow:var(--pp-m-highlight-dark),var(--pp-m-shadow)}
+.pp-btn--primary:hover,.pp-btn--primary.is-hover{background:var(--pp-m-primary);filter:brightness(1.12)}
+.pp-btn--primary:active,.pp-btn--primary.is-pressed{background:var(--pp-m-primary);filter:brightness(.9)}
+.pp-btn--tonal{background:var(--pp-m-tonal);border-color:var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+.pp-btn--tonal:hover,.pp-btn--tonal.is-hover{background:var(--pp-m-tonal);filter:brightness(.98)}
+.pp-btn--tonal:active,.pp-btn--tonal.is-pressed{background:var(--pp-m-tonal);filter:brightness(.95);box-shadow:var(--shadow-none)}
+.pp-btn--outline{background:var(--pp-m-tonal);box-shadow:var(--pp-m-shadow)}
+.pp-btn--accent{background:var(--pp-m-accent);border-color:var(--pp-m-edge);box-shadow:var(--pp-m-highlight),var(--pp-m-shadow)}
+.pp-btn--accent:hover,.pp-btn--accent.is-hover{background:var(--pp-m-accent);filter:brightness(1.04)}
+.pp-btn--accent:active,.pp-btn--accent.is-pressed{background:var(--pp-m-accent);filter:brightness(.94)}
+.pp-btn:disabled,.pp-btn.is-disabled{background:var(--pp-m-disabled);border-color:var(--color-border-subtle);box-shadow:none}
+/* Chips: suggestion = cream pill with soft shadow; selected = lilac gloss */
+.pp-chip--suggestion{background:var(--pp-m-tonal);border-color:var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+.pp-chip[aria-pressed="true"]{background:var(--pp-m-selected);border-color:var(--pp-m-edge);box-shadow:var(--pp-m-highlight)}
+/* Checkbox: lilac gloss square with the kit's spark (diamond of nodes) instead of a tick */
+.pp-check__box{border-radius:24%}
+.pp-check__box:checked,.pp-check__box:indeterminate{background:var(--pp-m-selected);border-color:var(--color-selection-bg)}
+/* Spark selection mark (kit spark: diamond of four nodes), drawn on the 22px indicator grid: the 64-grid glyph scaled to 14px and centred (translate 4, scale .21875).
+   The mask layer covers the indicator's border box (inset = -stroke-control) at 100%, so it is never positioned separately from the box.
+   OptionList also draws its selected ring (1.5px = stroke-control) in the same mask, so ring and mark are one vector image and stay concentric at any zoom. */
+:root{--pp-spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='translate(4 4) scale(.21875)'%3E%3Cpath d='M16 32 L32 16 L48 32 L32 48 Z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");--pp-spark-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='translate(4 4) scale(.21875)'%3E%3Cpath d='M16 32 L32 16 L48 32 L32 48 Z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3C/g%3E%3Ccircle cx='11' cy='11' r='10.25' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");--pp-spark-square:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='translate(4 4) scale(.21875)'%3E%3Cpath d='M16 32 L32 16 L48 32 L32 48 Z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='32' r='5'/%3E%3Ccircle cx='32' cy='16' r='5'/%3E%3Ccircle cx='48' cy='32' r='5'/%3E%3Ccircle cx='32' cy='48' r='5'/%3E%3C/g%3E%3Crect x='.75' y='.75' width='20.5' height='20.5' rx='4.53' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
+.pp-check__box:checked::after{position:absolute;inset:calc(-1 * var(--stroke-control));width:auto;height:auto;border:0;transform:none;background:var(--color-selection-fg);-webkit-mask:var(--pp-spark) 0 0/100% 100% no-repeat;mask:var(--pp-spark) 0 0/100% 100% no-repeat}
+.pp-check__box:indeterminate::after{border-bottom-color:var(--color-selection-fg)}
+.pp-check__box--radio{border-radius:50%}
+.pp-check__box--radio::after{display:none}
+/* Radio: olive ring, cream gap, olive gloss dot (kit radio-selected: 3/44 ring, 30/44 dot) */
+.pp-check__box--radio:checked{background:var(--pp-m-on);border-color:var(--color-control-on);box-shadow:inset 0 0 0 2px var(--color-surface-raised)}
+/* Switch: olive gloss track; cream knob with the spark glyph */
+.pp-switch[aria-checked="true"] .pp-switch__track{background:var(--pp-m-on)}
+.pp-switch__track{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.pp-switch__knob{box-shadow:var(--pp-m-shadow);color:var(--color-text-tertiary)}
+.pp-switch__knob .pp-icon{opacity:1;width:12px;height:12px}
+.pp-switch[aria-checked="true"] .pp-switch__knob{color:var(--color-text-primary)}
+/* Slider: olive gloss fill on a soft grey track; cream thumb */
+.pp-slider input::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(to right,var(--color-control-on) 0 var(--p),var(--color-control-track) var(--p) 100%)}
+.pp-slider input::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8.5px;background:var(--color-surface-raised);border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+.pp-slider input::-moz-range-progress{height:7px;background:var(--pp-m-on)}
+.pp-slider input::-moz-range-thumb{background:var(--color-surface-raised);border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+/* Segmented: cream track, dark gloss thumb */
+.pp-seg{background:var(--pp-m-tonal);box-shadow:inset 0 0 0 1px var(--color-border-subtle)}
+.pp-seg__thumb{background:var(--pp-m-primary)}
+/* Fields: soft input well; focus keeps the accessible ring */
+.pp-control{background:var(--pp-m-input);border-color:var(--color-border-subtle);border-radius:var(--radius-md)}
+.pp-control:hover,.pp-control.is-hover{border-color:var(--color-border-strong)}
+.pp-control--search{background:var(--pp-m-input);border-color:var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+.pp-composer__box{background:var(--pp-m-input);border-color:var(--color-border-subtle)}
+/* Cards and surfaces: cream card with white edge; frosted glass gradient; soft elevation */
+.pp-surface--solid{background:var(--pp-m-card);border-color:var(--pp-m-edge)}
+.pp-surface--glass{background:var(--pp-m-glass);border-color:var(--pp-m-edge);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),var(--shadow-glass)}
+.pp-surface--elev-1{box-shadow:var(--pp-m-shadow)}
+.pp-option{background:var(--pp-m-tonal);border-color:var(--color-border-subtle)}
+.pp-option[aria-checked="true"]{background:var(--pp-m-selected)}
+/* OptionList indicator = the Checkbox's selected mark in every context (solid, glass, dark): lilac gloss fill, 14px spark mask, centred. Edge in color-selection-fg so the ring stays visible on the lilac selected row. */
+.pp-option__ind{position:relative}
+.pp-option--multiple .pp-option__ind{border-radius:24%}
+.pp-option__ind::after{content:"";position:absolute;inset:calc(-1 * var(--stroke-control));background:var(--color-selection-fg);-webkit-mask:var(--pp-spark-ring) 0 0/100% 100% no-repeat;mask:var(--pp-spark-ring) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .2s cubic-bezier(.2,0,0,1)}
+.pp-option[aria-checked="true"] .pp-option__ind::after{opacity:1}
+.pp-option[aria-checked="true"] .pp-option__ind,.pp-options--glass .pp-option[aria-checked="true"] .pp-option__ind,[data-theme="dark"] .pp-options--glass .pp-option[aria-checked="true"] .pp-option__ind,.pp-options--glass[data-theme="dark"] .pp-option[aria-checked="true"] .pp-option__ind{background:var(--pp-m-selected);border-color:transparent;color:var(--color-selection-fg)}
+.pp-option--multiple .pp-option__ind::after{-webkit-mask-image:var(--pp-spark-square);mask-image:var(--pp-spark-square)}
+.pp-options--glass .pp-option--multiple .pp-option__ind::after{-webkit-mask-image:var(--pp-spark-ring);mask-image:var(--pp-spark-ring)}
+@media (prefers-reduced-motion:reduce){.pp-option__ind::after{transition:none}}
+@media (forced-colors:active){.pp-option__ind::after{background:CanvasText}}
+/* Prismatic backdrop (kit surface-prismatic): blooms over the prism base, for voice and hero areas */
+.pp-prismatic{background:var(--gradient-bloom-mint) 60% 0/60% 88% no-repeat,var(--gradient-bloom-cream) 0 100%/53% 63% no-repeat,var(--gradient-bloom-pink) 50% 55%/80% 78% no-repeat,var(--gradient-prism)}
+/* Voice: ready = sage gloss; listening = green glow with a soft halo; saved = light sage */
+.pp-voicebtn{background:var(--pp-m-accent);box-shadow:var(--pp-m-highlight),var(--pp-m-shadow)}
+.pp-voicebtn[data-state="listening"]{background:var(--pp-m-glow);box-shadow:0 0 0 6px rgba(185,219,153,.35),0 0 24px 6px rgba(143,184,102,.35)}
+.pp-voicebtn[data-state="paused"]{background:var(--pp-m-tonal)}
+/* Toast: cream pill with a success halo (kit toast-voice-saved) */
+.pp-toast{background:var(--pp-m-card);color:var(--color-text-primary);border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+.pp-toast__ic{background:var(--color-feedback-success-bg);color:var(--color-feedback-success-fg)}
+.pp-toast__action{color:var(--color-text-primary)}
+.pp-toast__action:hover,.pp-toast__close:hover{background:var(--color-state-hover)}
+.pp-toast__action:focus-visible,.pp-toast__close:focus-visible{outline-color:var(--color-focus-ring)}
+[data-theme="dark"] .pp-toast,.pp-toast[data-theme="dark"]{color:var(--color-text-primary)}
+[data-theme="dark"] .pp-switch[aria-checked="true"] .pp-switch__knob,.pp-switch[data-theme="dark"][aria-checked="true"] .pp-switch__knob{color:var(--color-surface-default)}

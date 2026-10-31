@@ -1,0 +1,809 @@
+{
+  "$description": "Pippa Design System v2 component \u2192 semantic token bindings (stages 3a\u20133d). Use to bind Figma component layers to variables.",
+  "components": {
+    "Icon": {
+      "size": [
+        "size-icon-sm",
+        "size-icon-md",
+        "size-icon-lg"
+      ],
+      "colour": [
+        "inherits text token of parent"
+      ]
+    },
+    "Surface": {
+      "solid": [
+        "color-surface-default",
+        "color-border-subtle",
+        "shadow-none"
+      ],
+      "raised": [
+        "color-surface-raised",
+        "shadow-sm",
+        "shadow-md",
+        "shadow-lg"
+      ],
+      "sunken": [
+        "color-surface-sunken"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-sm",
+        "shadow-glass"
+      ],
+      "glass-expressive": [
+        "color-surface-glass-expressive",
+        "color-border-glass-expressive",
+        "blur-md",
+        "shadow-glass-expressive"
+      ],
+      "radius": [
+        "radius-md",
+        "radius-lg",
+        "radius-xl",
+        "radius-full"
+      ],
+      "padding": [
+        "space-3",
+        "space-4",
+        "space-5",
+        "space-6"
+      ]
+    },
+    "Button": {
+      "primary": [
+        "color-action-primary",
+        "color-action-primary-hover",
+        "color-action-primary-pressed",
+        "color-action-on-primary"
+      ],
+      "tonal": [
+        "color-action-secondary",
+        "color-action-secondary-hover",
+        "color-action-on-secondary",
+        "shadow-sm"
+      ],
+      "outline": [
+        "color-border-strong",
+        "color-action-on-secondary",
+        "color-surface-sunken"
+      ],
+      "accent": [
+        "color-action-accent",
+        "color-action-accent-hover",
+        "color-action-on-accent"
+      ],
+      "ghost": [
+        "color-text-primary",
+        "color-surface-sunken"
+      ],
+      "danger": [
+        "color-feedback-error-bg",
+        "color-feedback-error-fg"
+      ],
+      "disabled": [
+        "color-action-disabled",
+        "color-action-on-disabled"
+      ],
+      "shape": [
+        "radius-full",
+        "size-control-sm",
+        "size-control-md",
+        "size-control-lg",
+        "space-2",
+        "stroke-focus",
+        "color-focus-ring"
+      ],
+      "type": [
+        "label-md",
+        "label-sm",
+        "label-lg"
+      ]
+    },
+    "IconButton": {
+      "same as Button": [
+        "color-action-*",
+        "radius-full",
+        "size-control-*",
+        "size-icon-*"
+      ]
+    },
+    "ButtonGroup": {
+      "gap": [
+        "space-3"
+      ]
+    },
+    "Chip": {
+      "filter": [
+        "color-border-strong",
+        "color-selection-bg",
+        "color-selection-fg"
+      ],
+      "suggestion": [
+        "color-action-secondary",
+        "color-action-secondary-hover"
+      ],
+      "remove": [
+        "color-state-hover"
+      ],
+      "shape": [
+        "radius-full",
+        "size-control-sm",
+        "size-control-md"
+      ],
+      "type": [
+        "body-compact",
+        "body-md"
+      ]
+    },
+    "TextField": {
+      "container": [
+        "color-surface-raised",
+        "color-border-strong",
+        "radius-md",
+        "size-control-sm",
+        "size-control-md",
+        "size-control-lg"
+      ],
+      "focus": [
+        "color-focus-ring",
+        "color-feedback-success-bg"
+      ],
+      "error": [
+        "color-feedback-error-fg",
+        "color-feedback-error-bg"
+      ],
+      "disabled": [
+        "color-action-disabled",
+        "color-action-on-disabled"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-tertiary",
+        "body-md",
+        "label-sm",
+        "body-sm"
+      ]
+    },
+    "SearchField": {
+      "container": [
+        "color-surface-sunken",
+        "color-surface-raised",
+        "radius-full"
+      ],
+      "focus": [
+        "color-focus-ring"
+      ]
+    },
+    "TextArea": {
+      "container": [
+        "color-surface-raised",
+        "color-border-strong",
+        "radius-md",
+        "size-control-sm",
+        "size-control-md",
+        "size-control-lg"
+      ],
+      "focus": [
+        "color-focus-ring",
+        "color-feedback-success-bg"
+      ],
+      "error": [
+        "color-feedback-error-fg",
+        "color-feedback-error-bg"
+      ],
+      "disabled": [
+        "color-action-disabled",
+        "color-action-on-disabled"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-tertiary",
+        "body-md",
+        "label-sm",
+        "body-sm"
+      ]
+    },
+    "Select": {
+      "container": [
+        "color-surface-raised",
+        "color-border-strong",
+        "radius-md",
+        "size-control-sm",
+        "size-control-md",
+        "size-control-lg"
+      ],
+      "focus": [
+        "color-focus-ring",
+        "color-feedback-success-bg"
+      ],
+      "error": [
+        "color-feedback-error-fg",
+        "color-feedback-error-bg"
+      ],
+      "disabled": [
+        "color-action-disabled",
+        "color-action-on-disabled"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-tertiary",
+        "body-md",
+        "label-sm",
+        "body-sm"
+      ]
+    },
+    "Checkbox": {
+      "box": [
+        "color-border-strong",
+        "color-surface-raised",
+        "color-control-checked",
+        "color-action-on-primary",
+        "stroke-control"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-tertiary"
+      ],
+      "focus": [
+        "color-focus-ring"
+      ]
+    },
+    "RadioGroup": {
+      "same as Checkbox": [
+        "color-control-checked",
+        "color-border-strong",
+        "color-surface-raised"
+      ]
+    },
+    "Switch": {
+      "track": [
+        "color-control-on",
+        "color-control-track"
+      ],
+      "knob": [
+        "color-surface-raised",
+        "shadow-sm"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-secondary",
+        "color-text-tertiary"
+      ],
+      "focus": [
+        "color-focus-ring"
+      ]
+    },
+    "OptionList": {
+      "pill": [
+        "color-action-secondary",
+        "color-action-secondary-hover",
+        "radius-full",
+        "size-control-md"
+      ],
+      "selected": [
+        "color-selection-bg",
+        "color-selection-fg",
+        "color-control-checked"
+      ],
+      "glass": [
+        "color-border-glass"
+      ]
+    },
+    "Slider": {
+      "track": [
+        "color-control-on",
+        "color-control-track"
+      ],
+      "thumb": [
+        "color-surface-raised",
+        "shadow-sm"
+      ],
+      "value": [
+        "mono-sm"
+      ]
+    },
+    "Tabs": {
+      "current": [
+        "color-current-bg",
+        "color-current-fg"
+      ],
+      "rest": [
+        "color-text-secondary",
+        "color-text-primary",
+        "color-surface-sunken",
+        "color-border-default"
+      ],
+      "shape": [
+        "radius-full",
+        "size-control-sm",
+        "size-control-md",
+        "stroke-focus"
+      ]
+    },
+    "SegmentedControl": {
+      "track": [
+        "color-surface-sunken",
+        "radius-full"
+      ],
+      "thumb": [
+        "color-current-bg",
+        "color-current-fg",
+        "shadow-sm"
+      ],
+      "rest": [
+        "color-text-secondary"
+      ]
+    },
+    "TopBar": {
+      "solid": [
+        "color-surface-default",
+        "color-border-subtle"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-sm",
+        "shadow-glass"
+      ],
+      "links": [
+        "color-current-bg",
+        "color-current-fg",
+        "color-text-secondary",
+        "color-surface-sunken"
+      ],
+      "type": [
+        "title-sm",
+        "title-lg",
+        "body-sm"
+      ]
+    },
+    "BottomNav": {
+      "bar": [
+        "color-surface-default",
+        "color-border-subtle",
+        "shadow-md",
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-sm",
+        "shadow-glass",
+        "radius-full"
+      ],
+      "current": [
+        "color-current-bg",
+        "color-current-fg"
+      ],
+      "badge": [
+        "color-feedback-error-fg",
+        "color-action-on-primary"
+      ],
+      "voice": [
+        "color-action-accent",
+        "size-control-lg"
+      ]
+    },
+    "Sidebar": {
+      "surface": [
+        "color-surface-default",
+        "color-border-subtle"
+      ],
+      "items": [
+        "color-current-bg",
+        "color-current-fg",
+        "color-text-secondary",
+        "color-surface-sunken",
+        "size-control-md",
+        "radius-full"
+      ],
+      "titles": [
+        "color-text-tertiary"
+      ]
+    },
+    "Menu": {
+      "popover": [
+        "color-surface-raised",
+        "color-border-subtle",
+        "shadow-md",
+        "radius-lg",
+        "z-dropdown"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-md",
+        "shadow-glass"
+      ],
+      "items": [
+        "color-surface-sunken",
+        "color-text-secondary",
+        "radius-md",
+        "size-control-md"
+      ],
+      "checked": [
+        "color-selection-bg",
+        "color-selection-fg",
+        "color-control-checked"
+      ],
+      "danger": [
+        "color-feedback-error-fg",
+        "color-feedback-error-bg"
+      ]
+    },
+    "Listbox": {
+      "trigger": [
+        "(as TextField)"
+      ],
+      "popover": [
+        "color-surface-raised",
+        "shadow-md",
+        "radius-lg"
+      ],
+      "selected": [
+        "color-selection-bg",
+        "color-selection-fg",
+        "color-control-checked"
+      ]
+    },
+    "Breadcrumbs": {
+      "links": [
+        "color-text-secondary",
+        "color-text-primary",
+        "color-surface-sunken",
+        "radius-full"
+      ],
+      "separator": [
+        "color-text-tertiary",
+        "size-icon-sm"
+      ]
+    },
+    "NavigationPatterns": {
+      "see components": [
+        "TopBar",
+        "Sidebar",
+        "BottomNav",
+        "Tabs",
+        "Breadcrumbs",
+        "SegmentedControl"
+      ]
+    },
+    "Badge": {
+      "tones": [
+        "color-surface-sunken",
+        "color-surface-accent",
+        "color-feedback-info-bg",
+        "color-feedback-info-fg",
+        "color-feedback-success-bg",
+        "color-feedback-success-fg",
+        "color-feedback-warning-bg",
+        "color-feedback-warning-fg",
+        "color-feedback-error-bg",
+        "color-feedback-error-fg"
+      ],
+      "count": [
+        "color-feedback-error-fg",
+        "color-action-on-primary"
+      ],
+      "shape": [
+        "radius-full"
+      ]
+    },
+    "Banner": {
+      "tones": [
+        "color-feedback-*-bg",
+        "color-feedback-*-fg"
+      ],
+      "neutral": [
+        "color-surface-default",
+        "color-border-subtle"
+      ],
+      "text": [
+        "color-text-primary",
+        "color-text-secondary"
+      ],
+      "shape": [
+        "radius-lg",
+        "space-4"
+      ]
+    },
+    "Toast": {
+      "surface": [
+        "color-surface-inverse",
+        "color-text-inverse",
+        "shadow-md",
+        "radius-full",
+        "radius-lg",
+        "z-toast"
+      ],
+      "hover": [
+        "color-state-hover-inverse"
+      ],
+      "icon": [
+        "color-action-accent",
+        "color-action-on-accent",
+        "color-feedback-*-bg",
+        "color-feedback-*-fg"
+      ]
+    },
+    "Progress": {
+      "fill": [
+        "color-control-on"
+      ],
+      "track": [
+        "color-control-track"
+      ],
+      "text": [
+        "color-text-secondary",
+        "color-text-tertiary",
+        "mono-sm",
+        "numeral-lg"
+      ]
+    },
+    "Skeleton": {
+      "fill": [
+        "color-surface-sunken",
+        "color-surface-default"
+      ],
+      "shape": [
+        "radius-sm",
+        "radius-full"
+      ]
+    },
+    "EmptyState": {
+      "art": [
+        "color-surface-accent",
+        "color-text-primary"
+      ],
+      "text": [
+        "title-md",
+        "body-md",
+        "color-text-secondary"
+      ]
+    },
+    "Tooltip": {
+      "surface": [
+        "color-surface-inverse",
+        "color-text-inverse",
+        "radius-xs",
+        "shadow-sm"
+      ],
+      "type": [
+        "body-sm",
+        "mono-sm"
+      ]
+    },
+    "Popover": {
+      "surface": [
+        "color-surface-raised",
+        "color-border-subtle",
+        "shadow-md",
+        "radius-lg"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-md",
+        "shadow-glass"
+      ]
+    },
+    "Modal": {
+      "scrim": [
+        "color-surface-scrim",
+        "z-overlay"
+      ],
+      "dialog": [
+        "color-surface-raised",
+        "shadow-lg",
+        "radius-xl",
+        "z-modal"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-md",
+        "shadow-glass"
+      ],
+      "icon": [
+        "color-surface-accent",
+        "color-feedback-error-bg",
+        "color-feedback-error-fg"
+      ],
+      "type": [
+        "title-md",
+        "body-md"
+      ]
+    },
+    "Sheet": {
+      "surface": [
+        "color-surface-raised",
+        "shadow-lg",
+        "radius-xl",
+        "z-modal"
+      ],
+      "glass": [
+        "color-surface-glass",
+        "color-border-glass",
+        "blur-lg"
+      ],
+      "handle": [
+        "color-border-default"
+      ],
+      "footer": [
+        "color-border-subtle"
+      ]
+    },
+    "OverviewCard": {
+      "surface": [
+        "color-surface-default",
+        "color-surface-glass",
+        "radius-xl"
+      ],
+      "type": [
+        "numeral-dot",
+        "numeral-dot-lg",
+        "mono-sm",
+        "title-sm"
+      ],
+      "on glass": [
+        "color-text-secondary"
+      ]
+    },
+    "StatCard": {
+      "surface": [
+        "color-surface-default",
+        "color-surface-glass",
+        "radius-xl",
+        "shadow-md"
+      ],
+      "icon": [
+        "color-border-strong"
+      ],
+      "type": [
+        "numeral-lg",
+        "body-sm"
+      ]
+    },
+    "MediaCard": {
+      "surface": [
+        "color-surface-default",
+        "radius-xl",
+        "radius-lg"
+      ],
+      "art": [
+        "palette spectral stops (placeholder only)"
+      ]
+    },
+    "VoiceButton": {
+      "ready": [
+        "color-voice-ready",
+        "color-voice-on-ready"
+      ],
+      "live": [
+        "color-voice-live",
+        "color-voice-on-live"
+      ],
+      "paused": [
+        "color-action-secondary"
+      ],
+      "saved": [
+        "color-feedback-success-bg",
+        "color-feedback-success-fg"
+      ]
+    },
+    "VoiceSheet": {
+      "surface": [
+        "color-surface-glass-expressive",
+        "color-border-glass-expressive",
+        "blur-md",
+        "shadow-glass-expressive",
+        "radius-xl"
+      ],
+      "wave": [
+        "color-voice-live",
+        "color-text-tertiary"
+      ],
+      "type": [
+        "display-statement",
+        "mono-sm",
+        "body-lg"
+      ]
+    },
+    "Composer": {
+      "box": [
+        "color-surface-sunken",
+        "color-surface-raised",
+        "color-focus-ring",
+        "radius-xl"
+      ],
+      "text": [
+        "body-lg",
+        "color-text-tertiary"
+      ]
+    },
+    "RadialMenu": {
+      "petals": [
+        "color-surface-default",
+        "color-border-subtle",
+        "shadow-sm",
+        "color-surface-glass"
+      ],
+      "current": [
+        "color-current-bg",
+        "color-current-fg"
+      ],
+      "centre": [
+        "color-action-primary"
+      ]
+    },
+    "PlanFlow": {
+      "nodes": [
+        "color-surface-default",
+        "color-surface-accent",
+        "color-current-bg",
+        "color-current-fg"
+      ],
+      "line": [
+        "color-border-default"
+      ],
+      "add": [
+        "color-border-strong"
+      ]
+    },
+    "ApprovalCard": {
+      "surface": [
+        "color-surface-default",
+        "color-surface-glass",
+        "radius-xl"
+      ],
+      "icon": [
+        "color-surface-accent"
+      ],
+      "status": [
+        "color-feedback-warning-fg",
+        "color-text-tertiary"
+      ]
+    },
+    "TrustDial": {
+      "track": [
+        "color-control-track"
+      ],
+      "fill": [
+        "color-control-on"
+      ],
+      "knob": [
+        "color-surface-raised"
+      ],
+      "ticks": [
+        "color-border-strong",
+        "color-text-secondary"
+      ],
+      "type": [
+        "title-md",
+        "body-sm"
+      ]
+    },
+    "PermissionRequest": {
+      "surface": [
+        "color-surface-default",
+        "radius-xl"
+      ],
+      "icon": [
+        "color-surface-accent"
+      ],
+      "text": [
+        "color-text-secondary",
+        "color-text-tertiary"
+      ]
+    },
+    "Screens": {
+      "see components": [
+        "OverviewCard",
+        "Composer",
+        "PlanFlow",
+        "ApprovalCard",
+        "TrustDial",
+        "VoiceSheet"
+      ]
+    }
+  }
+}

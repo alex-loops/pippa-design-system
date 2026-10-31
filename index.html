@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · Components</title>
+<link rel="stylesheet" href="css/pippa.css">
+<style>
+body{margin:0;padding:40px 24px 64px;background:var(--color-bg-canvas);font-family:var(--font-text);color:var(--color-text-primary)}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:var(--space-8)}
+header img{height:40px;width:auto}
+header p{margin:var(--space-2) 0 0;color:var(--color-text-secondary)}
+h2{margin:var(--space-10) 0 var(--space-3);color:var(--color-text-secondary)}
+.cat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3)}
+.cat a{display:grid;gap:var(--space-1);height:100%;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);color:inherit;text-decoration:none}
+.cat a:hover{background:var(--color-surface-raised);box-shadow:var(--shadow-sm)}
+.cat a:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.cat strong{font-weight:500}
+.cat span{font-size:13px;line-height:18px;color:var(--color-text-secondary)}
+.glows,.icons{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-3)}
+.glows{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.icons{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.glows li,.icons li{display:grid;gap:var(--space-2);justify-items:center;padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);font-size:12px;line-height:16px;color:var(--color-text-secondary);text-align:center}
+.glows img{width:100%;height:auto;border-radius:var(--radius-md)}
+.icons img{width:40px;height:40px}
+</style>
+</head>
+<body class="pp-root">
+<div class="wrap">
+<header><div><img src="assets/logos/pippa-wordmark-black.svg" alt="pippa"><p class="t-body-md">Pippa Design System v2 · HTML/CSS components. Less noise. Better choices. More agency.</p></div></header>
+<h2 class="t-overline">Foundations</h2>
+<ul class="cat">
+<li><a href="components/Icon/index.html"><strong>Icon</strong><span>Stroke icons in two tiers: stable utility glyphs shared by every component, and a small set of swappable Pippa brand icons.</span></a></li>
+<li><a href="components/Surface/index.html"><strong>Surface</strong><span>The container every card, widget, sheet and floating bar is built on; it owns the solid or glass treatment so components never style their own backgrounds.</span></a></li>
+<li><a href="components/DotMatrix/index.html"><strong>DotMatrix</strong><span>Pippa's 5×7 round-dot lettering for one readout or a short capital title: three sizes, solid or outline.</span></a></li>
+</ul>
+<h2 class="t-overline">Actions</h2>
+<ul class="cat">
+<li><a href="components/Button/index.html"><strong>Button</strong><span>Pill-shaped action with one label and optional leading or trailing icon; the main way people act in Pippa.</span></a></li>
+<li><a href="components/ButtonGroup/index.html"><strong>ButtonGroup</strong><span>Lays out related buttons with consistent spacing, alignment and mobile stacking.</span></a></li>
+<li><a href="components/Chip/index.html"><strong>Chip</strong><span>Compact pill for filtering, quick suggestions or removable entries.</span></a></li>
+<li><a href="components/IconButton/index.html"><strong>IconButton</strong><span>A circular button with one icon and a required accessible label, for compact or repeated actions.</span></a></li>
+</ul>
+<h2 class="t-overline">Forms</h2>
+<ul class="cat">
+<li><a href="components/Checkbox/index.html"><strong>Checkbox</strong><span>Square checkbox for independent on/off choices and lists, with indeterminate parent state.</span></a></li>
+<li><a href="components/OptionList/index.html"><strong>OptionList</strong><span>Pippa's pill options for picking one or several items, with large tap targets.</span></a></li>
+<li><a href="components/RadioGroup/index.html"><strong>RadioGroup</strong><span>Set of mutually exclusive choices with a group label.</span></a></li>
+<li><a href="components/SearchField/index.html"><strong>SearchField</strong><span>Pill search input with a leading search icon and a clear button.</span></a></li>
+<li><a href="components/Select/index.html"><strong>Select</strong><span>Field-styled native select for choosing one value from a short list.</span></a></li>
+<li><a href="components/Slider/index.html"><strong>Slider</strong><span>Choose a value along a range, such as volume or session length.</span></a></li>
+<li><a href="components/Switch/index.html"><strong>Switch</strong><span>On/off control for settings that take effect immediately; the olive 'on' signal.</span></a></li>
+<li><a href="components/TextArea/index.html"><strong>TextArea</strong><span>Multi-line input that grows with its content, with optional character count.</span></a></li>
+<li><a href="components/TextField/index.html"><strong>TextField</strong><span>Single-line input with label, optional icons, helper or error text and a character count.</span></a></li>
+</ul>
+<h2 class="t-overline">Navigation</h2>
+<ul class="cat">
+<li><a href="components/BottomNav/index.html"><strong>BottomNav</strong><span>Primary navigation on phones: 3–5 destinations, optional voice action in the centre.</span></a></li>
+<li><a href="components/Breadcrumbs/index.html"><strong>Breadcrumbs</strong><span>Shows where a page sits in the hierarchy and links back up it.</span></a></li>
+<li><a href="components/Listbox/index.html"><strong>Listbox</strong><span>Custom dropdown select for choosing one or several values with icons and descriptions.</span></a></li>
+<li><a href="components/Menu/index.html"><strong>Menu</strong><span>A short list of actions that opens from a button: options, sorting, view settings.</span></a></li>
+<li><a href="components/NavigationPatterns/index.html"><strong>NavigationPatterns</strong><span>Reference layouts showing how the navigation components combine on desktop and mobile; not a component itself.</span></a></li>
+<li><a href="components/SegmentedControl/index.html"><strong>SegmentedControl</strong><span>Compact switch between 2–4 modes or ranges, with a sliding ink thumb.</span></a></li>
+<li><a href="components/Sidebar/index.html"><strong>Sidebar</strong><span>Desktop navigation with grouped destinations, counts and a collapsible rail.</span></a></li>
+<li><a href="components/Tabs/index.html"><strong>Tabs</strong><span>Switches between views of the same content without leaving the page.</span></a></li>
+<li><a href="components/TopBar/index.html"><strong>TopBar</strong><span>The top of every screen: identity, navigation and a few actions; mobile and desktop forms.</span></a></li>
+</ul>
+<h2 class="t-overline">Feedback</h2>
+<ul class="cat">
+<li><a href="components/Badge/index.html"><strong>Badge</strong><span>Small status or category label, plus count and pip indicators on icons.</span></a></li>
+<li><a href="components/Banner/index.html"><strong>Banner</strong><span>Inline message about the state of a page or section, with optional actions.</span></a></li>
+<li><a href="components/EmptyState/index.html"><strong>EmptyState</strong><span>Explains why a space is empty and what to do next.</span></a></li>
+<li><a href="components/Progress/index.html"><strong>Progress</strong><span>Shows how far a task has got, as a bar or a ring; the ring also renders the PDF score dials.</span></a></li>
+<li><a href="components/Skeleton/index.html"><strong>Skeleton</strong><span>Placeholder shapes that mirror the real layout while content loads.</span></a></li>
+<li><a href="components/Toast/index.html"><strong>Toast</strong><span>Brief confirmation after an action, with optional undo; floats above everything.</span></a></li>
+</ul>
+<h2 class="t-overline">Overlays</h2>
+<ul class="cat">
+<li><a href="components/Modal/index.html"><strong>Modal</strong><span>Focused dialog that blocks the page until the person decides; also destructive confirmations.</span></a></li>
+<li><a href="components/Popover/index.html"><strong>Popover</strong><span>Non-modal floating panel anchored to a trigger, for explanations or small quick edits.</span></a></li>
+<li><a href="components/Sheet/index.html"><strong>Sheet</strong><span>Panel that slides in from the bottom (mobile) or side (desktop) for options, filters and secondary tasks.</span></a></li>
+<li><a href="components/Tooltip/index.html"><strong>Tooltip</strong><span>Short label that appears on hover or focus, mainly for icon-only controls.</span></a></li>
+</ul>
+<h2 class="t-overline">Widgets</h2>
+<ul class="cat">
+<li><a href="components/MediaCard/index.html"><strong>MediaCard</strong><span>Card for a suggested place or stop, or a voice note, with artwork and one action.</span></a></li>
+<li><a href="components/OverviewCard/index.html"><strong>OverviewCard</strong><span>Overview widget: one key count from the person's Pippa activity (plans this week, requests waiting for approval, replies), shown in the PDF's dot-matrix numerals.</span></a></li>
+<li><a href="components/StatCard/index.html"><strong>StatCard</strong><span>Card with a titled set of activity counts, e.g. matches this week and accepted.</span></a></li>
+</ul>
+<h2 class="t-overline">Pippa</h2>
+<ul class="cat">
+<li><a href="components/ApprovalCard/index.html"><strong>ApprovalCard</strong><span>Pip prepares an action; this card asks for a clear yes before anything happens.</span></a></li>
+<li><a href="components/Composer/index.html"><strong>Composer</strong><span>Text input for talking to Pip, with a voice switch and suggestion chips.</span></a></li>
+<li><a href="components/PermissionRequest/index.html"><strong>PermissionRequest</strong><span>Asks for access to data or devices by saying what, why and for how long, with an easy no.</span></a></li>
+<li><a href="components/PlanFlow/index.html"><strong>PlanFlow</strong><span>A day plan as a timeline of stops that people can reorder, edit and extend.</span></a></li>
+<li><a href="components/RadialMenu/index.html"><strong>RadialMenu</strong><span>Pippa's petal menu: six destinations around the central mark.</span></a></li>
+<li><a href="components/TrustDial/index.html"><strong>TrustDial</strong><span>Lets people set how much Pip may do on its own, on a dial with clear stops.</span></a></li>
+<li><a href="components/VoiceButton/index.html"><strong>VoiceButton</strong><span>The voice control with four states: ready, listening, paused, saved.</span></a></li>
+<li><a href="components/VoiceSheet/index.html"><strong>VoiceSheet</strong><span>The voice capture sheet: live waveform, transcript, Pip's reply and send. The only expressive-glass surface.</span></a></li>
+</ul>
+<h2 class="t-overline">Screens</h2>
+<ul class="cat">
+<li><a href="components/Screens/index.html"><strong>Screens</strong><span>Stage 4: the system in realistic product screens (mobile Today, mobile day plan, desktop plan, dark widget board).</span></a></li>
+</ul>
+<h2 class="t-overline">v2 brand assets</h2>
+<p class="t-body-sm" style="color:var(--color-text-secondary);margin:0 0 var(--space-3)">Pipon glow marks and the cells-node icon library (SVG masters in assets/).</p>
+<ul class="glows"><li><img src="assets/glow-marks/pippa-black-01-soft-bloom.svg" alt="pippa-black-01-soft-bloom"><span>pippa-black-01-soft-bloom</span></li><li><img src="assets/glow-marks/pippa-black-02-radiant-fade.svg" alt="pippa-black-02-radiant-fade"><span>pippa-black-02-radiant-fade</span></li><li><img src="assets/glow-marks/pippa-black-03-wide-aura.svg" alt="pippa-black-03-wide-aura"><span>pippa-black-03-wide-aura</span></li><li><img src="assets/glow-marks/pippa-white-01-soft-bloom.svg" alt="pippa-white-01-soft-bloom"><span>pippa-white-01-soft-bloom</span></li><li><img src="assets/glow-marks/pippa-white-02-radiant-fade.svg" alt="pippa-white-02-radiant-fade"><span>pippa-white-02-radiant-fade</span></li><li><img src="assets/glow-marks/pippa-white-03-wide-aura.svg" alt="pippa-white-03-wide-aura"><span>pippa-white-03-wide-aura</span></li></ul>
+<ul class="icons"><li><img src="assets/icon-library/add.svg" alt=""><span>add</span></li><li><img src="assets/icon-library/arrow.svg" alt=""><span>arrow</span></li><li><img src="assets/icon-library/attach.svg" alt=""><span>attach</span></li><li><img src="assets/icon-library/brand.svg" alt=""><span>brand</span></li><li><img src="assets/icon-library/calendar.svg" alt=""><span>calendar</span></li><li><img src="assets/icon-library/captions.svg" alt=""><span>captions</span></li><li><img src="assets/icon-library/chat.svg" alt=""><span>chat</span></li><li><img src="assets/icon-library/check.svg" alt=""><span>check</span></li><li><img src="assets/icon-library/close.svg" alt=""><span>close</span></li><li><img src="assets/icon-library/explore.svg" alt=""><span>explore</span></li><li><img src="assets/icon-library/headphones.svg" alt=""><span>headphones</span></li><li><img src="assets/icon-library/leaf.svg" alt=""><span>leaf</span></li><li><img src="assets/icon-library/mic-off.svg" alt=""><span>mic-off</span></li><li><img src="assets/icon-library/mic.svg" alt=""><span>mic</span></li><li><img src="assets/icon-library/more.svg" alt=""><span>more</span></li><li><img src="assets/icon-library/muted.svg" alt=""><span>muted</span></li><li><img src="assets/icon-library/pause.svg" alt=""><span>pause</span></li><li><img src="assets/icon-library/play.svg" alt=""><span>play</span></li><li><img src="assets/icon-library/plus.svg" alt=""><span>plus</span></li><li><img src="assets/icon-library/record.svg" alt=""><span>record</span></li><li><img src="assets/icon-library/reflect.svg" alt=""><span>reflect</span></li><li><img src="assets/icon-library/replay.svg" alt=""><span>replay</span></li><li><img src="assets/icon-library/saved.svg" alt=""><span>saved</span></li><li><img src="assets/icon-library/send.svg" alt=""><span>send</span></li><li><img src="assets/icon-library/settings.svg" alt=""><span>settings</span></li><li><img src="assets/icon-library/spark.svg" alt=""><span>spark</span></li><li><img src="assets/icon-library/speaker.svg" alt=""><span>speaker</span></li><li><img src="assets/icon-library/stop.svg" alt=""><span>stop</span></li><li><img src="assets/icon-library/volume.svg" alt=""><span>volume</span></li><li><img src="assets/icon-library/waveform.svg" alt=""><span>waveform</span></li></ul>
+</div>
+</body>
+</html>

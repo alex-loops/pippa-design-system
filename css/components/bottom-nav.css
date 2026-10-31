@@ -1,0 +1,29 @@
+/* Pippa Design System v2 · bottom-nav. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-bottomnav{container-type:inline-size;position:relative;z-index:var(--z-sticky);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pp-bottomnav--floating{padding:0 var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px))}
+.pp-bottomnav__bar{display:flex;align-items:center;justify-content:space-evenly;gap:var(--space-1);padding:6px}
+.pp-bottomnav--docked .pp-bottomnav__bar{border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-bottomnav--floating .pp-bottomnav__bar{border-radius:var(--radius-full);max-width:480px;margin:0 auto}
+.pp-bottomnav--solid .pp-bottomnav__bar{background:var(--color-surface-default)}
+.pp-bottomnav--solid.pp-bottomnav--floating .pp-bottomnav__bar{border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--shadow-md)}
+.pp-bottomnav--glass .pp-bottomnav__bar{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}
+.pp-bnitem{flex:1 1 0;min-width:var(--size-target-min);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;padding:0 var(--space-2);border:0;border-radius:var(--radius-lg);background:none;color:var(--color-text-secondary);font-family:var(--font-text);font-size:11px;line-height:14px;font-weight:500;cursor:pointer;position:relative;transition:background-color .2s cubic-bezier(.2,0,0,1),color .2s}
+.pp-bnitem .pp-icon{width:var(--size-icon-lg);height:var(--size-icon-lg)}
+.pp-bnitem:hover{color:var(--color-text-primary);background:var(--color-surface-sunken)}
+.pp-bnitem:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-bnitem__ind{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full);transition:background-color .2s cubic-bezier(.2,0,0,1)}
+.pp-bnitem:hover{background:none}
+.pp-bnitem:hover .pp-bnitem__ind{background:var(--color-surface-sunken)}
+.pp-bnitem[aria-current="page"]{color:var(--color-text-primary)}
+.pp-bnitem[aria-current="page"] .pp-bnitem__ind{background:var(--color-current-bg);color:var(--color-current-fg)}
+.pp-bottomnav--compact .pp-bnitem__ind{width:auto;height:auto;background:none!important}
+.pp-bottomnav--compact .pp-bnitem:hover{background:var(--color-surface-sunken)}
+.pp-bottomnav--compact .pp-bnitem[aria-current="page"]{background:var(--color-current-bg);color:var(--color-current-fg)}
+.pp-bottomnav--compact .pp-bnitem{flex:0 0 auto;min-width:var(--size-target-min);flex-direction:row;gap:var(--space-2);height:44px;padding:0 14px;border-radius:var(--radius-full);font-size:14px;line-height:20px}
+.pp-bottomnav--compact .pp-bnitem .pp-icon{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-bottomnav--compact .pp-bnitem:not([aria-current="page"]) .pp-bnitem__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp-bnitem__dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--color-feedback-error-fg);color:var(--color-action-on-primary);font-size:11px;line-height:16px;font-weight:600;border:2px solid var(--color-surface-default);box-sizing:content-box}
+.pp-bottomnav--compact .pp-bnitem__dot{top:4px;left:26px}
+.pp-bottomnav__center{flex:none;margin:0 var(--space-1)}
+/* BottomNav (compact): the current pill keeps the bar's 6px inset on every side; other items share the remaining width equally */
+.pp-bottomnav--compact .pp-bnitem:not([aria-current="page"]){flex:1 1 0}

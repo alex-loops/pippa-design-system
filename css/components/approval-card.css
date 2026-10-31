@@ -1,0 +1,10 @@
+/* Pippa Design System v2 · approval-card. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-approve{display:grid;gap:var(--space-4);justify-items:center;text-align:center}
+.pp-approve__icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface-accent)}
+.pp-approve__icon .pp-icon{width:26px;height:26px}
+.pp-approve__title{margin:0;font-size:22px;line-height:28px;font-weight:400}
+.pp-approve__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);font-size:14px;line-height:20px;color:var(--color-text-secondary)}
+.pp-approve__list li{display:flex;align-items:center;justify-content:center;gap:var(--space-2)}
+.pp-approve__actions{display:grid;gap:var(--space-2);width:100%}
+.pp-approve__status{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:var(--color-text-tertiary)}
+.pp-approve__status i{width:6px;height:6px;border-radius:50%;background:var(--color-feedback-warning-fg)}

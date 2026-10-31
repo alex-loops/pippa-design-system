@@ -1,0 +1,26 @@
+/* Pippa Design System v2 · option-list. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-options{display:grid;gap:var(--space-2);min-width:0}
+.pp-options__label{font-size:13px;line-height:16px;font-weight:500;margin-bottom:var(--space-1)}
+.pp-option{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--size-control-md);padding:0 var(--space-4) 0 var(--space-3);border-radius:var(--radius-full);border:var(--stroke-hairline) solid transparent;background:var(--color-action-secondary);color:var(--color-text-primary);font-family:var(--font-text);font-size:15px;line-height:20px;text-align:left;cursor:pointer;transition:background-color .2s cubic-bezier(.2,0,0,1)}
+.pp-option:hover,.pp-option.is-hover{background:var(--color-action-secondary-hover)}
+.pp-option__ind{flex:none;width:22px;height:22px;border-radius:50%;border:var(--stroke-control) solid var(--color-border-strong);background:var(--color-surface-raised);display:grid;place-items:center;color:var(--color-action-on-primary)}
+.pp-option--multiple .pp-option__ind{border-radius:7px}
+.pp-option__ind .pp-icon{width:14px;height:14px;stroke-width:2.4;opacity:0;transform:scale(.6);transition:all .2s cubic-bezier(.2,0,0,1)}
+.pp-option__body{display:grid;flex:1;min-width:0;padding:11px 0}
+.pp-option__desc{font-size:13px;line-height:18px;color:var(--color-text-tertiary);font-weight:400}
+.pp-option__trail{color:var(--color-text-tertiary);font-size:13px}
+.pp-option[aria-checked="true"]{background:var(--color-selection-bg);color:var(--color-selection-fg);font-weight:500}
+.pp-option[aria-checked="true"] .pp-option__desc,.pp-option[aria-checked="true"] .pp-option__trail{color:var(--color-selection-fg)}
+.pp-option[aria-checked="true"] .pp-option__ind{background:var(--color-control-checked);border-color:var(--color-control-checked)}
+.pp-option[aria-checked="true"] .pp-option__ind .pp-icon{opacity:1;transform:none}
+.pp-option.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-option:disabled,.pp-option[aria-disabled="true"]{color:var(--color-text-disabled);cursor:not-allowed;background:var(--color-action-disabled)}
+.pp-options--glass .pp-option{background:var(--color-surface-glass);border-color:var(--color-border-glass)}
+.pp-options--glass .pp-option[aria-checked="true"]{background:var(--color-selection-bg)}
+/* OptionList on glass (New plan module): round indicators, tinted rows, lilac check only on the indicator */
+.pp-options--glass .pp-option{color:inherit}
+.pp-options--glass .pp-option__ind,.pp-options--glass .pp-option--multiple .pp-option__ind{color:inherit;border-radius:50%;background:transparent;border-color:currentColor}
+.pp-options--glass .pp-option[aria-checked="true"]{background:var(--color-state-hover);color:inherit;font-weight:400}
+.pp-options--glass .pp-option[aria-checked="true"] .pp-option__ind{background:var(--color-selection-bg);border-color:var(--color-selection-bg);color:var(--color-selection-fg)}
+[data-theme="dark"] .pp-options--glass .pp-option[aria-checked="true"],.pp-options--glass[data-theme="dark"] .pp-option[aria-checked="true"]{background:var(--color-state-hover-inverse)}
+[data-theme="dark"] .pp-options--glass .pp-option[aria-checked="true"] .pp-option__ind,.pp-options--glass[data-theme="dark"] .pp-option[aria-checked="true"] .pp-option__ind{background:var(--color-selection-fg);border-color:var(--color-selection-fg);color:var(--color-selection-bg)}

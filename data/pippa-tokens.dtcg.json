@@ -1,0 +1,1440 @@
+{
+  "$description": "Pippa Design System tokens — DTCG format. 'primitive' = brand layer (swap for final branding); 'semantic' = functional layer with light/dark modes. In development: brand values await final branding.",
+  "primitive": {
+    "color": {
+      "neutral": {
+        "0": {
+          "$type": "color",
+          "$value": "#FFFFFF",
+          "$description": "Pure white. Raised surfaces in light theme, text on photography."
+        },
+        "25": {
+          "$type": "color",
+          "$value": "#FAF8F4",
+          "$description": "Warm paper. Default card surface (sampled from UI-kit cards)."
+        },
+        "50": {
+          "$type": "color",
+          "$value": "#F4F2EC",
+          "$description": "Cream #F4F2EC, the brand deck's working page background (v1.0 sampled #F4F1EA). Page canvas."
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ECE7DE",
+          "$description": "Tonal fill for secondary buttons and option pills (sampled)."
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#D9CABA",
+          "$description": "PDF core 'Stone' #D9CABA — backgrounds and cards in the PDF; here also strong dividers."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#BFB4A4",
+          "$description": "Interpolated step. Disabled text on cream (decorative only, not for reading)."
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#9A9081",
+          "$description": "Interpolated step. Dark-theme tertiary text."
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#6E675A",
+          "$description": "Interpolated step. Tertiary text and control borders on light surfaces."
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#514B3C",
+          "$description": "PDF core 'Graphite' #514B3C — secondary text and surfaces."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#3F3B2F",
+          "$description": "Interpolated step. Primary-button hover; dark raised borders."
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#2F2E23",
+          "$description": "PDF core 'Ink' #2F2E23 — primary text and primary UI."
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#22211A",
+          "$description": "Interpolated step. Dark-theme default surface."
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#161611",
+          "$description": "Near-black of the PDF's dark widget boards (sampled)."
+        }
+      },
+      "green": {
+        "50": {
+          "$type": "color",
+          "$value": "#F1F4EC",
+          "$description": "Faint sage wash. Success background."
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#E3EAD9",
+          "$description": "Light sage. Hover fill on sage controls."
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#C9D5BC",
+          "$description": "Soft sage. Dark-theme primary hover."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#B3C29F",
+          "$description": "PDF core 'Sage' #B3C29F — highlights, states, 'Speak' button."
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#93A57D",
+          "$description": "Interpolated step. Dark-theme primary pressed."
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#6F8259",
+          "$description": "Interpolated step. Data-viz mid green."
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#56663F",
+          "$description": "'Olive' from the PDF UI-kit palette (toggle on, voice 'Listening'), deepened to reach 3:1 as a control."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#435134",
+          "$description": "Deep olive. Links, success text, focus ring on light surfaces."
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#2E3824",
+          "$description": "Darkest green. Text on sage fills."
+        }
+      },
+      "moss": {
+        "300": {
+          "$type": "color",
+          "$value": "#B3C2A7",
+          "$description": "PDF core 'Moss' #B3C2A7 — brand accent. Near-identical to Sage (ΔE≈2); kept for fidelity, proposed to merge."
+        }
+      },
+      "mint": {
+        "300": {
+          "$type": "color",
+          "$value": "#B5E3B0",
+          "$description": "Bright mint of the 'Cells' poster panels (sampled). Brand moments only, never UI states."
+        }
+      },
+      "lavender": {
+        "200": {
+          "$type": "color",
+          "$value": "#E1D7DE",
+          "$description": "PDF core 'Lavender' #E1D7DE — subtle accents and UI elements."
+        }
+      },
+      "lilac": {
+        "100": {
+          "$type": "color",
+          "$value": "#F1ECFA",
+          "$description": "Lightest lilac. Selected row hover."
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#E6DDF7",
+          "$description": "'Selected' pill fill from the PDF button set (sampled)."
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#B49AE6",
+          "$description": "Checkbox / check badge purple from the PDF (sampled). Decorative only: 2.3:1 on cream."
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#7558B8",
+          "$description": "Proposed accessible lilac for checkbox and radio indicators (≥3:1)."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#57418F",
+          "$description": "Text and icons on lilac-200 fills."
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#3A2F55",
+          "$description": "Dark-theme selected fill."
+        }
+      },
+      "clay": {
+        "100": {
+          "$type": "color",
+          "$value": "#EFE6DC",
+          "$description": "Light clay. Editorial backgrounds."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#B39D84",
+          "$description": "PDF core 'Clay' #B39D84 — human accent and editorial."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#6A5541",
+          "$description": "Deep clay. Text on clay fills; warning-adjacent editorial text."
+        }
+      },
+      "mist": {
+        "100": {
+          "$type": "color",
+          "$value": "#E8EBEC",
+          "$description": "Light mist. Info background."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#BDC3C6",
+          "$description": "PDF core 'Mist' #BDC3C6 — dividers and borders."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#4D575C",
+          "$description": "Deep mist. Info text."
+        }
+      },
+      "blush": {
+        "200": {
+          "$type": "color",
+          "$value": "#F3D6DA",
+          "$description": "'Blush' from the PDF UI-kit palette (sampled). Spectral accent."
+        }
+      },
+      "spectral": {
+        "mint": {
+          "$type": "color",
+          "$value": "#BFE3C4",
+          "$description": "Spectral gradient stop — mint (sampled from the iridescent backgrounds)."
+        },
+        "violet": {
+          "$type": "color",
+          "$value": "#CDC6E4",
+          "$description": "Spectral gradient stop — violet haze."
+        },
+        "peach": {
+          "$type": "color",
+          "$value": "#F1CDB6",
+          "$description": "Spectral gradient stop — warm peach flare."
+        }
+      },
+      "red": {
+        "100": {
+          "$type": "color",
+          "$value": "#F6E1DB",
+          "$description": "Proposal (not in PDF). Error background."
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#A3412F",
+          "$description": "Proposal (not in PDF). Error text, icon and border; terracotta, not alarm red."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#E8A291",
+          "$description": "Proposal. Dark-theme error text."
+        }
+      },
+      "amber": {
+        "100": {
+          "$type": "color",
+          "$value": "#F5EAD5",
+          "$description": "Proposal (not in PDF). Warning background."
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#86561A",
+          "$description": "Proposal (not in PDF). Warning text and icon."
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#E2B46E",
+          "$description": "Proposal. Dark-theme warning text."
+        }
+      }
+    }
+  },
+  "semantic": {
+    "light": {
+      "color": {
+        "bg": {
+          "canvas": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Page background behind everything."
+          }
+        },
+        "surface": {
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.25}",
+            "$description": "Cards, sheets, panels on the canvas."
+          },
+          "raised": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Popovers, menus, modals: one step above default."
+          },
+          "sunken": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Option pills, input wells, segmented-control tracks."
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Inverted blocks: dark promo cards, toasts."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Brand-tinted panels and highlighted modules."
+          },
+          "glass": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.32)",
+            "$description": "Subtle glass (optional treatment): floating widgets and cards over imagery. PDF spec: 20–40% opacity, 20–60px blur."
+          },
+          "glass-expressive": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.20)",
+            "$description": "Expressive glass (optional, sparing): hero overlays, voice sheet, featured modules. Always with shadow-glass-expressive."
+          },
+          "scrim": {
+            "$type": "color",
+            "$value": "rgba(22, 22, 17, 0.48)",
+            "$description": "Overlay behind modals and drawers."
+          }
+        },
+        "text": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Body and headings on canvas and surfaces."
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.600}",
+            "$description": "Supporting copy, descriptions, subtitles."
+          },
+          "tertiary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.500}",
+            "$description": "Placeholders, timestamps, meta labels (still ≥4.5:1)."
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.300}",
+            "$description": "Disabled labels only. Exempt from contrast; never for content."
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Text on color-surface-inverse."
+          },
+          "on-glass": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Text on glass over photography. Requires the darkening layer in the glass spec."
+          },
+          "link": {
+            "$type": "color",
+            "$value": "{primitive.color.green.700}",
+            "$description": "Inline links; underline at rest."
+          }
+        },
+        "action": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Primary button fill ('Explore →')."
+          },
+          "primary-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Primary button hover."
+          },
+          "primary-pressed": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.950}",
+            "$description": "Primary button pressed."
+          },
+          "on-primary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Label and icon on primary fill."
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Tonal button fill ('Create new +')."
+          },
+          "secondary-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.200}",
+            "$description": "Tonal button hover."
+          },
+          "on-secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Label and icon on tonal fill and on outline buttons."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Voice and positive-intent actions ('Speak')."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.green.200}",
+            "$description": "Accent hover."
+          },
+          "on-accent": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Label on accent fill."
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Any disabled control fill ('Unavailable')."
+          },
+          "on-disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.300}",
+            "$description": "Label on disabled fill."
+          }
+        },
+        "selection": {
+          "bg": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.200}",
+            "$description": "Selected pill, chip, list row ('✓ Selected')."
+          },
+          "fg": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.700}",
+            "$description": "Text and icon on selection-bg."
+          }
+        },
+        "control": {
+          "checked": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.600}",
+            "$description": "Checkbox and radio checked fill (accessible replacement for lilac-400)."
+          },
+          "on": {
+            "$type": "color",
+            "$value": "{primitive.color.green.600}",
+            "$description": "Toggle track when on, slider fill, progress."
+          },
+          "track": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.200}",
+            "$description": "Toggle off track, slider rail."
+          }
+        },
+        "current": {
+          "bg": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Current item: active tab, segmented-control thumb, current navigation item. Pair with aria-current or aria-selected."
+          },
+          "fg": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Label and icon on color-current-bg."
+          }
+        },
+        "voice": {
+          "ready": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Voice button ready to listen ('Speak')."
+          },
+          "on-ready": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Icon and label on color-voice-ready."
+          },
+          "live": {
+            "$type": "color",
+            "$value": "{primitive.color.green.600}",
+            "$description": "Voice button live / listening. Light deepens to olive, dark brightens to mint, plus pulse ring, pause icon and 'Listening' label."
+          },
+          "on-live": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Icon and label on color-voice-live."
+          }
+        },
+        "state": {
+          "hover": {
+            "$type": "color",
+            "$value": "rgba(127, 127, 110, 0.16)",
+            "$description": "Hover layer for small controls inside filled surfaces (chip remove, toast close)."
+          },
+          "hover-inverse": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.12)",
+            "$description": "Hover layer for controls on color-surface-inverse (toast action)."
+          }
+        },
+        "border": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Card outlines on canvas; barely there."
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.300}",
+            "$description": "Dividers and borders (PDF: Mist). Decorative, not for controls."
+          },
+          "strong": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.500}",
+            "$description": "Input and outline-button borders, unchecked boxes (≥3:1)."
+          },
+          "glass": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.16)",
+            "$description": "1px subtle-glass edge. PDF spec: white at 10–20%."
+          },
+          "glass-expressive": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.48)",
+            "$description": "Specular 1px edge of expressive glass."
+          }
+        },
+        "focus": {
+          "ring": {
+            "$type": "color",
+            "$value": "{primitive.color.green.700}",
+            "$description": "2px keyboard-focus ring with 2px offset, every interactive element."
+          }
+        },
+        "feedback": {
+          "success-bg": {
+            "$type": "color",
+            "$value": "{primitive.color.green.50}",
+            "$description": "Success banner and toast background."
+          },
+          "success-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.green.700}",
+            "$description": "Success text and icon."
+          },
+          "warning-bg": {
+            "$type": "color",
+            "$value": "{primitive.color.amber.100}",
+            "$description": "Warning background (proposal)."
+          },
+          "warning-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.amber.700}",
+            "$description": "Warning text and icon (proposal)."
+          },
+          "error-bg": {
+            "$type": "color",
+            "$value": "{primitive.color.red.100}",
+            "$description": "Error background (proposal)."
+          },
+          "error-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.red.600}",
+            "$description": "Error text, icon and field border (proposal)."
+          },
+          "info-bg": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.100}",
+            "$description": "Neutral information background."
+          },
+          "info-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.700}",
+            "$description": "Information text and icon."
+          }
+        },
+        "dataviz": {
+          "1": {
+            "$type": "color",
+            "$value": "{primitive.color.green.600}",
+            "$description": "Series 1 — primary metric (PDF slides chart in olive/sage)."
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Series 2."
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{primitive.color.clay.300}",
+            "$description": "Series 3 — human / editorial."
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.400}",
+            "$description": "Series 4 — spectral."
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.700}",
+            "$description": "Series 5 — neutral reference."
+          }
+        }
+      }
+    },
+    "dark": {
+      "color": {
+        "bg": {
+          "canvas": {
+            "$type": "color",
+            "$value": "#121210",
+            "$description": "Page background behind everything."
+          }
+        },
+        "surface": {
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.900}",
+            "$description": "Cards, sheets, panels on the canvas."
+          },
+          "raised": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Popovers, menus, modals: one step above default."
+          },
+          "sunken": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.950}",
+            "$description": "Option pills, input wells, segmented-control tracks."
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Inverted blocks: dark promo cards, toasts."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.green.600}",
+            "$description": "Brand-tinted panels and highlighted modules."
+          },
+          "glass": {
+            "$type": "color",
+            "$value": "rgba(34, 33, 26, 0.48)",
+            "$description": "Subtle glass (optional treatment): floating widgets and cards over imagery. PDF spec: 20–40% opacity, 20–60px blur."
+          },
+          "glass-expressive": {
+            "$type": "color",
+            "$value": "rgba(47, 46, 35, 0.28)",
+            "$description": "Expressive glass (optional, sparing): hero overlays, voice sheet, featured modules. Always with shadow-glass-expressive."
+          },
+          "scrim": {
+            "$type": "color",
+            "$value": "rgba(0, 0, 0, 0.64)",
+            "$description": "Overlay behind modals and drawers."
+          }
+        },
+        "text": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Body and headings on canvas and surfaces."
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.200}",
+            "$description": "Supporting copy, descriptions, subtitles."
+          },
+          "tertiary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.300}",
+            "$description": "Placeholders, timestamps, meta labels (still ≥4.5:1)."
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Disabled labels only. Exempt from contrast; never for content."
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Text on color-surface-inverse."
+          },
+          "on-glass": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Text on glass over photography. Requires the darkening layer in the glass spec."
+          },
+          "link": {
+            "$type": "color",
+            "$value": "{primitive.color.green.200}",
+            "$description": "Inline links; underline at rest."
+          }
+        },
+        "action": {
+          "primary": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Primary button fill ('Explore →')."
+          },
+          "primary-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.green.200}",
+            "$description": "Primary button hover."
+          },
+          "primary-pressed": {
+            "$type": "color",
+            "$value": "{primitive.color.green.400}",
+            "$description": "Primary button pressed."
+          },
+          "on-primary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Label and icon on primary fill."
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Tonal button fill ('Create new +')."
+          },
+          "secondary-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Tonal button hover."
+          },
+          "on-secondary": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Label and icon on tonal fill and on outline buttons."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Voice and positive-intent actions ('Speak')."
+          },
+          "accent-hover": {
+            "$type": "color",
+            "$value": "{primitive.color.green.200}",
+            "$description": "Accent hover."
+          },
+          "on-accent": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Label on accent fill."
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.900}",
+            "$description": "Any disabled control fill ('Unavailable')."
+          },
+          "on-disabled": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Label on disabled fill."
+          }
+        },
+        "selection": {
+          "bg": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.800}",
+            "$description": "Selected pill, chip, list row ('✓ Selected')."
+          },
+          "fg": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.100}",
+            "$description": "Text and icon on selection-bg."
+          }
+        },
+        "control": {
+          "checked": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.400}",
+            "$description": "Checkbox and radio checked fill (accessible replacement for lilac-400)."
+          },
+          "on": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Toggle track when on, slider fill, progress."
+          },
+          "track": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Toggle off track, slider rail."
+          }
+        },
+        "current": {
+          "bg": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Current item: active tab, segmented-control thumb, current navigation item. Pair with aria-current or aria-selected."
+          },
+          "fg": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Label and icon on color-current-bg."
+          }
+        },
+        "voice": {
+          "ready": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Voice button ready to listen ('Speak')."
+          },
+          "on-ready": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Icon and label on color-voice-ready."
+          },
+          "live": {
+            "$type": "color",
+            "$value": "{primitive.color.mint.300}",
+            "$description": "Voice button live / listening. Light deepens to olive, dark brightens to mint, plus pulse ring, pause icon and 'Listening' label."
+          },
+          "on-live": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Icon and label on color-voice-live."
+          }
+        },
+        "state": {
+          "hover": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.10)",
+            "$description": "Hover layer for small controls inside filled surfaces (chip remove, toast close)."
+          },
+          "hover-inverse": {
+            "$type": "color",
+            "$value": "rgba(0, 0, 0, 0.08)",
+            "$description": "Hover layer for controls on color-surface-inverse (toast action)."
+          }
+        },
+        "border": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.800}",
+            "$description": "Card outlines on canvas; barely there."
+          },
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Dividers and borders (PDF: Mist). Decorative, not for controls."
+          },
+          "strong": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.400}",
+            "$description": "Input and outline-button borders, unchecked boxes (≥3:1)."
+          },
+          "glass": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.10)",
+            "$description": "1px subtle-glass edge. PDF spec: white at 10–20%."
+          },
+          "glass-expressive": {
+            "$type": "color",
+            "$value": "rgba(255, 255, 255, 0.18)",
+            "$description": "Specular 1px edge of expressive glass."
+          }
+        },
+        "focus": {
+          "ring": {
+            "$type": "color",
+            "$value": "{primitive.color.green.200}",
+            "$description": "2px keyboard-focus ring with 2px offset, every interactive element."
+          }
+        },
+        "feedback": {
+          "success-bg": {
+            "$type": "color",
+            "$value": "{primitive.color.green.800}",
+            "$description": "Success banner and toast background."
+          },
+          "success-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.green.100}",
+            "$description": "Success text and icon."
+          },
+          "warning-bg": {
+            "$type": "color",
+            "$value": "#3A2C17",
+            "$description": "Warning background (proposal)."
+          },
+          "warning-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.amber.300}",
+            "$description": "Warning text and icon (proposal)."
+          },
+          "error-bg": {
+            "$type": "color",
+            "$value": "#3D1F19",
+            "$description": "Error background (proposal)."
+          },
+          "error-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.red.300}",
+            "$description": "Error text, icon and field border (proposal)."
+          },
+          "info-bg": {
+            "$type": "color",
+            "$value": "#22292C",
+            "$description": "Neutral information background."
+          },
+          "info-fg": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.100}",
+            "$description": "Information text and icon."
+          }
+        },
+        "dataviz": {
+          "1": {
+            "$type": "color",
+            "$value": "{primitive.color.green.300}",
+            "$description": "Series 1 — primary metric (PDF slides chart in olive/sage)."
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{primitive.color.green.500}",
+            "$description": "Series 2."
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{primitive.color.clay.300}",
+            "$description": "Series 3 — human / editorial."
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{primitive.color.lilac.400}",
+            "$description": "Series 4 — spectral."
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{primitive.color.mist.300}",
+            "$description": "Series 5 — neutral reference."
+          }
+        }
+      }
+    }
+  },
+  "dimension": {
+    "spacing": {
+      "space-0": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "Reset."
+      },
+      "space-1": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Icon-to-label nudge, tight stacks."
+      },
+      "space-2": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Gap between icon and label in buttons; chip gaps."
+      },
+      "space-3": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Gap between stacked option pills; field label to input."
+      },
+      "space-4": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Default inner padding of controls and compact cards; mobile gutter."
+      },
+      "space-5": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Mobile page margin; padding inside glass modules."
+      },
+      "space-6": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Card padding; gutter on tablet and desktop."
+      },
+      "space-8": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Gap between card groups; tablet margin."
+      },
+      "space-10": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Section spacing inside a screen."
+      },
+      "space-12": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Large section spacing."
+      },
+      "space-16": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$description": "Desktop page margin; hero padding."
+      },
+      "space-24": {
+        "$type": "dimension",
+        "$value": "96px",
+        "$description": "Between page-level sections on marketing pages."
+      }
+    },
+    "radius": {
+      "radius-xs": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Tooltips, small badges, focus outline on square items."
+      },
+      "radius-sm": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Inputs inside cards, thumbnails, menu items."
+      },
+      "radius-md": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Text fields, list rows, small cards."
+      },
+      "radius-lg": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Cards and glass modules (PDF spec lower bound)."
+      },
+      "radius-xl": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Large glass panels, sheets, phone-sized modules (PDF spec upper bound)."
+      },
+      "radius-full": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "$description": "Pills: every button, chip, option, toggle and segmented control."
+      }
+    },
+    "stroke": {
+      "stroke-hairline": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "Dividers, card and glass edges, outline buttons."
+      },
+      "stroke-control": {
+        "$type": "dimension",
+        "$value": "1.5px",
+        "$description": "Unchecked checkbox and radio, input borders."
+      },
+      "stroke-focus": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Focus ring width (always with a 2px offset)."
+      },
+      "stroke-dot-outline": {
+        "$type": "dimension",
+        "$value": "0.03em",
+        "$description": "Ring width of the outline dot-matrix treatment; scales with font size."
+      }
+    },
+    "size": {
+      "size-control-sm": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "Small pill buttons, chips. Needs 44px hit area via padding on touch."
+      },
+      "size-control-md": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Default button, input, option pill height."
+      },
+      "size-control-lg": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "Hero buttons, FAB, voice button."
+      },
+      "size-icon-sm": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Icons inside small controls."
+      },
+      "size-icon-md": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Default icon size in buttons and lists."
+      },
+      "size-icon-lg": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Standalone icons, navigation."
+      },
+      "size-target-min": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Minimum touch target (exceeds WCAG 2.2 2.5.8's 24px)."
+      }
+    },
+    "breakpoint": {
+      "bp-sm": {
+        "$type": "dimension",
+        "$value": "360px",
+        "$description": "Phones. 4 cols, 16px gutter, 20px margin."
+      },
+      "bp-md": {
+        "$type": "dimension",
+        "$value": "768px",
+        "$description": "Tablets. 8 cols, 24px gutter, 32px margin."
+      },
+      "bp-lg": {
+        "$type": "dimension",
+        "$value": "1024px",
+        "$description": "Laptops. 12 cols, 24px gutter, 48px margin."
+      },
+      "bp-xl": {
+        "$type": "dimension",
+        "$value": "1440px",
+        "$description": "Desktops. 12 cols, 24px gutter, 64px margin, content max 1280px."
+      }
+    },
+    "blur": {
+      "blur-sm": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Small glass chips and pills over imagery."
+      },
+      "blur-md": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Default glass card."
+      },
+      "blur-lg": {
+        "$type": "dimension",
+        "$value": "60px",
+        "$description": "Full-screen glass sheets, voice overlay."
+      }
+    },
+    "opacity": {
+      "opacity-glass-min": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "Lightest glass fill allowed (PDF)."
+      },
+      "opacity-glass-max": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "Densest glass fill allowed (PDF)."
+      },
+      "opacity-disabled": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "Icons and imagery inside disabled controls."
+      }
+    },
+    "zIndex": {
+      "z-base": {
+        "$type": "number",
+        "$value": 0.0,
+        "$description": "Page content."
+      },
+      "z-sticky": {
+        "$type": "number",
+        "$value": 100.0,
+        "$description": "Sticky headers, bottom bars."
+      },
+      "z-dropdown": {
+        "$type": "number",
+        "$value": 1000.0,
+        "$description": "Menus, popovers, selects."
+      },
+      "z-overlay": {
+        "$type": "number",
+        "$value": 1300.0,
+        "$description": "Scrims, drawers."
+      },
+      "z-modal": {
+        "$type": "number",
+        "$value": 1400.0,
+        "$description": "Modals and the voice sheet."
+      },
+      "z-toast": {
+        "$type": "number",
+        "$value": 1500.0,
+        "$description": "Toasts ('Voice note saved')."
+      }
+    },
+    "shadow": {
+      "shadow-none": {
+        "$type": "shadow-css",
+        "$value": "none",
+        "$description": "Flat surfaces; most cards on canvas."
+      },
+      "shadow-sm": {
+        "$type": "shadow-css",
+        "$value": {
+          "light": "0 1px 2px rgba(47, 46, 35, 0.06), 0 1px 1px rgba(47, 46, 35, 0.04)",
+          "dark": "0 1px 2px rgba(0, 0, 0, 0.40)"
+        },
+        "$description": "Elevation 1: option pills, tonal buttons, resting cards."
+      },
+      "shadow-md": {
+        "$type": "shadow-css",
+        "$value": {
+          "light": "0 4px 16px rgba(47, 46, 35, 0.08)",
+          "dark": "0 4px 16px rgba(0, 0, 0, 0.48)"
+        },
+        "$description": "Elevation 2: dropdowns, popovers, hovered cards."
+      },
+      "shadow-glass": {
+        "$type": "shadow-css",
+        "$value": {
+          "light": "0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.40)",
+          "dark": "0 8px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)"
+        },
+        "$description": "Glass modules. PDF spec: 0 8 32 rgba(0,0,0,0.08), plus an inner top highlight."
+      },
+      "shadow-glass-expressive": {
+        "$type": "shadow-css",
+        "$value": {
+          "light": "0 12px 40px rgba(47, 46, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(255, 255, 255, 0.18)",
+          "dark": "0 12px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04)"
+        },
+        "$description": "Expressive glass only: soft lift plus a specular top edge and faint bottom rim."
+      },
+      "shadow-lg": {
+        "$type": "shadow-css",
+        "$value": {
+          "light": "0 16px 48px rgba(47, 46, 35, 0.14)",
+          "dark": "0 16px 48px rgba(0, 0, 0, 0.60)"
+        },
+        "$description": "Elevation 3: modals, drawers, voice sheet."
+      }
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "64px",
+        "lineHeight": "64px",
+        "fontWeight": 300,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "Hero statements, campaign and landing headlines. One per view."
+    },
+    "display-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "48px",
+        "lineHeight": "52px",
+        "fontWeight": 300,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "Section openers, slide titles."
+    },
+    "display-statement": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "28px",
+        "lineHeight": "36px",
+        "fontWeight": 300,
+        "letterSpacing": "0.14em"
+      },
+      "$description": "The wide-tracked editorial line over imagery ('Less Noise. Better Choices.'). Max 3 short lines."
+    },
+    "headline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "36px",
+        "lineHeight": "40px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.015em"
+      },
+      "$description": "Page titles in product."
+    },
+    "title-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Screen titles on mobile, modal titles."
+    },
+    "title-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "22px",
+        "lineHeight": "28px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Card and sheet titles."
+    },
+    "title-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "17px",
+        "lineHeight": "24px",
+        "fontWeight": 500,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Module titles, list-group headers."
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "17px",
+        "lineHeight": "26px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Lead paragraphs and onboarding copy."
+    },
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "15px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Default UI and reading text."
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Helper text, descriptions under labels."
+    },
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "15px",
+        "lineHeight": "20px",
+        "fontWeight": 500,
+        "letterSpacing": "0em"
+      },
+      "$description": "Button, tab and chip labels (md/lg)."
+    },
+    "body-compact": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "14px",
+        "lineHeight": "21px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Compact UI text: chips, segmented options, nav links, banner and popover bodies."
+    },
+    "label-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "16px",
+        "lineHeight": "22px",
+        "fontWeight": 500,
+        "letterSpacing": "0em"
+      },
+      "$description": "Large button labels and the Composer input."
+    },
+    "label-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "13px",
+        "lineHeight": "16px",
+        "fontWeight": 500,
+        "letterSpacing": "0em"
+      },
+      "$description": "Small button, badge and field labels."
+    },
+    "overline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "11px",
+        "lineHeight": "14px",
+        "fontWeight": 600,
+        "letterSpacing": "0.16em"
+      },
+      "$description": "Uppercase section labels ('01 BUTTONS'). Set text-transform: uppercase; never for sentences."
+    },
+    "numeral-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Hanken Grotesk",
+        "fontSize": "48px",
+        "lineHeight": "48px",
+        "fontWeight": 300,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "Stat-card figures ('Matches 12', 'Accepted 4'); unit set in body-sm beside it."
+    },
+    "numeral-dot": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Doto",
+        "fontSize": "40px",
+        "lineHeight": "40px",
+        "fontWeight": 700,
+        "letterSpacing": "0.04em"
+      },
+      "$description": "Readout in OverviewCard (md) and compact widgets. Max 4 characters."
+    },
+    "numeral-dot-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Doto",
+        "fontSize": "64px",
+        "lineHeight": "64px",
+        "fontWeight": 700,
+        "letterSpacing": "0.04em"
+      },
+      "$description": "Hero readout: one count on a card or widget board (OverviewCard size lg). Max 4 characters."
+    },
+    "mono-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "DM Mono",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Widget meta captions on dark boards, timers (00:12), technical labels."
+    },
+    "label-dot": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Doto",
+        "fontSize": "28px",
+        "lineHeight": "32px",
+        "fontWeight": 700,
+        "letterSpacing": "0.04em"
+      },
+      "$description": "Short title or greeting in capitals ('NEW PLAN', 'AI ASSISTANT', 'HI, PIPPA.'). Up to two words; the references run to 12 characters. One per view."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/* Pippa Design System v2 · modal-sheet. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+.pp-scrim{position:fixed;inset:0;z-index:var(--z-overlay);background:var(--color-surface-scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:var(--space-6);animation:pp-fade .2s ease-out}
+.pp-scrim--inline{position:absolute;border-radius:inherit}
+.pp-modal{position:relative;z-index:var(--z-modal);width:100%;max-height:calc(100% - 32px);display:flex;flex-direction:column;border-radius:var(--radius-xl);background:var(--color-surface-raised);color:var(--color-text-primary);box-shadow:var(--shadow-lg);animation:pp-modal-in .24s cubic-bezier(.2,0,0,1);outline:none;overflow-y:auto}
+.pp-modal--sm{max-width:400px}
+.pp-modal--md{max-width:520px}
+.pp-modal--lg{max-width:720px}
+.pp-modal--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(120%);backdrop-filter:blur(var(--blur-md)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}
+@keyframes pp-modal-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.pp-modal__head{flex:none;display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-6) var(--space-6) 0}
+.pp-modal__icon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface-accent);color:var(--color-text-primary)}
+.pp-modal--danger .pp-modal__icon{background:var(--color-feedback-error-bg);color:var(--color-feedback-error-fg)}
+.pp-modal__titles{flex:1;min-width:0;padding-top:2px}
+.pp-modal__title{margin:0;font-size:22px;line-height:28px;font-weight:400;letter-spacing:-0.01em}
+.pp-modal__desc{margin:var(--space-1) 0 0;font-size:15px;line-height:22px;color:var(--color-text-secondary)}
+.pp-modal__close{margin:-6px -10px 0 0}
+.pp-modal__body{padding:var(--space-5) var(--space-6) 0;overflow:auto;min-height:0}
+.pp-modal__foot{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-3);padding:var(--space-6)}
+.pp-sheet-scrim{align-items:flex-end;padding:0}
+.pp-sheet-scrim--right{justify-content:flex-end;align-items:stretch}
+.pp-sheet-scrim--left{justify-content:flex-start;align-items:stretch}
+.pp-sheet{position:relative;z-index:var(--z-modal);display:flex;flex-direction:column;background:var(--color-surface-raised);color:var(--color-text-primary);box-shadow:var(--shadow-lg);outline:none;overflow:hidden}
+.pp-sheet--bottom{width:100%;max-width:640px;margin:0 auto;max-height:85%;border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding-bottom:env(safe-area-inset-bottom,0px);animation:pp-up .32s cubic-bezier(.2,0,0,1)}
+.pp-sheet--right,.pp-sheet--left{width:min(420px,92%);height:100%;animation:pp-right .32s cubic-bezier(.2,0,0,1)}
+.pp-sheet--right{border-radius:var(--radius-xl) 0 0 var(--radius-xl)}
+.pp-sheet--left{border-radius:0 var(--radius-xl) var(--radius-xl) 0;animation-name:pp-left}
+.pp-sheet--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(120%);backdrop-filter:blur(var(--blur-lg)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass)}
+@keyframes pp-up{from{transform:translateY(100%)}}
+@keyframes pp-right{from{transform:translateX(100%)}}
+@keyframes pp-left{from{transform:translateX(-100%)}}
+.pp-sheet__grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--color-border-default);margin:var(--space-2) auto 0;flex:none}
+.pp-sheet .pp-modal__head{padding-top:var(--space-4)}
+.pp-sheet .pp-modal__body{flex:1;padding-bottom:var(--space-2)}
+.pp-sheet .pp-modal__foot{border-top:var(--stroke-hairline) solid var(--color-border-subtle);padding:var(--space-4) var(--space-6)}
+@media (max-width: 599px){
+  .pp-scrim:not(.pp-sheet-scrim){align-items:flex-end;padding:0}
+  .pp-scrim:not(.pp-sheet-scrim) .pp-modal{max-width:none;border-radius:var(--radius-xl) var(--radius-xl) 0 0;animation-name:pp-up}
+  .pp-modal__foot{flex-direction:column-reverse}
+  .pp-modal__foot .pp-btn{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .pp-skel{animation:none}
+  .pp-progress--indeterminate .pp-progress__fill{animation:none;left:0;width:100%;opacity:.5}
+}
+/* Modal in a narrow container (<= 420px): icon above the title, text full width, actions stacked full width (primary on top) */
+.pp-modal{container-type:inline-size}
+@container (max-width:420px){
+  .pp-modal__head{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:var(--space-3)}
+  .pp-modal__icon{grid-column:1;grid-row:1}
+  .pp-modal__close{grid-column:2;grid-row:1}
+  .pp-modal__titles{grid-column:1/-1;grid-row:2;padding-top:0}
+  .pp-modal__foot{flex-direction:column-reverse}
+  .pp-modal__foot .pp-btn{width:100%}
+}

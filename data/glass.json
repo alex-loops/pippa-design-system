@@ -1,0 +1,147 @@
+{
+  "$description": "Surface treatments for Pippa Design System v2 v1.0. Token values resolved from tokens/tokens.json; CSS recipes copied verbatim from components/bundle.css.",
+  "approvedUse": {
+    "solid": "Default for everything.",
+    "glass": "Optional (subtle): widgets, floating navigation, overlays (menus, popovers, modals, sheets) and cards over imagery.",
+    "glass-expressive": "Voice sheet only (VoiceSheet)."
+  },
+  "rules": [
+    "Forms, inputs, reading content, lists, tables and settings stay solid.",
+    "Inputs, current pills and primary buttons inside glass stay solid.",
+    "Text on glass uses primary or secondary text only; components promote tertiary to secondary on glass.",
+    "Imagery behind glass text keeps relative luminance >= 0.35 (no darker than #A59F97): soft atmospheric shapes, no dark vignettes.",
+    "Glass falls back to solid when backdrop-filter is unsupported or prefers-reduced-transparency is set."
+  ],
+  "treatments": {
+    "solid": {
+      "tokens": {
+        "fill": "color-surface-default",
+        "border": "color-border-subtle",
+        "shadow": "shadow-none"
+      },
+      "light": {
+        "fill": "#FAF8F4",
+        "border": "1px solid #ECE7DE",
+        "shadow": "none"
+      },
+      "dark": {
+        "fill": "#22211A",
+        "border": "1px solid #2F2E23",
+        "shadow": "none"
+      },
+      "css": [
+        ".pp-surface--solid{background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}"
+      ]
+    },
+    "raised": {
+      "tokens": {
+        "fill": "color-surface-raised",
+        "border": "color-border-subtle",
+        "shadow": "shadow-sm|md|lg (elevation 1–3)"
+      },
+      "light": {
+        "fill": "#FFFFFF",
+        "border": "1px solid #ECE7DE"
+      },
+      "dark": {
+        "fill": "#2F2E23",
+        "border": "1px solid #2F2E23"
+      },
+      "css": [
+        ".pp-surface--raised{background:var(--color-surface-raised);border:var(--stroke-hairline) solid var(--color-border-subtle)}"
+      ]
+    },
+    "sunken": {
+      "tokens": {
+        "fill": "color-surface-sunken"
+      },
+      "light": {
+        "fill": "#ECE7DE"
+      },
+      "dark": {
+        "fill": "#161611"
+      },
+      "css": [
+        ".pp-surface--sunken{background:var(--color-surface-sunken);border:var(--stroke-hairline) solid transparent}"
+      ]
+    },
+    "glass": {
+      "tokens": {
+        "fill": "color-surface-glass",
+        "border": "color-border-glass",
+        "shadow": "shadow-glass",
+        "blur": "blur-sm"
+      },
+      "light": {
+        "fill": "rgba(255, 255, 255, 0.32)",
+        "border": "1px solid rgba(255, 255, 255, 0.16)",
+        "shadow": "0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.40)",
+        "backdropFilter": "blur(20px) saturate(120%)"
+      },
+      "dark": {
+        "fill": "rgba(34, 33, 26, 0.48)",
+        "border": "1px solid rgba(255, 255, 255, 0.10)",
+        "shadow": "0 8px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)",
+        "backdropFilter": "blur(20px) saturate(120%)"
+      },
+      "css": [
+        ".pp-surface--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+        ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default)}",
+        ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}",
+        "/* Readability on glass: tertiary text is promoted to secondary on every glass surface */\n.pp-surface--glass .pp-widget__sub,.pp-surface--glass-expressive .pp-widget__sub,.pp-surface--glass .pp-field__help,.pp-surface--glass .pp-approve__status,.pp-popover--glass .pp-mitem__desc,.pp-modal--glass .pp-modal__desc,.pp-sheet--glass .pp-modal__desc{color:var(--color-text-secondary)}"
+      ]
+    },
+    "glass-expressive": {
+      "tokens": {
+        "fill": "color-surface-glass-expressive",
+        "border": "color-border-glass-expressive",
+        "shadow": "shadow-glass-expressive",
+        "blur": "blur-md"
+      },
+      "light": {
+        "fill": "rgba(255, 255, 255, 0.20)",
+        "border": "1px solid rgba(255, 255, 255, 0.48)",
+        "shadow": "0 12px 40px rgba(47, 46, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(255, 255, 255, 0.18)",
+        "backdropFilter": "blur(40px) saturate(160%)"
+      },
+      "dark": {
+        "fill": "rgba(47, 46, 35, 0.28)",
+        "border": "1px solid rgba(255, 255, 255, 0.18)",
+        "shadow": "0 12px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04)",
+        "backdropFilter": "blur(40px) saturate(160%)"
+      },
+      "sheen": {
+        "light": "linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,.04) 55%, rgba(255,255,255,.10))",
+        "dark": "linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,0) 50%, rgba(255,255,255,.03))",
+        "note": "Fixed recipe layered over the fill; not a token."
+      },
+      "css": [
+        ".pp-surface--glass-expressive{background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 55%,rgba(255,255,255,.10)),var(--color-surface-glass-expressive);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(160%);backdrop-filter:blur(var(--blur-md)) saturate(160%);border:var(--stroke-hairline) solid var(--color-border-glass-expressive);box-shadow:var(--shadow-glass-expressive)}",
+        "[data-theme=\"dark\"] .pp-surface--glass-expressive,.pp-surface--glass-expressive[data-theme=\"dark\"]{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(255,255,255,.03)),var(--color-surface-glass-expressive)}",
+        ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default)}",
+        ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}",
+        "/* Readability on glass: tertiary text is promoted to secondary on every glass surface */\n.pp-surface--glass .pp-widget__sub,.pp-surface--glass-expressive .pp-widget__sub,.pp-surface--glass .pp-field__help,.pp-surface--glass .pp-approve__status,.pp-popover--glass .pp-mitem__desc,.pp-modal--glass .pp-modal__desc,.pp-sheet--glass .pp-modal__desc{color:var(--color-text-secondary)}"
+      ]
+    }
+  },
+  "fallbackCss": [
+    "@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default)}}",
+    "@media (prefers-reduced-transparency: reduce){.pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}}"
+  ],
+  "componentGlassCss": [
+    ".pp-surface--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+    ".pp-surface--glass-expressive{background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.04) 55%,rgba(255,255,255,.10)),var(--color-surface-glass-expressive);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(160%);backdrop-filter:blur(var(--blur-md)) saturate(160%);border:var(--stroke-hairline) solid var(--color-border-glass-expressive);box-shadow:var(--shadow-glass-expressive)}",
+    "[data-theme=\"dark\"] .pp-surface--glass-expressive,.pp-surface--glass-expressive[data-theme=\"dark\"]{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(255,255,255,.03)),var(--color-surface-glass-expressive)}",
+    ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default)}",
+    ".pp-surface--glass,.pp-surface--glass-expressive{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}",
+    ".pp-options--glass .pp-option{background:var(--color-surface-glass);border-color:var(--color-border-glass)}",
+    ".pp-options--glass .pp-option[aria-checked=\"true\"]{background:var(--color-selection-bg)}",
+    ".pp-topbar--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border-bottom:var(--stroke-hairline) solid var(--color-border-glass)}",
+    ".pp-bottomnav--glass .pp-bottomnav__bar{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+    ".pp-popover--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(120%);backdrop-filter:blur(var(--blur-md)) saturate(120%);border-color:var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+    ".pp-modal--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(120%);backdrop-filter:blur(var(--blur-md)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+    ".pp-sheet--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(120%);backdrop-filter:blur(var(--blur-lg)) saturate(120%);border:var(--stroke-hairline) solid var(--color-border-glass)}",
+    ".pp-radial--glass .pp-petal{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);border-color:var(--color-border-glass);box-shadow:var(--shadow-glass)}",
+    "/* Readability on glass: tertiary text is promoted to secondary on every glass surface */\n.pp-surface--glass .pp-widget__sub,.pp-surface--glass-expressive .pp-widget__sub,.pp-surface--glass .pp-field__help,.pp-surface--glass .pp-approve__status,.pp-popover--glass .pp-mitem__desc,.pp-modal--glass .pp-modal__desc,.pp-sheet--glass .pp-modal__desc{color:var(--color-text-secondary)}"
+  ]
+}
