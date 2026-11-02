@@ -2,7 +2,7 @@
 
 How to make changes to the design system. The rule: **every change goes through a pull request, and Alex reviews and merges it.** Nobody pushes to `main`.
 
-`main` is what's live at https://pippa-design-system.vercel.app, so anything that lands on it goes public straight away.
+`main` is what's live at https://pippa-gateway.vercel.app/p/design-system/ (the Pippa gateway: sign in with your email and a 6-digit code; Alex adds your email to its list). Anything that lands on `main` shows there straight away.
 
 ## 1. Get it running on your computer (once)
 
