@@ -45,8 +45,10 @@ Open http://127.0.0.1:8800/. That's your local copy: everything you change shows
 
 ## 3. Review and merge
 
-- Vercel builds a preview link for every pull request; it appears on the pull request page. Use it to show the change, and Alex uses it to review.
-- Alex approves and merges. Please don't merge your own pull requests, and never push to `main`.
+- There are no preview links for your pull requests: Vercel only deploys commits from people on the Vercel team, so its check on your PR shows as failed ("Deployment was blocked"). That's expected; ignore it.
+- In the pull request, say what changed and which sections to look at (e.g. `#button`, `#colour`). Screenshots help.
+- Alex reviews on his computer: `gh pr checkout <number>`, then the same local server at http://127.0.0.1:8800/.
+- Alex approves and merges. The live site updates a minute after the merge. Please don't merge your own pull requests, and never push to `main`.
 - After a merge, run `git checkout main` and `git pull`, then start your next branch.
 
 ## Where things live
