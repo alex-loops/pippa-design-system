@@ -15,6 +15,7 @@ The top of every screen: identity, navigation and a few actions; mobile and desk
 | `floating` | Boolean | Inset pill bar |
 | `sticky` | Boolean |  |
 | `title / subtitle` | Text |  |
+| `titleAlign` | Variant | center (default) · start: title next to the lead (back or avatar), for conversation headers and sub-pages. Class `pp-topbar--start` |
 | `back` | Boolean |  |
 | `nav` | List | Desktop links |
 | `search / avatar` | Boolean |  |
@@ -36,6 +37,7 @@ Desktop bar container-queries itself: below 760px the links and search collapse 
 ## Tokens
 
 - **solid:** `color-surface-default`, `color-border-subtle`
+- **transparent:** no fill and no stroke; used for page headers on white pages (Nov 2026)
 - **glass:** `color-surface-glass`, `color-border-glass`, `blur-sm`, `shadow-glass`
 - **links:** `color-current-bg`, `color-current-fg`, `color-text-secondary`, `color-surface-sunken`
 - **type:** `title-sm`, `title-lg`, `body-sm`

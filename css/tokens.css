@@ -98,6 +98,7 @@
   --color-border-glass: rgba(255, 255, 255, 0.16);
   --color-border-glass-expressive: rgba(255, 255, 255, 0.48);
   --color-focus-ring: var(--palette-green-700);
+  --color-focus-halo: var(--palette-neutral-200);
   --color-feedback-success-bg: var(--palette-green-50);
   --color-feedback-success-fg: var(--palette-green-700);
   --color-feedback-warning-bg: var(--palette-amber-100);
@@ -167,6 +168,7 @@
   --color-border-glass: rgba(255, 255, 255, 0.10);
   --color-border-glass-expressive: rgba(255, 255, 255, 0.18);
   --color-focus-ring: var(--palette-green-200);
+  --color-focus-halo: var(--palette-neutral-700);
   --color-feedback-success-bg: var(--palette-green-800);
   --color-feedback-success-fg: var(--palette-green-100);
   --color-feedback-warning-bg: #3A2C17;

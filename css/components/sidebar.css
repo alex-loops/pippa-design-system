@@ -13,8 +13,16 @@
 .pp-sideitem__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pp-sideitem:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
 .pp-sideitem:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
-.pp-sideitem[aria-current="page"]{background:var(--color-current-bg);color:var(--color-current-fg);font-weight:500}
+/* current: a raised white pill with a soft shadow and medium weight (not the ink fill, which reads as a primary button) */
+.pp-sideitem[aria-current="page"]{background:var(--color-surface-raised);color:var(--color-text-primary);font-weight:500;box-shadow:var(--shadow-sm)}
 .pp-sideitem:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
 .pp-sidebar--collapsed .pp-sideitem{justify-content:center;padding:0;width:var(--size-control-md);margin:0 auto}
 .pp-sidebar--collapsed .pp-sideitem__label,.pp-sidebar--collapsed .pp-count{display:none}
 .pp-sidebar__foot{margin-top:auto;padding-top:var(--space-3);border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
+
+/* floating glass: an inset panel over brand imagery (as the floating glass TopBar). Desktop only; phones use BottomNav. */
+.pp-sidebar--floating{min-height:0;height:calc(100% - 2 * var(--space-3));margin:var(--space-3);border:var(--stroke-hairline) solid var(--color-border-glass);border-radius:var(--radius-xl);box-shadow:var(--shadow-glass)}
+.pp-sidebar--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%)}
+.pp-sidebar--floating .pp-sidebar__foot{border-top-color:var(--color-border-glass)}
+.pp-sidebar--glass .pp-sideitem:hover{background:var(--color-state-hover)}
+@media (prefers-reduced-transparency:reduce){.pp-sidebar--glass{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}}

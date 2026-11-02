@@ -194,7 +194,7 @@ The kit's surfaces are soft gloss, frosted glass and light blooms. They come fro
 | Lilac | `gradient-lilac` | Selected pill, selected option, checked checkbox |
 | Sage | `gradient-sage` | Accent / Speak button, voice ready |
 | Disabled | `gradient-disabled` | Disabled buttons |
-| Input | `gradient-input` | Text fields, search, composer |
+| Input | `gradient-input` | Composer only (text fields and search are flat white with an ink hairline) |
 | Olive (toggle) | `gradient-toggle` | Switch on, radio dot, slider fill |
 | Green glow | `gradient-green-glow` | Listening voice button and listening state |
 | Glass | `gradient-glass` | Frosted cards over imagery |

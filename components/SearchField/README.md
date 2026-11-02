@@ -16,7 +16,7 @@ Pill search input with a leading search icon and a clear button.
 
 ## States
 
-Rests on a sunken fill with no border. Focus raises to `color-surface-raised` with the focus border. Clear appears once there is text.
+Same as TextField, in a pill: white fill, 1px ink border, `color-focus-halo` ring on focus. Clear appears once there is text.
 
 ## Responsive
 
@@ -42,4 +42,4 @@ Source of truth: `pippa-voice-and-tone.md` (§6). Placeholder invites: 'Search a
 
 ## v2 materials
 
-Pill well `gradient-input` with `shadow-soft`.
+None: flat white pill with an ink hairline, no gradient and no shadow (changed 2 Nov 2026).

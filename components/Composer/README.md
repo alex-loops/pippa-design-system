@@ -1,5 +1,7 @@
 # Composer
 
+The message composer. **It is the only input with a filled background**: every other field (TextField, TextArea, Select, SearchField, Listbox) is flat white with an ink hairline, so the place where you talk to Pip stands apart.
+
 Text input for talking to Pip, with a voice switch and suggestion chips.
 
 **Source.** PDF: 'What's on your mind?' composer with mic and send, and Reflect / Plan / Explore chips.
@@ -43,4 +45,4 @@ Source of truth: `pippa-voice-and-tone.md` (§12). Placeholder 'What's on your m
 
 ## v2 materials
 
-Input box `gradient-input` with `color-border-subtle`.
+Input box `gradient-input` with `color-border-subtle`: the only use of `gradient-input` in the system.

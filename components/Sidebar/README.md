@@ -2,7 +2,7 @@
 
 Desktop navigation with grouped destinations, counts and a collapsible rail.
 
-**Source.** Added. The PDF shows only mobile and floating navigation; the sidebar carries the same ink current pill to desktop.
+**Source.** Added. The PDF shows only mobile and floating navigation. Floating glass (Nov 2026) follows the floating glass TopBar.
 
 **Anatomy.** Header (wordmark · collapse) → sections (title · items: icon · label · count) → footer (settings, account).
 
@@ -14,14 +14,16 @@ Desktop navigation with grouped destinations, counts and a collapsible rail.
 | `collapsed` | Boolean | 72px rail |
 | `collapsible` | Boolean |  |
 | `footer` | Slot |  |
+| `treatment` | Variant | solid (default) · glass (floating over brand imagery) |
+| `floating` | Boolean | Inset panel: `space-3` margin, `radius-xl`, glass border and `shadow-glass` |
 
 ## States
 
-Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. Collapsed: labels hidden, item names in tooltips and accessible labels.
+Current = a raised white pill (`color-surface-raised`, `shadow-sm`) with primary text in medium weight, exposed as `aria-current` or `aria-selected`. Not the ink fill: that reads as a primary button. Collapse toggle: `chevron-left` while expanded, `chevron-right` while collapsed. Collapsed: labels hidden, item names in tooltips and accessible labels.
 
 ## Responsive
 
-≥ `bp-lg` expanded (264px); between `bp-md` and `bp-lg` collapsed rail; below `bp-md` replaced by BottomNav plus a menu. Always solid: it's a core content surface.
+≥ `bp-lg` expanded (264px); between `bp-md` and `bp-lg` collapsed rail; below `bp-md` replaced by BottomNav plus a menu. Solid by default. Floating glass sits over a brand wash on the left of the page that fades out before the next pane; desktop only, never on phones (they use BottomNav).
 
 ## Accessibility
 
@@ -32,7 +34,8 @@ Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight,
 ## Tokens
 
 - **surface:** `color-surface-default`, `color-border-subtle`
-- **items:** `color-current-bg`, `color-current-fg`, `color-text-secondary`, `color-surface-sunken`, `size-control-md`, `radius-full`
+- **glass:** `color-surface-glass`, `color-border-glass`, `blur-sm`, `shadow-glass`, `radius-xl`, `space-3`
+- **items:** `color-surface-raised`, `shadow-sm`, `color-text-primary`, `color-text-secondary`, `color-surface-sunken`, `color-state-hover`, `size-control-md`, `radius-full`
 - **titles:** `color-text-tertiary`
 
 ## Copy

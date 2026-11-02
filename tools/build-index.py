@@ -92,15 +92,28 @@ for g in tokens['type']['groups']:
     typo.append('</ul>')
 
 # Nav and component sections -----------------------------------------
-nav = ['<p class="t-overline navh">Foundations</p><ul>',
-       '<li><a href="#colour">Colour</a></li>', '<li><a href="#typography">Typography</a></li>']
-for n, _ in cats[0][1]:
-    nav.append(f'<li><a href="#{slug(n)}">{esc(n)}</a></li>')
-nav.append('</ul>')
+def link(href, name, group, words=''):
+    return f'<li><a href="#{href}" data-k="{esc((name + " " + group + " " + words).lower())}">{esc(name)}</a></li>'
+nav = ['<div class="navgrp"><p class="t-overline navh">Foundations</p><ul>',
+       link('colour', 'Colour', 'Foundations', 'tokens palette semantic gradients colors'),
+       link('typography', 'Typography', 'Foundations', 'type fonts text styles hanken doto')]
+for n, b in cats[0][1]:
+    nav.append(link(slug(n), n, 'Foundations', b))
+nav.append('</ul></div>')
 for c, items in cats[1:]:
-    nav.append(f'<p class="t-overline navh">{esc(c)}</p><ul>'
-               + ''.join(f'<li><a href="#{slug(n)}">{esc(n)}</a></li>' for n, _ in items) + '</ul>')
-nav.append('<p class="t-overline navh">Brand</p><ul><li><a href="#brand-assets">v2 brand assets</a></li></ul>')
+    nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
+               + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
+nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('brand-assets', 'v2 brand assets', 'Brand', 'logos glow marks icons icon library') + '</ul></div>')
+
+SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
+CLEAR_ICON = '<svg class="pp-icon pp-icon--sm pp-icon--kit" viewBox="0 0 64 64" data-icon="x" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M14 14 L50 50 M50 14 L14 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
+# Pippa Design System SearchField (small), markup as in components/SearchField
+search_html = ('<div class="pp-field navsearch"><label class="pp-vh" for="navq">Search the design system</label>'
+               f'<div role="search" class="pp-control pp-control--search pp-control--sm">{SEARCH_ICON}'
+               '<input type="search" id="navq" placeholder="Search components" autocomplete="off" spellcheck="false" aria-describedby="navqhint" aria-controls="navlist">'
+               f'<button type="button" class="pp-control__btn" id="navqclear" aria-label="Clear search" hidden>{CLEAR_ICON}</button></div>'
+               '<p class="pp-vh" id="navqhint">Type to filter the list. Enter opens the first match. Escape clears.</p>'
+               '<p class="t-body-sm navnone" id="navnone" role="status" aria-live="polite"></p></div>')
 
 # Measured content heights, so anchors land right before every frame has loaded.
 HEIGHTS = {k: v for k, v in (x.split(':') for x in 'Icon:1294 Surface:970 DotMatrix:1160 Button:1758 ButtonGroup:448 Chip:554 IconButton:576 Checkbox:564 OptionList:946 RadioGroup:272 SearchField:488 Select:286 Slider:398 Switch:604 TextArea:406 TextField:844 BottomNav:1626 Breadcrumbs:474 Listbox:722 Menu:760 NavigationPatterns:1364 SegmentedControl:594 Sidebar:1276 Tabs:793 TopBar:956 Badge:480 Banner:1055 EmptyState:780 Progress:824 Skeleton:438 Toast:854 Modal:1054 Popover:630 Sheet:1114 Tooltip:368 MediaCard:740 OverviewCard:532 StatCard:784 ApprovalCard:918 Composer:342 PermissionRequest:687 PlanFlow:498 RadialMenu:456 TrustDial:470 VoiceButton:944 VoiceSheet:836 Screens:3060'.split())}
@@ -134,6 +147,11 @@ nav{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:var(--space-6) v
 nav .logo{{display:block;margin:0 var(--space-2) var(--space-6)}}
 nav .logo img{{height:28px;width:auto;display:block}}
 nav ul{{list-style:none;margin:0 0 var(--space-4);padding:0}}
+.navsearch{{margin:0 0 var(--space-4)}}
+.navsearch kbd{{font:inherit}}
+.navnone{{margin:var(--space-2) var(--space-2) 0;color:var(--color-text-tertiary)}}
+.navnone:empty{{display:none}}
+.navgrp[hidden],nav li[hidden]{{display:none}}
 .navh{{margin:var(--space-4) var(--space-2) var(--space-1);color:var(--color-text-tertiary)}}
 nav a{{display:block;padding:5px var(--space-2);border-radius:var(--radius-sm);color:var(--color-text-secondary);text-decoration:none;font-size:14px;line-height:20px}}
 nav a:hover{{background:var(--color-surface-sunken);color:var(--color-text-primary)}}
@@ -182,6 +200,7 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
   .layout{{grid-template-columns:1fr}}
   nav{{position:static;height:auto;max-height:none;border-right:0;border-bottom:var(--stroke-hairline) solid var(--color-border-subtle);padding:var(--space-4)}}
   nav ul{{display:flex;flex-wrap:wrap;gap:2px}}
+  .navsearch{{max-width:420px}}
   main{{padding:var(--space-6) var(--space-4) var(--space-16)}}
   .types li{{grid-template-columns:1fr;gap:var(--space-2)}}
 }}
@@ -191,7 +210,8 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 <div class="layout">
 <nav aria-label="Design system sections">
 <a class="logo" href="#top"><img src="assets/logos/pippa-wordmark-black.svg" alt="pippa"></a>
-{"".join(nav)}
+{search_html}
+<div id="navlist">{"".join(nav)}</div>
 </nav>
 <main id="top">
 <header><h1 class="t-display-lg" style="margin:0">Pippa Design System v2</h1><p class="t-body-lg">Less noise. Better choices. More agency.</p></header>
@@ -241,6 +261,25 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
       }} else a.removeAttribute('aria-current');
     }});
   }}
+  /* Search: filter the nav by name, group and summary; Enter jumps to the first match, Escape clears, "/" focuses it. */
+  var q = document.getElementById('navq'), clear = document.getElementById('navqclear'), none = document.getElementById('navnone');
+  var groups = [].slice.call(document.querySelectorAll('.navgrp'));
+  function filter() {{
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    links.forEach(function (a) {{ var hit = !v || a.dataset.k.indexOf(v) !== -1; a.parentNode.hidden = !hit; if (hit) shown++; }});
+    groups.forEach(function (g) {{ g.hidden = !g.querySelector('li:not([hidden])'); }});
+    clear.hidden = !q.value;
+    none.textContent = v ? (shown ? shown + (shown === 1 ? ' match' : ' matches') : 'Nothing matches \u201c' + q.value.trim() + '\u201d. Try a component name, like Button.') : '';
+  }}
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', function (e) {{
+    if (e.key === 'Enter') {{ var first = links.filter(function (a) {{ return !a.parentNode.hidden; }})[0]; if (first) {{ e.preventDefault(); location.hash = first.getAttribute('href'); first.focus(); }} }}
+    if (e.key === 'Escape' && q.value) {{ e.preventDefault(); q.value = ''; filter(); }}
+  }});
+  clear.addEventListener('click', function () {{ q.value = ''; filter(); q.focus(); }});
+  document.addEventListener('keydown', function (e) {{
+    if (e.key === '/' && document.activeElement !== q && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {{ e.preventDefault(); q.focus(); }}
+  }});
   window.addEventListener('scroll', spy, {{ passive: true }});
   window.addEventListener('hashchange', spy);
   spy();

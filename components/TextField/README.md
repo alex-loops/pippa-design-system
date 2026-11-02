@@ -20,7 +20,7 @@ Single-line input with label, optional icons, helper or error text and a charact
 
 ## States
 
-Hover darkens the border. Focus: border becomes `color-focus-ring` with a soft green halo. Error: terracotta border, icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text.
+Rest: white fill (`color-surface-raised`), 1px ink border (`color-text-primary`), 8px corners (`radius-xs`). Focus: the ink border stays and a 3px `color-focus-halo` ring appears. Error: terracotta border and a 3px `color-feedback-error-bg` ring on focus, plus icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text.
 
 ## Responsive
 
@@ -50,4 +50,4 @@ Source of truth: `pippa-voice-and-tone.md` (§6, §8). Label is a noun ('Plan na
 
 ## v2 materials
 
-Field well `gradient-input` with `color-border-subtle`; the accessible focus ring is unchanged.
+None. Fields stay flat: white fill and an ink hairline, no gradient and no shadow (changed 2 Nov 2026, matching the Pippa Labs builder). The Composer is the only input with a filled background.

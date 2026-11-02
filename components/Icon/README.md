@@ -10,7 +10,7 @@ Stroke icons in two tiers: stable utility glyphs shared by every component, and 
 
 | Property | Figma type | Values |
 |---|---|---|
-| `name` | Instance swap | Utility: arrow-right, arrow-left, plus, minus, check, x, chevron-down, chevron-right, search, send, mic, mic-off, alert, info, calendar, compass, pen, users, sparkle, settings, file, image, trash, lock, bell, home, waveform, heart, leaf, pause, stop, play, more. Brand: voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon |
+| `name` | Instance swap | Utility: arrow-right, arrow-left, plus, minus, check, x, chevron-down, chevron-right, chevron-left, search, send, mic, mic-off, alert, info, calendar, compass, pen, users, sparkle, settings, file, image, trash, lock, bell, home, waveform, heart, leaf, pause, stop, play, more. Brand: voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon |
 | `size` | Variant | sm 16 · md 20 · lg 24 |
 | `label` | Text | Only when the icon stands alone and carries meaning |
 
