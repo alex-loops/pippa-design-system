@@ -1,0 +1,16 @@
+/* Pippa Design System v2 · avatar. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* A person (photo, initials or the generic fallback) or Pippa (the Pipon mark). Default 36px, as the TopBar account button always was. */
+.pp-avatar{--pp-avatar-size:var(--size-control-sm);position:relative;display:inline-grid;place-items:center;flex:none;width:var(--pp-avatar-size);height:var(--pp-avatar-size);border-radius:50%;overflow:hidden;border:0;background:var(--color-surface-accent);color:var(--color-text-primary);font-family:var(--font-text);font-size:13px;line-height:1;font-weight:500;text-transform:uppercase;user-select:none}
+.pp-avatar--xs{--pp-avatar-size:var(--size-icon-lg);font-size:10px}
+.pp-avatar--sm{--pp-avatar-size:var(--size-icon-xl);font-size:12px}
+.pp-avatar--lg{--pp-avatar-size:var(--size-control-md);font-size:15px}
+.pp-avatar--xl{--pp-avatar-size:var(--space-24);font-size:32px;font-weight:400}
+/* Uploaded photo: covers the initials; if it fails to load, js/avatar.js hides it and the initials (or fallback) show. */
+.pp-avatar__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-avatar__img[hidden]{display:none}
+/* No photo and no initials: the generic person icon on a quiet fill. */
+.pp-avatar--fallback{background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.pp-avatar>.pp-icon{width:60%;height:60%}
+/* Pippa: the Pipon mark (assets/logos/on-pippa-symbol-*.svg), never a letter or a generic icon. */
+.pp-avatar--brand{background:var(--color-surface-sunken)}
+.pp-avatar--brand .pp-brandmark{width:60%;height:60%;object-fit:contain}

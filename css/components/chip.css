@@ -5,6 +5,8 @@
 .pp-chip--suggestion{border-color:transparent;background:var(--color-action-secondary)}
 .pp-chip--suggestion:hover,.pp-chip--suggestion.is-hover{background:var(--color-action-secondary-hover)}
 .pp-chip[aria-pressed="true"]{background:var(--color-selection-bg);color:var(--color-selection-fg);border-color:var(--color-selection-bg);font-weight:500;padding-left:10px}
+.pp-chip[aria-pressed="true"]:hover:not(:disabled),.pp-chip[aria-pressed="true"].is-hover{border-color:var(--color-selection-fg)}
+.pp-chip[aria-pressed="true"]:disabled{background:var(--color-action-disabled);color:var(--color-text-disabled);border-color:transparent;box-shadow:none}
 .pp-chip__check{display:none}
 .pp-chip[aria-pressed="true"] .pp-chip__check{display:inline-block}
 .pp-chip.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}

@@ -44,7 +44,9 @@ The styles and markup are done and checked: every `components/<Name>/index.html`
 | StatCard | none | When it's a button, it's a native button |
 | VoiceButton | `voice-button.js` | Cycles `data-state` ready → listening → paused; updates icon, `aria-pressed`, accessible name and label |
 | VoiceSheet | `voice-sheet.js` | Timer, state from the voice button, discard/send, opens as a bottom sheet (focus trap, Escape) |
-| Composer | `composer.js` | Send enabled only with text; Enter sends, Shift+Enter newline; suggestion chips fill the prompt |
+| Composer | `composer.js` (done) | Auto-grow to the CSS max-height; send enabled only with text; Enter sends, Shift+Enter newline; suggestion chips fill the prompt; `pp:change`, `pp:submit` |
+| Avatar | `avatar.js` (done) | A photo that fails to load is hidden so the initials or fallback show |
+| ConversationItem | none | Rows are links; the app sets `aria-current` and `is-unread` |
 | RadialMenu | `radial-menu.js` | Open/close from the centre button, arrow keys around the ring, Escape |
 | PlanFlow | `plan-flow.js` | Stop menus (edit, move up/down, remove), add stop |
 | ApprovalCard | `approval-card.js` | Approve → approved state with Undo; Edit callback |
@@ -56,4 +58,4 @@ The styles and markup are done and checked: every `components/<Name>/index.html`
 
 - Every demo page works with the keyboard as the React version does.
 - No console errors on any page.
-- `index.html` still lists all 46 components and DotMatrix.
+- `index.html` still lists all 48 components and DotMatrix.

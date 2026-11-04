@@ -4,18 +4,27 @@
 .pp-sidebar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:0 var(--space-2) var(--space-2) var(--space-3);min-height:44px}
 .pp-sidebar--collapsed .pp-sidebar__head{padding:0;justify-content:center}
 .pp-sidebar--collapsed .pp-sidebar__brand{display:none}
-.pp-sidebar__brand{font-family:var(--font-display);font-size:24px;line-height:28px;letter-spacing:-0.02em;white-space:nowrap}
+.pp-sidebar__brand{display:flex;align-items:center;min-width:0;font-family:var(--font-display);font-size:24px;line-height:28px;letter-spacing:-0.02em;white-space:nowrap}
+/* the official wordmark (assets/logos/pippa-wordmark-*.svg) as a .pp-brandmark image; the collapse toggle sits on the right */
+.pp-sidebar__brand .pp-brandmark{height:var(--size-icon-lg)}
 .pp-sidebar__sec{display:grid;gap:2px}
 .pp-sidebar__sectitle{font-size:12px;line-height:16px;font-weight:500;color:var(--color-text-tertiary);padding:var(--space-2) var(--space-3) var(--space-1);white-space:nowrap}
 .pp-sidebar--collapsed .pp-sidebar__sectitle{visibility:hidden;height:var(--space-3);padding:0}
 .pp-sideitem{display:flex;align-items:center;gap:var(--space-3);width:100%;height:var(--size-control-md);padding:0 var(--space-3);border:0;border-radius:var(--radius-full);background:none;color:var(--color-text-secondary);font-family:var(--font-text);font-size:15px;line-height:20px;text-align:left;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s cubic-bezier(.2,0,0,1)}
-.pp-sideitem .pp-icon{flex:none}
+.pp-sideitem>.pp-icon{flex:none;width:var(--size-icon-lg);height:var(--size-icon-lg)}
 .pp-sideitem__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.pp-sideitem:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
-.pp-sideitem:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
+.pp-sideitem:hover,.pp-sideitem.is-hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
+.pp-sideitem:focus-visible,.pp-sideitem.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
+/* a person's item (Profile, account) shows their Avatar at icon size, in the icon's place; Pippa's item shows the Pipon mark */
+.pp-sideitem__mark{display:grid;place-items:center;flex:none;width:var(--size-icon-lg);height:var(--size-icon-lg)}
+.pp-sideitem__mark .pp-brandmark{width:100%;height:100%;object-fit:contain}
+.pp-sideitem .pp-avatar{--pp-avatar-size:var(--size-icon-lg);font-size:10px}
 /* current: a raised white pill with a soft shadow and medium weight (not the ink fill, which reads as a primary button) */
 .pp-sideitem[aria-current="page"]{background:var(--color-surface-raised);color:var(--color-text-primary);font-weight:500;box-shadow:var(--shadow-sm)}
-.pp-sideitem:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
+/* current: the icon draws Phosphor bold, matching the medium-weight label (Icon README, Weight) */
+.pp-sideitem[aria-current="page"] .pp-ph-regular{display:none}
+.pp-sideitem[aria-current="page"] .pp-ph-bold{display:inline}
+.pp-sideitem:disabled,.pp-sideitem[aria-disabled="true"]{color:var(--color-text-disabled);cursor:not-allowed;background:none;box-shadow:none}
 .pp-sidebar--collapsed .pp-sideitem{justify-content:center;padding:0;width:var(--size-control-md);margin:0 auto}
 .pp-sidebar--collapsed .pp-sideitem__label,.pp-sidebar--collapsed .pp-count{display:none}
 .pp-sidebar__foot{margin-top:auto;padding-top:var(--space-3);border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
@@ -24,5 +33,5 @@
 .pp-sidebar--floating{min-height:0;height:calc(100% - 2 * var(--space-3));margin:var(--space-3);border:var(--stroke-hairline) solid var(--color-border-glass);border-radius:var(--radius-xl);box-shadow:var(--shadow-glass)}
 .pp-sidebar--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%)}
 .pp-sidebar--floating .pp-sidebar__foot{border-top-color:var(--color-border-glass)}
-.pp-sidebar--glass .pp-sideitem:hover{background:var(--color-state-hover)}
+.pp-sidebar--glass .pp-sideitem:not([aria-current="page"]):not([aria-disabled="true"]):not(:disabled):hover,.pp-sidebar--glass .pp-sideitem.is-hover{background:var(--color-state-hover)}
 @media (prefers-reduced-transparency:reduce){.pp-sidebar--glass{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}}
