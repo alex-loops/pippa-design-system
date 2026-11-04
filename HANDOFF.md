@@ -19,7 +19,8 @@ The styles and markup are done and checked: every `components/<Name>/index.html`
 | Component | Script | Behaviour to add |
 |---|---|---|
 | DotMatrix | none | Static CSS classes (`.pp-dot`, `--lg`, `--label`, `--outline`, `--on-glass`) |
-| Icon, Surface, Badge, Skeleton, EmptyState, OverviewCard, MediaCard, ButtonGroup, Breadcrumbs (static) | none | Static. Breadcrumbs: optional expand of the collapsed "…" item |
+| Icon | `icons.js` (done) | `PippaDS.icon(name, { size, label })` and placeholder filling; built from `data/icons.json` by `tools/build-icons.py` |
+| Surface, Badge, Skeleton, EmptyState, OverviewCard, MediaCard, ButtonGroup, Breadcrumbs (static) | none | Static. Breadcrumbs: optional expand of the collapsed "…" item |
 | Button, IconButton | none | Native buttons. Loading = add `is-loading` + `aria-busy="true"` (app logic) |
 | Chip | `chip.js` | Filter chips toggle `aria-pressed`; remove button removes the chip and moves focus to the next chip |
 | TextField, TextArea | `field.js` | Live character count when the counter is present; TextArea auto-resize |

@@ -36,5 +36,8 @@
 .pp-topbar--large .pp-topbar__title{display:none}
 .pp-topbar--large .pp-topbar__large{grid-column:1;grid-row:1;min-width:0;padding:var(--space-4) var(--space-2) var(--space-4) var(--space-5)}
 
+/* icon buttons in the bar draw lg icons (Icon sizes: top bar = lg); the 44px button is unchanged */
+.pp-topbar .pp-btn--icon.pp-btn--md .pp-icon{width:var(--size-icon-lg);height:var(--size-icon-lg)}
+
 /* start-aligned title: title and subtitle sit next to the lead (back button or avatar) instead of centred */
 .pp-topbar--start .pp-topbar__title{text-align:left}

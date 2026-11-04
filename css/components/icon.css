@@ -3,4 +3,12 @@
 .pp-icon--sm{width:var(--size-icon-sm);height:var(--size-icon-sm)}
 .pp-icon--md{width:var(--size-icon-md);height:var(--size-icon-md)}
 .pp-icon--lg{width:var(--size-icon-lg);height:var(--size-icon-lg)}
+.pp-icon--xl{width:var(--size-icon-xl);height:var(--size-icon-xl)}
 .pp-icon .pp-fill{fill:currentColor;stroke:none}
+/* Standard UI icons: Phosphor regular, filled outlines on a 256 grid. Pippa brand icons use pp-icon--kit (materials.css). */
+.pp-icon--ph{fill:currentColor;stroke:none}
+/* Weight follows size: each Phosphor icon carries regular and bold; the compact sizes (sm 16px, and the 14px badge and
+   option indicators) show bold so strokes stay about 1.5px instead of 1px. Add a selector here when a component sizes icons to 16px or less. */
+.pp-ph-bold{display:none}
+.pp-icon--sm .pp-ph-regular,.pp-btn--sm .pp-icon .pp-ph-regular,.pp-seg__opt .pp-icon .pp-ph-regular,.pp-bc__sep .pp-ph-regular,.pp-badge .pp-icon .pp-ph-regular,.pp-option__ind .pp-icon .pp-ph-regular{display:none}
+.pp-icon--sm .pp-ph-bold,.pp-btn--sm .pp-icon .pp-ph-bold,.pp-seg__opt .pp-icon .pp-ph-bold,.pp-bc__sep .pp-ph-bold,.pp-badge .pp-icon .pp-ph-bold,.pp-option__ind .pp-icon .pp-ph-bold{display:inline}

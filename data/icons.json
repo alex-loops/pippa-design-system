@@ -1,0 +1,680 @@
+{
+  "$description": "Pippa Design System icon registry: the source of truth for which icons are in the library, which set each comes from and what it is for. tools/build-icons.py reads this file to build js/icons.js, the Icon page and the design-system usage table in docs/icon-migration.md.",
+  "sets": {
+    "pippa": {
+      "label": "Pippa Brand Icons",
+      "source": "assets/icon-library/<glyph>.svg (cells-node masters, 64 grid, 4px strokes ending in 5px nodes)",
+      "viewBox": "0 0 64 64",
+      "class": "pp-icon--kit",
+      "rule": "Pippa's voice and audio experience only: speaking, listening and playback."
+    },
+    "phosphor": {
+      "label": "Standard UI Icons",
+      "source": "assets/phosphor/regular/<glyph>.svg (Phosphor Icons, regular weight)",
+      "package": "@phosphor-icons/core",
+      "version": "2.1.1",
+      "react": "@phosphor-icons/react",
+      "reactVersion": "2.1.10",
+      "licence": "MIT, assets/phosphor/LICENSE",
+      "viewBox": "0 0 256 256",
+      "class": "pp-icon--ph",
+      "rule": "Every universal interface action: navigation, add, close, search, edit, delete, send, settings, notifications, media and status."
+    }
+  },
+  "sizes": [
+    {
+      "name": "sm",
+      "token": "size-icon-sm",
+      "px": 16,
+      "use": "Compact UI: small buttons and chips, inline with small text, field adornments, badges."
+    },
+    {
+      "name": "md",
+      "token": "size-icon-md",
+      "px": 20,
+      "use": "Default controls: buttons, inputs, menu and list items, tabs. The default when no size is given."
+    },
+    {
+      "name": "lg",
+      "token": "size-icon-lg",
+      "px": 24,
+      "use": "Navigation and prominent actions: top bar, bottom nav, sidebar, large icon buttons."
+    },
+    {
+      "name": "xl",
+      "token": "size-icon-xl",
+      "px": 32,
+      "use": "Feature-level iconography: empty states, permission and approval headers, feature cards."
+    }
+  ],
+  "groups": [
+    {
+      "id": "voice",
+      "set": "pippa",
+      "label": "Voice"
+    },
+    {
+      "id": "playback",
+      "set": "pippa",
+      "label": "Playback"
+    },
+    {
+      "id": "navigation",
+      "set": "phosphor",
+      "label": "Navigation"
+    },
+    {
+      "id": "actions",
+      "set": "phosphor",
+      "label": "Actions"
+    },
+    {
+      "id": "objects",
+      "set": "phosphor",
+      "label": "Objects and people"
+    },
+    {
+      "id": "status",
+      "set": "phosphor",
+      "label": "Status"
+    },
+    {
+      "id": "media",
+      "set": "phosphor",
+      "label": "Media and audio"
+    }
+  ],
+  "icons": [
+    {
+      "name": "mic",
+      "set": "pippa",
+      "glyph": "mic",
+      "group": "voice",
+      "use": "Voice input: the mic button, start speaking to Pippa."
+    },
+    {
+      "name": "mic-off",
+      "set": "pippa",
+      "glyph": "mic-off",
+      "group": "voice",
+      "use": "Microphone muted or off."
+    },
+    {
+      "name": "waveform",
+      "set": "pippa",
+      "glyph": "waveform",
+      "group": "voice",
+      "use": "Live audio: listening, Pippa speaking, voice messages."
+    },
+    {
+      "name": "play",
+      "set": "pippa",
+      "glyph": "play",
+      "group": "playback",
+      "use": "Play a voice message or audio."
+    },
+    {
+      "name": "pause",
+      "set": "pippa",
+      "glyph": "pause",
+      "group": "playback",
+      "use": "Pause playback or listening."
+    },
+    {
+      "name": "stop",
+      "set": "pippa",
+      "glyph": "stop",
+      "group": "playback",
+      "use": "Stop playback or recording."
+    },
+    {
+      "name": "arrow-left",
+      "set": "phosphor",
+      "glyph": "arrow-left",
+      "group": "navigation",
+      "action": "Back",
+      "use": "Back to the previous screen."
+    },
+    {
+      "name": "arrow-right",
+      "set": "phosphor",
+      "glyph": "arrow-right",
+      "group": "navigation",
+      "action": "Forward, next",
+      "use": "Go forward, continue, open a destination."
+    },
+    {
+      "name": "arrow-up",
+      "set": "phosphor",
+      "glyph": "arrow-up",
+      "group": "navigation",
+      "action": "Move up",
+      "use": "Move an item up, scroll to top."
+    },
+    {
+      "name": "arrow-down",
+      "set": "phosphor",
+      "glyph": "arrow-down",
+      "group": "navigation",
+      "action": "Move down",
+      "use": "Move an item down."
+    },
+    {
+      "name": "chevron-left",
+      "set": "phosphor",
+      "glyph": "caret-left",
+      "group": "navigation",
+      "action": "Previous, collapse sidebar",
+      "use": "Previous page or month; collapse a side panel."
+    },
+    {
+      "name": "chevron-right",
+      "set": "phosphor",
+      "glyph": "caret-right",
+      "group": "navigation",
+      "action": "Drill in",
+      "use": "Row that opens a detail; breadcrumb separator; expand a side panel."
+    },
+    {
+      "name": "chevron-down",
+      "set": "phosphor",
+      "glyph": "caret-down",
+      "group": "navigation",
+      "action": "Open, expand",
+      "use": "Select and menu triggers; expand a section."
+    },
+    {
+      "name": "chevron-up",
+      "set": "phosphor",
+      "glyph": "caret-up",
+      "group": "navigation",
+      "action": "Collapse",
+      "use": "Collapse an expanded section."
+    },
+    {
+      "name": "sidebar",
+      "set": "phosphor",
+      "glyph": "sidebar-simple",
+      "group": "navigation",
+      "action": "Show or hide the sidebar",
+      "use": "The sidebar's collapse toggle, in both states: the button's label and aria-expanded say which way it goes. Not for back navigation."
+    },
+    {
+      "name": "home",
+      "set": "phosphor",
+      "glyph": "house",
+      "group": "navigation",
+      "action": "Home",
+      "use": "Home or overview destination."
+    },
+    {
+      "name": "menu",
+      "set": "phosphor",
+      "glyph": "list",
+      "group": "navigation",
+      "action": "Open navigation",
+      "use": "Opens the navigation menu in narrow layouts."
+    },
+    {
+      "name": "more",
+      "set": "phosphor",
+      "glyph": "dots-three",
+      "group": "navigation",
+      "action": "More actions",
+      "use": "Overflow menu trigger."
+    },
+    {
+      "name": "external",
+      "set": "phosphor",
+      "glyph": "arrow-square-out",
+      "group": "navigation",
+      "action": "Open elsewhere",
+      "use": "Link that opens in a new tab or another app. Say so in the accessible name."
+    },
+    {
+      "name": "plus",
+      "set": "phosphor",
+      "glyph": "plus",
+      "group": "actions",
+      "action": "Add, create",
+      "use": "Add an item, create something new."
+    },
+    {
+      "name": "minus",
+      "set": "phosphor",
+      "glyph": "minus",
+      "group": "actions",
+      "action": "Remove one, decrease",
+      "use": "Decrease a quantity, remove one step."
+    },
+    {
+      "name": "x",
+      "set": "phosphor",
+      "glyph": "x",
+      "group": "actions",
+      "action": "Close, dismiss, clear",
+      "use": "Close a dialog or sheet, dismiss a banner or toast, clear a field, remove a chip."
+    },
+    {
+      "name": "check",
+      "set": "phosphor",
+      "glyph": "check",
+      "group": "actions",
+      "action": "Confirm, selected",
+      "use": "Confirm, done, selected item in menus and lists."
+    },
+    {
+      "name": "search",
+      "set": "phosphor",
+      "glyph": "magnifying-glass",
+      "group": "actions",
+      "action": "Search",
+      "use": "Search fields and search buttons."
+    },
+    {
+      "name": "pen",
+      "set": "phosphor",
+      "glyph": "pencil-simple",
+      "group": "actions",
+      "action": "Edit",
+      "use": "Edit or rename."
+    },
+    {
+      "name": "trash",
+      "set": "phosphor",
+      "glyph": "trash",
+      "group": "actions",
+      "action": "Delete",
+      "use": "Delete. Pair with a confirm step or Undo."
+    },
+    {
+      "name": "send",
+      "set": "phosphor",
+      "glyph": "paper-plane-right",
+      "group": "actions",
+      "action": "Send",
+      "use": "Send a message or prompt."
+    },
+    {
+      "name": "attach",
+      "set": "phosphor",
+      "glyph": "paperclip",
+      "group": "actions",
+      "action": "Attach",
+      "use": "Attach a file to a message."
+    },
+    {
+      "name": "settings",
+      "set": "phosphor",
+      "glyph": "gear",
+      "group": "actions",
+      "action": "Settings",
+      "use": "Settings and preferences."
+    },
+    {
+      "name": "lock",
+      "set": "phosphor",
+      "glyph": "lock",
+      "group": "actions",
+      "action": "Private, locked",
+      "use": "Private content, locked setting, permission required."
+    },
+    {
+      "name": "copy",
+      "set": "phosphor",
+      "glyph": "copy",
+      "group": "actions",
+      "action": "Copy",
+      "use": "Copy a link or text to the clipboard."
+    },
+    {
+      "name": "share",
+      "set": "phosphor",
+      "glyph": "share-network",
+      "group": "actions",
+      "action": "Share",
+      "use": "Share with someone or another app."
+    },
+    {
+      "name": "upload",
+      "set": "phosphor",
+      "glyph": "upload-simple",
+      "group": "actions",
+      "action": "Upload",
+      "use": "Upload a file or photo."
+    },
+    {
+      "name": "download",
+      "set": "phosphor",
+      "glyph": "download-simple",
+      "group": "actions",
+      "action": "Download",
+      "use": "Download or export."
+    },
+    {
+      "name": "eye",
+      "set": "phosphor",
+      "glyph": "eye",
+      "group": "actions",
+      "action": "Show",
+      "use": "Show a password or hidden content."
+    },
+    {
+      "name": "eye-off",
+      "set": "phosphor",
+      "glyph": "eye-slash",
+      "group": "actions",
+      "action": "Hide",
+      "use": "Hide a password or content."
+    },
+    {
+      "name": "sign-in",
+      "set": "phosphor",
+      "glyph": "sign-in",
+      "group": "actions",
+      "action": "Sign in",
+      "use": "Sign in."
+    },
+    {
+      "name": "sign-out",
+      "set": "phosphor",
+      "glyph": "sign-out",
+      "group": "actions",
+      "action": "Sign out",
+      "use": "Sign out."
+    },
+    {
+      "name": "calendar",
+      "set": "phosphor",
+      "glyph": "calendar-blank",
+      "group": "objects",
+      "action": "Date, schedule",
+      "use": "Dates, events, scheduling."
+    },
+    {
+      "name": "chat",
+      "set": "phosphor",
+      "glyph": "chat-circle",
+      "group": "objects",
+      "action": "Chat, messages",
+      "use": "Conversations and messages."
+    },
+    {
+      "name": "bell",
+      "set": "phosphor",
+      "glyph": "bell",
+      "group": "objects",
+      "action": "Notifications",
+      "use": "Notifications and requests."
+    },
+    {
+      "name": "user",
+      "set": "phosphor",
+      "glyph": "user",
+      "group": "objects",
+      "action": "Profile",
+      "use": "Profile, account, one person."
+    },
+    {
+      "name": "users",
+      "set": "phosphor",
+      "glyph": "users",
+      "group": "objects",
+      "action": "People",
+      "use": "People, contacts, sharing with others."
+    },
+    {
+      "name": "user-plus",
+      "set": "phosphor",
+      "glyph": "user-plus",
+      "group": "objects",
+      "action": "Add person",
+      "use": "Invite or add a person."
+    },
+    {
+      "name": "mail",
+      "set": "phosphor",
+      "glyph": "envelope-simple",
+      "group": "objects",
+      "action": "Email",
+      "use": "Email and invitations."
+    },
+    {
+      "name": "clock",
+      "set": "phosphor",
+      "glyph": "clock",
+      "group": "objects",
+      "action": "Time, reminder",
+      "use": "Time, reminders, waiting."
+    },
+    {
+      "name": "camera",
+      "set": "phosphor",
+      "glyph": "camera",
+      "group": "objects",
+      "action": "Camera",
+      "use": "Take a photo."
+    },
+    {
+      "name": "key",
+      "set": "phosphor",
+      "glyph": "key",
+      "group": "objects",
+      "action": "Secret, key",
+      "use": "Secrets, passkeys, API keys."
+    },
+    {
+      "name": "file",
+      "set": "phosphor",
+      "glyph": "file",
+      "group": "objects",
+      "action": "Document",
+      "use": "Documents and notes."
+    },
+    {
+      "name": "bug",
+      "set": "phosphor",
+      "glyph": "bug",
+      "group": "objects",
+      "action": "Debug",
+      "use": "Developer and debug tools, such as Memory Debug."
+    },
+    {
+      "name": "image",
+      "set": "phosphor",
+      "glyph": "image",
+      "group": "objects",
+      "action": "Image",
+      "use": "Photos and images."
+    },
+    {
+      "name": "heart",
+      "set": "phosphor",
+      "glyph": "heart",
+      "group": "objects",
+      "action": "Favourite",
+      "use": "Favourite, like."
+    },
+    {
+      "name": "saved",
+      "set": "phosphor",
+      "glyph": "bookmark-simple",
+      "group": "objects",
+      "action": "Save for later",
+      "use": "Save or bookmark for later."
+    },
+    {
+      "name": "compass",
+      "set": "phosphor",
+      "glyph": "compass",
+      "group": "objects",
+      "action": "Explore",
+      "use": "Explore and Discover; directions and travel."
+    },
+    {
+      "name": "leaf",
+      "set": "phosphor",
+      "glyph": "leaf",
+      "group": "objects",
+      "action": "Wellbeing",
+      "use": "Wellbeing, calm, nature as a content category."
+    },
+    {
+      "name": "sparkle",
+      "set": "phosphor",
+      "glyph": "sparkle",
+      "group": "objects",
+      "action": "AI suggestion",
+      "use": "Pippa's suggestions and generated content."
+    },
+    {
+      "name": "brain",
+      "set": "phosphor",
+      "glyph": "brain",
+      "group": "objects",
+      "action": "Reflect, memory",
+      "use": "Reflect and Memory: thinking back over what Pippa knows."
+    },
+    {
+      "name": "info",
+      "set": "phosphor",
+      "glyph": "info",
+      "group": "status",
+      "action": "Information",
+      "use": "Neutral information, help text."
+    },
+    {
+      "name": "check-circle",
+      "set": "phosphor",
+      "glyph": "check-circle",
+      "group": "status",
+      "action": "Success",
+      "use": "Success banners and toasts."
+    },
+    {
+      "name": "alert",
+      "set": "phosphor",
+      "glyph": "warning-circle",
+      "group": "status",
+      "action": "Warning, error",
+      "use": "Warnings, errors, needs attention. Always with text."
+    },
+    {
+      "name": "record",
+      "set": "phosphor",
+      "glyph": "record",
+      "group": "media",
+      "action": "Record",
+      "use": "Start recording."
+    },
+    {
+      "name": "replay",
+      "set": "phosphor",
+      "glyph": "arrow-counter-clockwise",
+      "group": "media",
+      "action": "Replay",
+      "use": "Play again from the start."
+    },
+    {
+      "name": "volume",
+      "set": "phosphor",
+      "glyph": "speaker-high",
+      "group": "media",
+      "action": "Sound on",
+      "use": "Volume, read aloud, sound on."
+    },
+    {
+      "name": "muted",
+      "set": "phosphor",
+      "glyph": "speaker-slash",
+      "group": "media",
+      "action": "Sound off",
+      "use": "Sound off. For the microphone use mic-off."
+    },
+    {
+      "name": "headphones",
+      "set": "phosphor",
+      "glyph": "headphones",
+      "group": "media",
+      "action": "Listen",
+      "use": "Listening mode, audio output."
+    },
+    {
+      "name": "captions",
+      "set": "phosphor",
+      "glyph": "closed-captioning",
+      "group": "media",
+      "action": "Captions",
+      "use": "Show or hide captions."
+    }
+  ],
+  "aliases": {
+    "close": "x",
+    "add": "plus",
+    "arrow": "arrow-right",
+    "speaker": "volume"
+  },
+  "concepts": [
+    {
+      "name": "voice",
+      "icon": "mic",
+      "use": "Talk to Pippa: voice button, Speak actions."
+    },
+    {
+      "name": "discover",
+      "icon": "compass",
+      "use": "Discover destination and suggestions."
+    },
+    {
+      "name": "explore",
+      "icon": "compass",
+      "use": "Explore destination."
+    },
+    {
+      "name": "reflect",
+      "icon": "brain",
+      "use": "Reflect and Memory."
+    },
+    {
+      "name": "plan",
+      "icon": "calendar",
+      "use": "Plans and scheduling."
+    },
+    {
+      "name": "create",
+      "icon": "pen",
+      "use": "Create or write something."
+    },
+    {
+      "name": "connect",
+      "icon": "users",
+      "use": "Connect with people."
+    },
+    {
+      "name": "overview",
+      "icon": "home",
+      "use": "Overview destination."
+    },
+    {
+      "name": "request",
+      "icon": "bell",
+      "use": "Requests waiting for you."
+    },
+    {
+      "name": "notes",
+      "icon": "file",
+      "use": "Notes and memory."
+    }
+  ],
+  "weights": {
+    "default": "regular",
+    "compact": "bold",
+    "rule": "Phosphor regular, except at the compact sizes (sm 16px and the 14px in-badge and indicator icons), which draw Phosphor bold so strokes stay about 1.5px instead of 1px. The weight follows the size automatically; never pick a weight per icon. Any other weight is used only for a component state that its README documents: the current Sidebar and BottomNav item draws bold, next to its medium-weight label."
+  },
+  "notInLibrary": {
+    "note": "Names still used in component pages that are not icons in this library. Kept here so the migration table explains them.",
+    "pipon": "Pipon is a brand identity asset, not an interface icon. The correct asset is integrated separately.",
+    "brand": "Removed: the kit glyph did not represent Pipon. See pipon.",
+    "spark": "Part of the Checkbox mark and Switch knob materials, not a library icon. Unchanged."
+  }
+}

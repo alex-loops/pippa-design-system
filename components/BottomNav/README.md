@@ -18,7 +18,7 @@ Primary navigation on phones: 3–5 destinations, optional voice action in the c
 
 ## States
 
-Docked: current = ink pill behind the icon, label in primary weight. Compact: current expands to an ink pill with icon + label; others are icon-only with hidden labels. With a centre action, below 340px the current label also hides.
+Docked: current = ink pill behind the icon, label in primary weight. The current icon draws Phosphor bold in both variants. Compact: current expands to an ink pill with icon + label; others are icon-only with hidden labels. With a centre action, below 340px the current label also hides.
 
 ## Responsive
 

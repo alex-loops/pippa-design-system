@@ -1061,17 +1061,22 @@
       "size-icon-sm": {
         "$type": "dimension",
         "$value": "16px",
-        "$description": "Icons inside small controls."
+        "$description": "Compact UI: small buttons and chips, inline with small text, field adornments."
       },
       "size-icon-md": {
         "$type": "dimension",
         "$value": "20px",
-        "$description": "Default icon size in buttons and lists."
+        "$description": "Default icon size: buttons, inputs, menu and list items, tabs."
       },
       "size-icon-lg": {
         "$type": "dimension",
         "$value": "24px",
-        "$description": "Standalone icons, navigation."
+        "$description": "Navigation and prominent actions: top bar, bottom nav, sidebar, large icon buttons."
+      },
+      "size-icon-xl": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Feature-level iconography: empty states, permission and approval headers, feature cards."
       },
       "size-target-min": {
         "$type": "dimension",

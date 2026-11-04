@@ -5,7 +5,8 @@
       "size": [
         "size-icon-sm",
         "size-icon-md",
-        "size-icon-lg"
+        "size-icon-lg",
+        "size-icon-xl"
       ],
       "colour": [
         "inherits text token of parent"

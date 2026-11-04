@@ -713,14 +713,15 @@
       },
       "dependsOn": [
         "Chip",
-        "IconButton"
+        "IconButton",
+        "Icon"
       ],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§12",
         "rule": "Placeholder 'What's on your mind?'. Suggestions fill the box; they never send on their own."
       },
-      "figma": "Component `Composer`: State (empty/typing/focus) × Suggestions. Vertical Auto Layout, gap 12; box padding 12/12/12/16, radius xl.",
+      "figma": "Component `Composer`: Layout × State × Lead × Voice × Suggestions. Compact box padding 8, gap 4, radius lg.",
       "documentation": "components/docs/Composer.md",
       "preview": "components/previews/Composer.html",
       "screenshot": "visual-reference/screenshots/Composer.png"
@@ -791,20 +792,20 @@
       "group": "Foundations",
       "export": "Icon",
       "kind": "component",
-      "origin": "PDF + Added",
-      "summary": "Stroke icons in two tiers: stable utility glyphs shared by every component, and a small set of swappable Pippa brand icons.",
-      "source": "Utility tier: Added (clean temporary set, Lucide-style strokes). Brand tier: concepts from the PDF (voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon); only these are expected to change with final branding.",
-      "anatomy": "24×24 SVG, 1.75 stroke, round caps and joins. Filled glyphs (pause, stop, play, more) for media and overflow only. Every rendered icon carries `data-icon` and `data-icon-tier` for auditing.",
+      "origin": "PDF + Added + Phosphor",
+      "summary": "One Icon, two sets: Pippa Brand Icons for speaking, listening and playback, Phosphor regular for every other interface action.",
+      "source": "Voice: the v2 UI kit cells-node glyphs (assets/icon-library). Standard: Phosphor Icons 2.1.1 regular, MIT (assets/phosphor). List: data/icons.json, built into js/icons.js by tools/build-icons.py. Concepts (voice, discover, explore, reflect, plan, create, connect, overview, request, notes) resolve to either set.",
+      "anatomy": "Voice: 64 grid, 4px round strokes ending in 5px nodes, class pp-icon--kit. Standard: 256 grid filled outlines, class pp-icon--ph. Both in currentColor. Every rendered icon carries `data-icon` and `data-icon-set`.",
       "properties": [
         {
           "name": "name",
           "figmaType": "Instance swap",
-          "values": "Utility: arrow-right, arrow-left, plus, minus, check, x, chevron-down, chevron-right, search, send, mic, mic-off, alert, info, calendar, compass, pen, users, sparkle, settings, file, image, trash, lock, bell, home, waveform, heart, leaf, pause, stop, play, more. Brand: voice, discover, plan, create, connect, reflect, explore, overview, request, notes, pipon"
+          "values": "Brand (Voice, Playback): mic, mic-off, waveform, play, pause, stop. Standard: the Phosphor icons in data/icons.json. Concepts: voice, discover, explore, reflect, plan, create, connect, overview, request, notes. Aliases: close, add, arrow, speaker"
         },
         {
           "name": "size",
           "figmaType": "Variant",
-          "values": "sm 16 · md 20 · lg 24"
+          "values": "sm 16 · md 20 · lg 24 · xl 32"
         },
         {
           "name": "label",
@@ -817,13 +818,15 @@
       "accessibility": [
         "Decorative by default (`aria-hidden`).",
         "Icon-only controls get their name from the host (`IconButton label`).",
+        "Standalone meaningful icons get `role=\"img\"` and an `aria-label`.",
         "Never use icon colour alone to signal state."
       ],
       "tokens": {
         "size": [
           "size-icon-sm",
           "size-icon-md",
-          "size-icon-lg"
+          "size-icon-lg",
+          "size-icon-xl"
         ],
         "colour": [
           "inherits text token of parent"
