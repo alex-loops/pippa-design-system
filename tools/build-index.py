@@ -103,7 +103,8 @@ nav.append('</ul></div>')
 for c, items in cats[1:]:
     nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
-nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('brand-assets', 'v2 brand assets', 'Brand', 'logos glow marks icons icon library') + '</ul></div>')
+nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
+           + link('brand-assets', 'v2 brand assets', 'Brand', 'logos glow marks icons icon library') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
 CLEAR_ICON = '<svg class="pp-icon pp-icon--sm pp-icon--kit" viewBox="0 0 64 64" data-icon="x" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M14 14 L50 50 M50 14 L14 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
@@ -130,6 +131,41 @@ for i, (c, items) in enumerate(cats):
     if i:
         body.append(f'<h2 class="t-headline cat-h">{esc(c)}</h2>')
     body.extend(comp(n, b) for n, b in items)
+# Brand breakdown: the founder's one-page grid (docs/brand-breakdown.md, assets/brand-breakdown/) -------------
+BB = 'assets/brand-breakdown/'
+PIPON = '<img class="bb-pipon" src="assets/logos/on-pippa-symbol-black.svg" alt="Pipon">'
+AUD = ['Pippa Labs', 'Pippa PA', 'Pippa BA', 'Agora']
+def bb_row(label, cells):
+    return f'<div class="bb-label t-label-md" role="rowheader">{label}</div>' + ''.join(cells)
+def cell(inner, cls=''):
+    return f'<div class="bb-cell {cls}" role="cell">{inner}</div>'
+open_tag = '<span class="pp-badge pp-badge--warning pp-badge--sm">Open</span>'
+neutral = ''.join(f'<i style="background:var(--{t})"></i>' for t in ('color-bg-canvas', 'color-surface-raised', 'palette-neutral-200', 'color-text-primary'))
+labs_colour = f'<span class="t-body-sm">Plain with design elements</span><span class="bb-chips">{neutral}<i class="bb-grad"></i></span>'
+pairs = f'<span class="t-body-sm">Pairs</span>{open_tag}<span class="t-body-sm bb-note">Not defined yet</span>'
+bb_grid = ('<div class="bb" role="table" aria-label="Brand breakdown: audiences and brand elements">'
+    + '<div class="bb-label" role="columnheader"></div>' + ''.join(f'<div class="bb-head t-title-sm" role="columnheader">{a}</div>' for a in AUD)
+    + bb_row('Pipon', [cell(PIPON) for _ in AUD])
+    + bb_row('Typography', [cell('<span class="bb-type">Hanken Grotesk</span>') for _ in AUD])
+    + bb_row('Colours', [cell(labs_colour), cell(pairs), cell(pairs), cell('<span class="t-body-sm">Same as Pippa Labs</span>')])
+    + bb_row('Logo', [cell('<img class="bb-wordmark" src="assets/logos/pippa-labs-black.svg" alt="Pippa Labs wordmark">'), cell(PIPON), cell(PIPON),
+                      cell(f'<img class="bb-agora" src="{BB}agora-logo-reference.png" alt="Agora logo (reference image)"><span class="t-body-sm bb-note">Reference only, no master yet</span>')])
+    + bb_row('Design elements', [cell(f'<img class="bb-img" src="{BB}design-element-gradient.png" alt="Gradient: soft mint, cream, peach and lilac wash"><span class="t-body-sm">Gradients</span>', 'bb-span2'),
+                                 cell(f'<img class="bb-img" src="{BB}design-element-glass.png" alt="Glass element: a glass ribbon beside the line Your memory. Yours to take."><span class="t-body-sm">Glass elements</span>'),
+                                 cell('<span class="t-body-sm bb-note">Not shown</span>')])
+    + '</div>')
+bb_html = ('<p class="t-body-md note">How one brand is applied across four audiences, from the founder&rsquo;s one-page breakdown (9 November 2026). '
+           'Pipon and Hanken Grotesk stay the same everywhere; the logo, colours and design elements change per audience. '
+           'Use the Design System tokens and components as they are for all four.</p>'
+           + bb_grid
+           + '<ul class="bb-points t-body-sm">'
+           '<li><strong>Logo:</strong> Pippa Labs uses its wordmark (<code>pippa-labs-*.svg</code>). Pippa PA and Pippa BA use Pipon on its own (<code>on-pippa-symbol-*.svg</code>). The Agora lockup has no vector master yet.</li>'
+           '<li><strong>Colours:</strong> Pippa Labs and Agora are plain, neutral-led, with the design elements adding colour. Pippa PA and Pippa BA use &ldquo;pairs&rdquo;, which still need defining.</li>'
+           '<li><strong>Design elements:</strong> gradients are the prismatic tokens (<code>gradient-prism</code>, <code>gradient-bloom-*</code>, <code>.pp-prismatic</code>). Glass is the glass materials (<code>pp-surface--glass</code>, <code>gradient-glass</code>). On the page, gradients sit under Pippa Labs and Pippa PA and glass under Pippa BA; which audience uses which is still to be confirmed.</li>'
+           '</ul>'
+           '<p class="t-body-sm note">Full guidance and the open questions for the founder: <code>docs/brand-breakdown.md</code>. '
+           f'<a href="{BB}pippa-brand-breakdown.pdf" target="_blank" rel="noopener">Open the original PDF</a>.</p>')
+body.append(f'<section id="brand-breakdown" class="block"><h2 class="t-headline">Brand breakdown</h2>{bb_html}</section>')
 body.append(f'<section id="brand-assets" class="block"><h2 class="t-headline">v2 brand assets</h2>{assets_html}</section>')
 
 page = f'''<!doctype html>
@@ -190,6 +226,24 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .comp-h h3{{margin:0}}
 .open{{color:var(--color-text-secondary);white-space:nowrap}}
 .comp iframe{{display:block;width:100%;height:240px;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);background:var(--color-bg-canvas)}}
+.bb{{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-surface-default);margin-bottom:var(--space-5)}}
+.bb>div{{padding:var(--space-4);border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}}
+.bb>div:nth-last-child(-n+4){{border-bottom:0}}
+.bb-head{{background:var(--color-surface-raised);align-self:stretch}}
+.bb-label{{color:var(--color-text-secondary);align-self:stretch;display:flex;align-items:center}}
+.bb-cell{{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-2);min-width:0}}
+.bb-span2{{grid-column:span 2}}
+.bb-pipon{{width:40px;height:40px}}
+.bb-wordmark{{height:30px;width:auto}}
+.bb-agora{{width:72px;height:auto;border-radius:var(--radius-sm)}}
+.bb-type{{font-family:var(--font-text);font-size:20px;line-height:26px}}
+.bb-chips{{display:flex;gap:4px}}
+.bb-chips i{{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--color-border-subtle)}}
+.bb-chips .bb-grad{{width:44px;border-radius:var(--radius-full);background:var(--gradient-prism)}}
+.bb-img{{width:100%;max-height:150px;object-fit:cover;border-radius:var(--radius-md)}}
+.bb-note{{color:var(--color-text-tertiary)}}
+.bb-points{{margin:0 0 var(--space-4);padding-left:var(--space-5);display:grid;gap:var(--space-2);color:var(--color-text-secondary);max-width:820px}}
+.bb-points strong{{color:var(--color-text-primary);font-weight:500}}
 .glows,.icons{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-3)}}
 .glows{{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .icons{{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
@@ -197,6 +251,7 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .glows img{{width:100%;height:auto;border-radius:var(--radius-md)}}
 .icons img{{width:40px;height:40px}}
 @media (max-width:860px){{
+  .bb{{grid-template-columns:110px repeat(4,minmax(140px,1fr));overflow-x:auto}}
   .layout{{grid-template-columns:1fr}}
   nav{{position:static;height:auto;max-height:none;border-right:0;border-bottom:var(--stroke-hairline) solid var(--color-border-subtle);padding:var(--space-4)}}
   nav ul{{display:flex;flex-wrap:wrap;gap:2px}}

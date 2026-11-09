@@ -24,7 +24,7 @@ assets/glow-marks/         v2: Pipon glow marks (soft bloom, radiant fade, wide 
 assets/icon-library/       v2: the 30 cells-node icons (SVG masters)
 assets/ui-kit/             v2: the UI kit reference boards and gradients
 data/                      tokens.json (source of truth), DTCG export, component specs and token bindings
-docs/                      brand and foundations, voice and tone, accessibility, Figma and Agora guides
+docs/                      brand and foundations, brand breakdown, voice and tone, accessibility, Figma and Agora guides
 reference/react/           the original React implementation, for porting behaviour
 HANDOFF.md                 what's left to build, written for Claude Code
 ```
@@ -60,7 +60,7 @@ HANDOFF.md                 what's left to build, written for Claude Code
 
 - Change a design value in `css/tokens.css` (and the same token in `data/tokens.json`, which stays the source of truth). Components only use `var(--…)` tokens, never raw colours.
 - Change a component in its own `css/components/<name>.css`, and its v2 material in `css/materials.css` (search for its class). If you only use some components, link `tokens.css`, `base.css` and just those files, keeping the order in `pippa.css`.
-- Brand rules (logo use, colour ratios, typography, glass, voice) are in `docs/brand-and-foundations.md`. Copy rules are in `docs/1-voice-and-tone.md`.
+- Brand rules (logo use, colour ratios, typography, glass, voice) are in `docs/brand-and-foundations.md`. How the brand changes per audience (Pippa Labs, Pippa PA, Pippa BA, Agora) is in `docs/brand-breakdown.md`. Copy rules are in `docs/1-voice-and-tone.md`.
 
 ## Status
 

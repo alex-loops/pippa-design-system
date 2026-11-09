@@ -14,6 +14,8 @@ One shared identity, palette and material language; the audience changes the emp
 | **Pippa** | The consumer brand | Warm, direct and reassuring | Everyday usefulness, personal choice, a calmer digital life |
 | **Pippa On** | The developer brand | Precise, open and useful | Building, integration, practical documentation |
 
+How the brand is applied across Pippa Labs, Pippa PA, Pippa BA and Agora (logo, colours and design elements per audience) is set out in **Brand breakdown** (`docs/brand-breakdown.md`), from the founder's breakdown of 9 November 2026. The table above is unchanged until the two are reconciled.
+
 Brand essence: **On your side. On your terms.** Pippa connects people's intent with trusted capability; the brand stands for greater control over our digital lives.
 
 - **Agency** means control and consent.
