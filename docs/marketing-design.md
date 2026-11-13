@@ -1,0 +1,44 @@
+# Marketing design
+
+What to use when Pippa appears outside the product: social posts and banners, the website, presentations and email. This page brings together guidance already in the Design System, and the assets made for marketing so far. Nothing here is new brand direction.
+
+## Assets
+
+| Asset | Where | Notes |
+|---|---|---|
+| LinkedIn page banners | `assets/applications/linkedin-banner-1.png` … `-5.png` (1600 × 400) | Embossed wordmark on black leather; embroidered patches (Listen, Continue, Create new, Cells, wordmark); a glass "ON" toggle with the Pipon knob; the UI-system studies on paper; a soft sage–mist gradient. Applications, not masters: never crop a logo out of them. Sizes were not checked against current platform guidance. |
+| Pippa Labs logo, as PNG | `assets/logos/pippa-labs-black-1200.png` · `-2400.png`, `pippa-labs-white-1200.png` · `-2400.png` | For slides, documents, email and social, where SVG isn't accepted. See **Pippa Labs logos**. |
+| Other logo masters | `assets/logos/` | Pippa wordmark, Cells, Pipon: SVG only. Their PNG and print masters (AI, PDF, EPS) are in the brand suite folder, not here yet. |
+| Glow marks | `assets/glow-marks/` | Pipon with soft bloom, radiant fade and wide aura, black and white. |
+| App icons | `assets/app-icons/` | Ten treatments of the Pipon symbol. None chosen yet (see Brand readiness). |
+| Design elements | `assets/brand-breakdown/` | The gradient and glass references from the founder's brand breakdown. |
+
+## Which brand, which look
+
+Pick the audience first, from the **Brand breakdown**:
+
+- **Pippa Labs** (the maker): the Pippa Labs wordmark; plain, neutral pages with design elements adding colour (gradients).
+- **Pippa PA and Pippa BA**: Pipon on its own as the logo; colour "pairs" still to be defined; glass elements.
+- **Agora**: the Agora Cells lockup (no master yet); colours as Pippa Labs.
+
+Pipon and Hanken Grotesk stay the same for every audience.
+
+## Rules
+
+From **Brand and foundations** (Logos, Colour, Imagery, Applications) and **Voice and tone**:
+
+- **One useful point per piece.** Lead with agency, clarity or a practical outcome. Keep headlines short.
+- **Logos:** use the supplied masters only: black on light, white on dark. Never retype a wordmark, stretch it or add effects to a flat master. Clear space and minimum size aren't specified yet.
+- **Colour:** 70% neutral, 20% organic, 10% spectral. Spectral washes (`gradient-prism`, `gradient-bloom-*`) are imagery, never more than a tenth of the piece.
+- **Imagery:** people with agency in believable settings; pale sage glass, warm stone, cream and restrained olive; one focal point with room for copy. No neon, busy collages or decorative interfaces.
+- **Social:** alternate human photography, brand assets and simple copy layouts. Keep logos clear and text away from platform overlays.
+- **Email signature:** name, role and brand first; verified contact details as live text; one small supplied logo; no promotional banner.
+- **Type:** Hanken Grotesk only, sentence case. No letter-spaced or all-caps headlines.
+- **Copy:** marketing moments may be "confident, a little rebellious" ("Pips on it!", campaign only, never in product UI). Everything else follows Voice and tone: no hype, no pressure, specific claims.
+
+## Not supplied yet
+
+- PNG and print masters for the Pippa wordmark, Cells and Pipon.
+- The Agora logo master.
+- Brand photography (the spectral placeholder art stays until it arrives).
+- Templates for slides, social posts and email.

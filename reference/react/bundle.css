@@ -90,22 +90,21 @@
 .pp-field__help .pp-icon{margin-top:1px}
 .pp-field__meta{display:flex;justify-content:space-between;gap:var(--space-3)}
 .pp-field__count{font-size:12px;line-height:18px;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;margin-left:auto}
-.pp-control{--pp-h:var(--size-control-md);display:flex;align-items:center;gap:var(--space-2);min-height:var(--pp-h);padding:0 var(--space-4);border-radius:var(--radius-md);border:var(--stroke-control) solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text-primary);transition:border-color .12s cubic-bezier(.2,0,0,1),box-shadow .12s cubic-bezier(.2,0,0,1)}
-.pp-control--sm{--pp-h:var(--size-control-sm);padding:0 var(--space-3);border-radius:var(--radius-sm)}
+.pp-control{--pp-h:var(--size-control-md);display:flex;align-items:center;gap:var(--space-2);min-height:var(--pp-h);padding:0 var(--space-4);border-radius:var(--radius-xs);border:var(--stroke-hairline) solid var(--color-text-primary);background:var(--color-surface-raised);color:var(--color-text-primary);transition:border-color .12s cubic-bezier(.2,0,0,1),box-shadow .12s cubic-bezier(.2,0,0,1)}
+.pp-control--sm{--pp-h:var(--size-control-sm);padding:0 var(--space-3);border-radius:var(--radius-xs)}
 .pp-control--lg{--pp-h:var(--size-control-lg)}
-.pp-control:hover,.pp-control.is-hover{border-color:var(--color-text-secondary)}
-.pp-control:focus-within,.pp-control.is-focus{border-color:var(--color-focus-ring);box-shadow:0 0 0 1px var(--color-focus-ring),0 0 0 5px var(--color-feedback-success-bg)}
+.pp-control:hover,.pp-control.is-hover{border-color:var(--color-text-primary)}
+.pp-control:focus-within,.pp-control.is-focus{border-color:var(--color-text-primary);outline:none;box-shadow:0 0 0 3px var(--color-focus-halo)}
 .pp-control.is-invalid{border-color:var(--color-feedback-error-fg)}
-.pp-control.is-invalid:focus-within{box-shadow:0 0 0 1px var(--color-feedback-error-fg),0 0 0 5px var(--color-feedback-error-bg)}
+.pp-control.is-invalid:focus-within{box-shadow:0 0 0 3px var(--color-feedback-error-bg)}
 .pp-control.is-disabled{background:var(--color-action-disabled);border-color:transparent;color:var(--color-action-on-disabled);cursor:not-allowed}
-.pp-control.is-readonly{background:var(--color-surface-sunken);border-color:transparent}
+.pp-control.is-readonly{background:var(--color-surface-sunken);border-color:var(--color-border-strong)}
 .pp-control>.pp-icon{color:var(--color-text-tertiary)}
 .pp-control input,.pp-control textarea,.pp-control select{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;line-height:22px;color:inherit;padding:0;margin:0}
 .pp-control--sm input,.pp-control--sm select{font-size:13px}
 .pp-control input::placeholder,.pp-control textarea::placeholder{color:var(--color-text-tertiary);opacity:1}
 .pp-control input:disabled,.pp-control textarea:disabled,.pp-control select:disabled{cursor:not-allowed;color:var(--color-action-on-disabled)}
-.pp-control--search{border-radius:var(--radius-full);background:var(--color-surface-sunken);border-color:transparent}
-.pp-control--search:focus-within{background:var(--color-surface-raised)}
+.pp-control--search{border-radius:var(--radius-full)}
 .pp-control--search input::-webkit-search-cancel-button{display:none}
 .pp-control__btn{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:-6px;border:0;border-radius:50%;background:none;color:var(--color-text-secondary);cursor:pointer}
 .pp-control__btn:hover{background:var(--color-surface-sunken)}
@@ -315,11 +314,18 @@
 .pp-sideitem__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pp-sideitem:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
 .pp-sideitem:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
-.pp-sideitem[aria-current="page"]{background:var(--color-current-bg);color:var(--color-current-fg);font-weight:500}
+/* current: a raised white pill with a soft shadow and medium weight (not the ink fill, which reads as a primary button) */
+.pp-sideitem[aria-current="page"]{background:var(--color-surface-raised);color:var(--color-text-primary);font-weight:500;box-shadow:var(--shadow-sm)}
 .pp-sideitem:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
 .pp-sidebar--collapsed .pp-sideitem{justify-content:center;padding:0;width:var(--size-control-md);margin:0 auto}
 .pp-sidebar--collapsed .pp-sideitem__label,.pp-sidebar--collapsed .pp-count{display:none}
 .pp-sidebar__foot{margin-top:auto;padding-top:var(--space-3);border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
+/* floating glass: an inset panel over brand imagery (as the floating glass TopBar). Desktop only; phones use BottomNav. */
+.pp-sidebar--floating{min-height:0;height:calc(100% - 2 * var(--space-3));margin:var(--space-3);border:var(--stroke-hairline) solid var(--color-border-glass);border-radius:var(--radius-xl);box-shadow:var(--shadow-glass)}
+.pp-sidebar--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%)}
+.pp-sidebar--floating .pp-sidebar__foot{border-top-color:var(--color-border-glass)}
+.pp-sidebar--glass .pp-sideitem:hover{background:var(--color-state-hover)}
+@media (prefers-reduced-transparency:reduce){.pp-sidebar--glass{background:var(--color-surface-default);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* ---------- Menu & Listbox (popover list) ---------- */
 .pp-menuwrap{position:relative;display:inline-block}
@@ -693,6 +699,8 @@
 .pp-topbar--large .pp-topbar__row{grid-column:2;grid-row:1;min-height:0;padding:var(--space-3) var(--space-3) 0 0}
 .pp-topbar--large .pp-topbar__title{display:none}
 .pp-topbar--large .pp-topbar__large{grid-column:1;grid-row:1;min-width:0;padding:var(--space-4) var(--space-2) var(--space-4) var(--space-5)}
+/* start-aligned title: title and subtitle sit next to the lead (back button or avatar) instead of centred */
+.pp-topbar--start .pp-topbar__title{text-align:left}
 /* OptionList on glass (New plan module): round indicators, tinted rows, lilac check only on the indicator */
 .pp-options--glass .pp-option{color:inherit}
 .pp-options--glass .pp-option__ind,.pp-options--glass .pp-option--multiple .pp-option__ind{color:inherit;border-radius:50%;background:transparent;border-color:currentColor}
@@ -773,9 +781,8 @@
 .pp-seg{background:var(--pp-m-tonal);box-shadow:inset 0 0 0 1px var(--color-border-subtle)}
 .pp-seg__thumb{background:var(--pp-m-primary)}
 /* Fields: soft input well; focus keeps the accessible ring */
-.pp-control{background:var(--pp-m-input);border-color:var(--color-border-subtle);border-radius:var(--radius-md)}
-.pp-control:hover,.pp-control.is-hover{border-color:var(--color-border-strong)}
-.pp-control--search{background:var(--pp-m-input);border-color:var(--color-border-subtle);box-shadow:var(--pp-m-shadow)}
+/* Fields (TextField, TextArea, Select, SearchField, Listbox trigger) stay flat white with an ink hairline: no gradient, no shadow.
+   The Composer is the only input with a filled background (gradient-input). */
 .pp-composer__box{background:var(--pp-m-input);border-color:var(--color-border-subtle)}
 /* Cards and surfaces: cream card with white edge; frosted glass gradient; soft elevation */
 .pp-surface--solid{background:var(--pp-m-card);border-color:var(--pp-m-edge)}

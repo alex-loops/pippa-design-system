@@ -17,7 +17,7 @@
   /* ---------- Icon (placeholder set, Lucide-style strokes; to be replaced by Pippa's diamond-dot set) ---------- */
   var P = {
     "arrow-right": "M5 12h14M13 6l6 6-6 6", "arrow-left": "M19 12H5M11 6l-6 6 6 6", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14",
-    "check": "M5 12.5 10 17 19 7.5", "x": "M6 6l12 12M18 6 6 18", "chevron-down": "m6 9 6 6 6-6", "chevron-right": "m9 6 6 6-6 6",
+    "check": "M5 12.5 10 17 19 7.5", "x": "M6 6l12 12M18 6 6 18", "chevron-down": "m6 9 6 6 6-6", "chevron-right": "m9 6 6 6-6 6", "chevron-left": "m15 6-6 6 6 6",
     "search": "M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4", "send": "M12 19V5M6 11l6-6 6 6",
     "mic": "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",
     "mic-off": "M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.7 2.5M18.5 11a6.5 6.5 0 0 1-1 3.4M5.5 11a6.5 6.5 0 0 0 10.4 5.2M12 17.5V21M4 4l16 16",
@@ -306,7 +306,7 @@
     var variant = props.variant || "mobile", t = props.treatment || "solid";
     var actions = (props.actions || []).map(function (a, i) { return h(IconButton, { key: i, variant: "ghost", icon: a.icon, label: a.label, onClick: a.onClick }); });
     var nv = useValue(props.current, props.defaultCurrent != null ? props.defaultCurrent : (props.nav && props.nav[0] && props.nav[0].value), props.onNavigate);
-    var cls = cx("pp-topbar", "pp-topbar--" + variant, "pp-topbar--" + t, props.floating && "pp-topbar--floating", props.sticky && "pp-topbar--sticky", props.className);
+    var cls = cx("pp-topbar", "pp-topbar--" + variant, "pp-topbar--" + t, props.floating && "pp-topbar--floating", props.sticky && "pp-topbar--sticky", props.titleAlign === "start" && "pp-topbar--start", props.className);
     if (variant === "desktop") {
       return h("header", { className: cls, "data-theme": props.theme }, h("div", { className: "pp-topbar__row" },
         props.brand !== false ? h("a", { className: "pp-topbar__brand pp-focus", href: props.brandHref || "#", "aria-label": (props.brand || "pippa") + " home", onClick: function (e) { if (!props.brandHref) e.preventDefault(); } }, props.brand || "pippa") : null,
@@ -350,9 +350,9 @@
     var all = []; (props.sections || []).forEach(function (s) { all = all.concat(s.items); });
     var v = useValue(props.value, props.defaultValue != null ? props.defaultValue : (all[0] && all[0].value), props.onValueChange);
     var c = useValue(props.collapsed, !!props.defaultCollapsed, props.onCollapsedChange);
-    return h("nav", { "aria-label": props.ariaLabel || "Main", className: cx("pp-sidebar", c[0] && "pp-sidebar--collapsed", props.className), "data-theme": props.theme },
+    return h("nav", { "aria-label": props.ariaLabel || "Main", className: cx("pp-sidebar", c[0] && "pp-sidebar--collapsed", props.floating && "pp-sidebar--floating", props.treatment === "glass" && "pp-sidebar--glass", props.className), "data-theme": props.theme },
       h("div", { className: "pp-sidebar__head" }, h("span", { className: "pp-sidebar__brand" }, props.brand || "pippa"),
-        props.collapsible !== false ? h(IconButton, { variant: "ghost", size: "sm", icon: c[0] ? "chevron-right" : "arrow-left", label: c[0] ? "Expand sidebar" : "Collapse sidebar", "aria-expanded": !c[0], onClick: function (e) { c[1](!c[0], e); } }) : null),
+        props.collapsible !== false ? h(IconButton, { variant: "ghost", size: "sm", icon: c[0] ? "chevron-right" : "chevron-left", label: c[0] ? "Expand sidebar" : "Collapse sidebar", "aria-expanded": !c[0], onClick: function (e) { c[1](!c[0], e); } }) : null),
       (props.sections || []).map(function (s, si) {
         return h("div", { key: si, className: "pp-sidebar__sec", role: "group", "aria-label": s.title }, s.title ? h("div", { className: "pp-sidebar__sectitle", "aria-hidden": true }, s.title) : null,
           s.items.map(function (it) {

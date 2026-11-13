@@ -103,7 +103,7 @@ nav.append('</ul></div>')
 for c, items in cats[1:]:
     nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
-nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
+nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('pippa-labs-logos', 'Pippa Labs logos', 'Brand', 'logo wordmark svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
            + link('brand-assets', 'v2 brand assets', 'Brand', 'logos glow marks icons icon library') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
@@ -131,6 +131,60 @@ for i, (c, items) in enumerate(cats):
     if i:
         body.append(f'<h2 class="t-headline cat-h">{esc(c)}</h2>')
     body.extend(comp(n, b) for n, b in items)
+# Pippa Labs logos: every file of the maker brand's wordmark, with downloads ------------------------------------
+L = 'assets/logos/'
+def dl(href, label):
+    return f'<a class="pp-btn pp-btn--tonal pp-btn--sm" href="{href}" download><span class="pp-btn__label">{label}</span></a>'
+def labs_tile(ink, ground_cls, ground_note):
+    return (f'<figure class="pl-tile"><div class="pl-ground {ground_cls}"><img src="{L}pippa-labs-{ink}.svg" alt="Pippa Labs wordmark, {ink}"></div>'
+            f'<figcaption><span class="t-title-sm">{ink.capitalize()}</span><span class="t-body-sm note">{ground_note}</span>'
+            f'<span class="pl-dl">{dl(L + f"pippa-labs-{ink}.svg", "SVG")}{dl(L + f"pippa-labs-{ink}-1200.png", "PNG 1200")}{dl(L + f"pippa-labs-{ink}-2400.png", "PNG 2400")}</span></figcaption></figure>')
+labs_rows = ''.join(f'<tr><td><code>{f}</code></td><td>{fmt}</td><td>{size}</td><td>{use}</td></tr>' for f, fmt, size, use in [
+    ('pippa-labs-black.svg', 'SVG', 'Scales to any size (viewBox 1209 × 311)', 'Web, product and anything built in code. The default.'),
+    ('pippa-labs-white.svg', 'SVG', 'Scales to any size', 'The same, on dark backgrounds.'),
+    ('pippa-labs-black-1200.png', 'PNG, transparent', '1200 × 309 px', 'Slides, documents, email signatures: anywhere SVG isn\u2019t accepted.'),
+    ('pippa-labs-black-2400.png', 'PNG, transparent', '2400 × 617 px', 'The same, for large or high-density use: social images, print previews, big screens.'),
+    ('pippa-labs-white-1200.png', 'PNG, transparent', '1200 × 309 px', 'Dark backgrounds, where SVG isn\u2019t accepted.'),
+    ('pippa-labs-white-2400.png', 'PNG, transparent', '2400 × 617 px', 'Dark backgrounds, large or high-density use.')])
+labs_html = ('<p class="t-body-md note">The maker brand\u2019s wordmark in every format. All six files are the same artwork from the brand suite masters, '
+             'with outlined lettering and a transparent background. Pick the file by its ink and its format; never recolour or retype it.</p>'
+             '<div class="pl-tiles">' + labs_tile('black', 'pl-light', 'Light backgrounds: canvas, paper, white.') + labs_tile('white', 'pl-dark', 'Dark backgrounds only.') + '</div>'
+             '<table class="pl-table t-body-sm"><thead><tr><th>File</th><th>Format</th><th>Size</th><th>Use</th></tr></thead><tbody>' + labs_rows + '</tbody></table>'
+             '<ul class="bb-points t-body-sm">'
+             '<li><strong>SVG first.</strong> Use the SVG wherever it\u2019s supported; it stays sharp at every size. Use the PNGs only where a tool needs an image file.</li>'
+             '<li><strong>Black on light, white on dark.</strong> Give the mark room and keep competing imagery away from it.</li>'
+             '<li><strong>Keep the artwork as it is.</strong> No stretching, rotating, recolouring or effects. Never rebuild the wordmark in Hanken Grotesk.</li>'
+             '<li><strong>Clear space and minimum size</strong> aren\u2019t specified by the brand source yet. Choose a size where every counter and curve stays crisp.</li>'
+             '<li><strong>Where it\u2019s used:</strong> in the Brand breakdown, Pippa Labs is the only audience with a lettered logo. Pippa PA and Pippa BA use Pipon on its own.</li>'
+             '</ul>')
+body.append(f'<section id="pippa-labs-logos" class="block"><h2 class="t-headline">Pippa Labs logos</h2>{labs_html}<p class="t-body-sm note">Full guidance: <code>docs/pippa-labs-logos.md</code>.</p></section>')
+
+# Marketing design: assets made for marketing, and the rules for using the brand outside the product ------------
+APPS = 'assets/applications/'
+banners = sorted((root / APPS).glob('linkedin-banner-*.png'))
+mk_html = ('<p class="t-body-md note">What to use when Pippa appears outside the product: social, the website, presentations and email. '
+           'It brings together guidance already in the Design System; nothing here is new brand direction.</p>'
+           '<h3 class="t-title-md sub">LinkedIn page banners</h3>'
+           '<p class="t-body-sm note">1600 × 400. Applications, not masters: never crop a logo out of them. Sizes weren\u2019t checked against current platform guidance.</p>'
+           '<ul class="mk-banners">' + ''.join(
+               f'<li><img src="{APPS}{b.name}" alt="LinkedIn banner {i + 1}" loading="lazy"><span class="mk-meta"><code>{b.name}</code>{dl(APPS + b.name, "Download")}</span></li>'
+               for i, b in enumerate(banners)) + '</ul>'
+           '<h3 class="t-title-md sub">Which brand, which look</h3>'
+           '<ul class="bb-points t-body-sm">'
+           '<li><strong>Pippa Labs:</strong> the Pippa Labs wordmark; plain, neutral pages with gradients adding colour.</li>'
+           '<li><strong>Pippa PA and Pippa BA:</strong> Pipon on its own; colour \u201cpairs\u201d still to be defined; glass elements.</li>'
+           '<li><strong>Agora:</strong> the Agora Cells lockup (no master yet); colours as Pippa Labs.</li></ul>'
+           '<h3 class="t-title-md sub">Rules</h3>'
+           '<ul class="bb-points t-body-sm">'
+           '<li><strong>One useful point per piece.</strong> Lead with agency, clarity or a practical outcome. Short headlines.</li>'
+           '<li><strong>Logos:</strong> supplied masters only, black on light and white on dark; never retyped, stretched or with effects.</li>'
+           '<li><strong>Colour:</strong> 70% neutral, 20% organic, 10% spectral. Spectral washes are imagery, never more than a tenth of the piece.</li>'
+           '<li><strong>Imagery:</strong> people with agency in believable settings; sage glass, warm stone, cream and olive; one focal point with room for copy.</li>'
+           '<li><strong>Type and copy:</strong> Hanken Grotesk, sentence case, no letter-spaced headlines. Campaign lines may be \u201cconfident, a little rebellious\u201d; never in product UI.</li></ul>'
+           '<p class="t-body-sm note">Not supplied yet: PNG and print masters for the Pippa wordmark, Cells and Pipon; the Agora master; brand photography; slide, social and email templates. '
+           'Full guidance: <code>docs/marketing-design.md</code>.</p>')
+body.append(f'<section id="marketing-design" class="block"><h2 class="t-headline">Marketing design</h2>{mk_html}</section>')
+
 # Brand breakdown: the founder's one-page grid (docs/brand-breakdown.md, assets/brand-breakdown/) -------------
 BB = 'assets/brand-breakdown/'
 PIPON = '<img class="bb-pipon" src="assets/logos/on-pippa-symbol-black.svg" alt="Pipon">'
@@ -226,6 +280,23 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .comp-h h3{{margin:0}}
 .open{{color:var(--color-text-secondary);white-space:nowrap}}
 .comp iframe{{display:block;width:100%;height:240px;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);background:var(--color-bg-canvas)}}
+.pl-tiles{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}}
+.pl-tile{{margin:0;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-surface-default)}}
+.pl-ground{{display:grid;place-items:center;height:220px;padding:var(--space-8)}}
+.pl-ground img{{width:min(320px,80%);height:auto}}
+.pl-light{{background:var(--color-bg-canvas)}}
+.pl-dark{{background:var(--palette-neutral-800)}}
+.pl-tile figcaption{{display:grid;gap:var(--space-1);padding:var(--space-4) var(--space-5) var(--space-5)}}
+.pl-tile figcaption .note{{margin:0}}
+.pl-dl{{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}}
+.pl-table{{width:100%;border-collapse:collapse;margin-bottom:var(--space-5)}}
+.pl-table th,.pl-table td{{text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3);border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}}
+.pl-table th{{font-weight:500;color:var(--color-text-secondary)}}
+.pl-table td:last-child{{color:var(--color-text-secondary)}}
+.mk-banners{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-4)}}
+.mk-banners li{{display:grid;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}}
+.mk-banners img{{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:var(--radius-md)}}
+.mk-meta{{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);font-size:12px;color:var(--color-text-secondary)}}
 .bb{{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-surface-default);margin-bottom:var(--space-5)}}
 .bb>div{{padding:var(--space-4);border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}}
 .bb>div:nth-last-child(-n+4){{border-bottom:0}}
@@ -251,6 +322,8 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .glows img{{width:100%;height:auto;border-radius:var(--radius-md)}}
 .icons img{{width:40px;height:40px}}
 @media (max-width:860px){{
+  .pl-tiles{{grid-template-columns:1fr}}
+  .pl-table{{display:block;overflow-x:auto}}
   .bb{{grid-template-columns:110px repeat(4,minmax(140px,1fr));overflow-x:auto}}
   .layout{{grid-template-columns:1fr}}
   nav{{position:static;height:auto;max-height:none;border-right:0;border-bottom:var(--stroke-hairline) solid var(--color-border-subtle);padding:var(--space-4)}}
