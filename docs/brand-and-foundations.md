@@ -49,9 +49,9 @@ Use the supplied masters only (group **Logos**). All lettering is outlined; no f
 
 | Mark | Files | Use | Aspect (viewBox) |
 |---|---|---|---|
-| Pippa wordmark | `pippa-wordmark-black.svg` · `-white.svg` | Introduces the consumer brand; the wordmark in product screens (`TopBar`, `Sidebar`) | 965.96 × 342.71 |
-| Pippa Labs wordmark | `pippa-labs-black.svg` · `-white.svg`; PNG `pippa-labs-black-1200.png` · `-2400.png` and `pippa-labs-white-1200.png` · `-2400.png` | The maker brand: company site, deck headers, email signatures. See **Pippa Labs logos** in the overview for every file | 1209.04 × 311.37 |
-| Cells (brain lockup) | `pippa-brain-black.svg` · `-white.svg` | The emblem: the wordmark wrapped in mirrored "cells"; round profile artwork | 639.83 × 729.91 |
+| Pippa wordmark | `pippa-wordmark-black.svg` · `-white.svg`; PNG `pippa-wordmark-black-1200.png` · `-2400.png` and `pippa-wordmark-white-1200.png` · `-2400.png` | Introduces the consumer brand; the wordmark in product screens (`TopBar`, `Sidebar`) | 965.96 × 342.71 |
+| Pippa Labs wordmark | `pippa-labs-black.svg` · `-white.svg`; PNG `pippa-labs-black-1200.png` · `-2400.png` and `pippa-labs-white-1200.png` · `-2400.png` | The maker brand: company site, deck headers, email signatures. See **Logos** in the overview for every file | 1209.04 × 311.37 |
+| Cells (brain lockup) | `pippa-brain-black.svg` · `-white.svg`; PNG `pippa-brain-black-1200.png` · `-2400.png` and `pippa-brain-white-1200.png` · `-2400.png` | The emblem: the wordmark wrapped in mirrored "cells"; round profile artwork | 639.83 × 729.91 |
 | Pipon (standalone curved mark) | `on-pippa-symbol-black.svg` · `-white.svg` | The hooked "a" alone: toggle knob, radial-menu centre, minimal mark | 348.99 × 345.19 |
 | Cells, solid-eyes alternate | `pippa-brain-solid-eyes-black.svg` · `-white.svg` | Separate source variant. Do not substitute for Cells without a brand decision | 640.41 × 730.99 |
 

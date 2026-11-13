@@ -103,7 +103,7 @@ nav.append('</ul></div>')
 for c, items in cats[1:]:
     nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
-nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('pippa-labs-logos', 'Pippa Labs logos', 'Brand', 'logo wordmark svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
+nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('logos', 'Logos', 'Brand', 'logos pippa labs wordmark cells brain svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
            + link('imagery', 'Imagery', 'Brand', 'imagery images photos lifestyle clean glass backgrounds photography') + link('iconography', 'Iconography', 'Brand', 'v2 brand assets logos glow marks icons icon library pippa icon') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
@@ -135,29 +135,41 @@ for i, (c, items) in enumerate(cats):
 L = 'assets/logos/'
 def dl(href, label):
     return f'<a class="pp-btn pp-btn--tonal pp-btn--sm" href="{href}" download><span class="pp-btn__label">{label}</span></a>'
-def labs_tile(ink, ground_cls, ground_note):
-    return (f'<figure class="pl-tile"><div class="pl-ground {ground_cls}"><img src="{L}pippa-labs-{ink}.svg" alt="Pippa Labs wordmark, {ink}"></div>'
+LOGO_MARKS = [
+    # (file stem, name, intro, tall, size per width)
+    ('pippa-wordmark', 'Pippa', 'The Pippa wordmark: the consumer brand’s logo.', False, {'1200': '1200 × 426', '2400': '2400 × 851'}, '966 × 343'),
+    ('pippa-labs', 'Pippa Labs', 'The maker brand’s wordmark. In the Brand breakdown, Pippa Labs is the only audience with a lettered logo.', False, {'1200': '1200 × 309', '2400': '2400 × 617'}, '1209 × 311'),
+    ('pippa-brain', 'Pippa Cells', 'The Cells lockup: mirrored cells around “pippa”. Eye details are transparent holes.', True, {'1200': '1200 × 1369', '2400': '2400 × 2738'}, '640 × 730'),
+]
+def logo_tile(stem, name, ink, ground_cls, ground_note, tall):
+    return (f'<figure class="pl-tile"><div class="pl-ground {ground_cls}{" pl-tall" if tall else ""}"><img src="{L}{stem}-{ink}.svg" alt="{name} logo, {ink}"></div>'
             f'<figcaption><span class="t-title-sm">{ink.capitalize()}</span><span class="t-body-sm note">{ground_note}</span>'
-            f'<span class="pl-dl">{dl(L + f"pippa-labs-{ink}.svg", "SVG")}{dl(L + f"pippa-labs-{ink}-1200.png", "PNG 1200")}{dl(L + f"pippa-labs-{ink}-2400.png", "PNG 2400")}</span></figcaption></figure>')
-labs_rows = ''.join(f'<tr><td><code>{f}</code></td><td>{fmt}</td><td>{size}</td><td>{use}</td></tr>' for f, fmt, size, use in [
-    ('pippa-labs-black.svg', 'SVG', 'Scales to any size (viewBox 1209 × 311)', 'Web, product and anything built in code. The default.'),
-    ('pippa-labs-white.svg', 'SVG', 'Scales to any size', 'The same, on dark backgrounds.'),
-    ('pippa-labs-black-1200.png', 'PNG, transparent', '1200 × 309 px', 'Slides, documents, email signatures: anywhere SVG isn\u2019t accepted.'),
-    ('pippa-labs-black-2400.png', 'PNG, transparent', '2400 × 617 px', 'The same, for large or high-density use: social images, print previews, big screens.'),
-    ('pippa-labs-white-1200.png', 'PNG, transparent', '1200 × 309 px', 'Dark backgrounds, where SVG isn\u2019t accepted.'),
-    ('pippa-labs-white-2400.png', 'PNG, transparent', '2400 × 617 px', 'Dark backgrounds, large or high-density use.')])
-labs_html = ('<p class="t-body-md note">The maker brand\u2019s wordmark in every format. All six files are the same artwork from the brand suite masters, '
-             'with outlined lettering and a transparent background. Pick the file by its ink and its format; never recolour or retype it.</p>'
-             '<div class="pl-tiles">' + labs_tile('black', 'pl-light', 'Light backgrounds: canvas, paper, white.') + labs_tile('white', 'pl-dark', 'Dark backgrounds only.') + '</div>'
-             '<table class="pl-table t-body-sm"><thead><tr><th>File</th><th>Format</th><th>Size</th><th>Use</th></tr></thead><tbody>' + labs_rows + '</tbody></table>'
+            f'<span class="pl-dl">{dl(L + f"{stem}-{ink}.svg", "SVG")}{dl(L + f"{stem}-{ink}-1200.png", "PNG 1200")}{dl(L + f"{stem}-{ink}-2400.png", "PNG 2400")}</span></figcaption></figure>')
+logo_blocks = ''
+logo_rows = ''
+for stem, name, intro, tall, sizes, vb in LOGO_MARKS:
+    logo_blocks += (f'<h3 class="t-title-md sub">{name}</h3><p class="t-body-sm note">{intro}</p>'
+                    '<div class="pl-tiles">' + logo_tile(stem, name, 'black', 'pl-light', 'Light backgrounds: canvas, paper, white.', tall)
+                    + logo_tile(stem, name, 'white', 'pl-dark', 'Dark backgrounds only.', tall) + '</div>')
+    logo_rows += (f'<tr><td>{name}</td><td><code>{stem}-black.svg</code> · <code>-white.svg</code></td><td>SVG</td><td>Scales to any size (viewBox {vb})</td></tr>'
+                  f'<tr><td></td><td><code>{stem}-black-1200.png</code> · <code>{stem}-white-1200.png</code></td><td>PNG, transparent</td><td>{sizes["1200"]} px</td></tr>'
+                  f'<tr><td></td><td><code>{stem}-black-2400.png</code> · <code>{stem}-white-2400.png</code></td><td>PNG, transparent</td><td>{sizes["2400"]} px</td></tr>')
+labs_html = ('<p class="t-body-md note">The three logos in every format: Pippa, Pippa Labs and Pippa Cells. Each comes black and white, as SVG and as transparent PNG at 1200 and 2400 px wide. '
+             'Pick the file by its ink and its format; never recolour or retype it.</p>'
+             + logo_blocks +
+             '<h3 class="t-title-md sub">Files</h3>'
+             '<table class="pl-table t-body-sm"><thead><tr><th>Logo</th><th>Files</th><th>Format</th><th>Size</th></tr></thead><tbody>' + logo_rows + '</tbody></table>'
+             '<h3 class="t-title-md sub">Rules</h3>'
              '<ul class="bb-points t-body-sm">'
-             '<li><strong>SVG first.</strong> Use the SVG wherever it\u2019s supported; it stays sharp at every size. Use the PNGs only where a tool needs an image file.</li>'
+             '<li><strong>SVG first.</strong> Use the SVG for web, product and anything built in code; it stays sharp at every size. Use the PNGs where a tool needs an image file: slides, documents, email signatures, social. 2400 px is for large or high-density use.</li>'
              '<li><strong>Black on light, white on dark.</strong> Give the mark room and keep competing imagery away from it.</li>'
-             '<li><strong>Keep the artwork as it is.</strong> No stretching, rotating, recolouring or effects. Never rebuild the wordmark in Hanken Grotesk.</li>'
-             '<li><strong>Clear space and minimum size</strong> aren\u2019t specified by the brand source yet. Choose a size where every counter and curve stays crisp.</li>'
-             '<li><strong>Where it\u2019s used:</strong> in the Brand breakdown, Pippa Labs is the only audience with a lettered logo. Pippa PA and Pippa BA use Pipon on its own.</li>'
-             '</ul>')
-body.append(f'<section id="pippa-labs-logos" class="block"><h2 class="t-headline">Pippa Labs logos</h2>{labs_html}<p class="t-body-sm note">Full guidance: <code>docs/pippa-labs-logos.md</code>.</p></section>')
+             '<li><strong>Keep the artwork as it is.</strong> No stretching, rotating, recolouring or effects. Never rebuild a wordmark in Hanken Grotesk.</li>'
+             '<li><strong>One logo per view,</strong> unless the piece is about the brand family (see Brand breakdown).</li>'
+             '<li><strong>Clear space and minimum size</strong> aren’t specified by the brand source yet. Choose a size where every counter and curve stays crisp.</li>'
+             '</ul>'
+             '<p class="t-body-sm note">Pipon (the symbol on its own) and the alternate Cells with solid eyes are SVG only, in <code>assets/logos/</code>. '
+             'The Pippa Labs PNGs come from the brand suite; the Pippa and Cells PNGs are rendered from the SVG masters. Print masters (AI, PDF, EPS) stay in the brand suite folder.</p>')
+body.append(f'<section id="logos" class="block"><h2 class="t-headline">Logos</h2>{labs_html}<p class="t-body-sm note">Full guidance: <code>docs/logos.md</code>.</p></section>')
 
 # Marketing design: assets made for marketing, and the rules for using the brand outside the product ------------
 APPS = 'assets/applications/'
@@ -313,6 +325,7 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .pl-tile{{margin:0;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-surface-default)}}
 .pl-ground{{display:grid;place-items:center;height:220px;padding:var(--space-8)}}
 .pl-ground img{{width:min(320px,80%);height:auto}}
+.pl-tall img{{width:auto;height:170px}}
 .pl-light{{background:var(--color-bg-canvas)}}
 .pl-dark{{background:var(--palette-neutral-800)}}
 .pl-tile figcaption{{display:grid;gap:var(--space-1);padding:var(--space-4) var(--space-5) var(--space-5)}}

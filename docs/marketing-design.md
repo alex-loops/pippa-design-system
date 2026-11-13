@@ -7,8 +7,8 @@ What to use when Pippa appears outside the product: social posts and banners, th
 | Asset | Where | Notes |
 |---|---|---|
 | LinkedIn page banners | `assets/applications/linkedin-banner-1.png` … `-5.png` (1600 × 400) | Embossed wordmark on black leather; embroidered patches (Listen, Continue, Create new, Cells, wordmark); a glass "ON" toggle with the Pipon knob; the UI-system studies on paper; a soft sage–mist gradient. Applications, not masters: never crop a logo out of them. Sizes were not checked against current platform guidance. |
-| Pippa Labs logo, as PNG | `assets/logos/pippa-labs-black-1200.png` · `-2400.png`, `pippa-labs-white-1200.png` · `-2400.png` | For slides, documents, email and social, where SVG isn't accepted. See **Pippa Labs logos**. |
-| Other logo masters | `assets/logos/` | Pippa wordmark, Cells, Pipon: SVG only. Their PNG and print masters (AI, PDF, EPS) are in the brand suite folder, not here yet. |
+| Logos, as PNG | `assets/logos/`: Pippa, Pippa Labs and Pippa Cells, black and white, 1200 and 2400 px | For slides, documents, email and social, where SVG isn't accepted. See **Logos**. |
+| Other logo masters | `assets/logos/` | Pipon and the solid-eyes Cells: SVG only. Print masters (AI, PDF, EPS) are in the brand suite folder. |
 | Imagery | `assets/imagery/` (lifestyle, clean-glass; 960 px previews in `web/`) | 28 lifestyle scenes and 16 clean glass backgrounds. See **Imagery**. |
 | Glow marks | `assets/glow-marks/` | Pipon with soft bloom, radiant fade and wide aura, black and white. |
 | App icons | `assets/app-icons/` | Ten treatments of the Pipon symbol. None chosen yet (see Brand readiness). |
@@ -39,6 +39,6 @@ From **Brand and foundations** (Logos, Colour, Imagery, Applications) and **Voic
 
 ## Not supplied yet
 
-- PNG and print masters for the Pippa wordmark, Cells and Pipon.
+- Pipon as PNG, and print masters for all logos.
 - The Agora logo master.
 - Templates for slides, social posts and email.
