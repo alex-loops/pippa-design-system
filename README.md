@@ -23,10 +23,11 @@ assets/app-icons/          ten app-icon treatments (SVG)
 assets/glow-marks/         v2: Pipon glow marks (soft bloom, radiant fade, wide aura; black and white)
 assets/icon-library/       v2: the 30 cells-node icons (SVG masters)
 assets/ui-kit/             v2: the UI kit reference boards and gradients
+assets/imagery/            lifestyle scenes and clean glass backgrounds (PNG masters, 960px web previews)
 assets/applications/       marketing applications: LinkedIn page banners (not masters)
 assets/brand-breakdown/    the founder's brand breakdown (PDF) and the images taken from it
 data/                      tokens.json (source of truth), DTCG export, component specs and token bindings
-docs/                      brand and foundations, brand breakdown, Pippa Labs logos, marketing design, voice and tone,
+docs/                      brand and foundations, brand breakdown, Pippa Labs logos, marketing design, imagery, voice and tone,
                            accessibility, Figma and Agora guides, and records (copy review, verification, PDF audit, export validation)
 reference/react/           the React implementation, for porting behaviour (same bundle as the claude.ai Design System page)
 HANDOFF.md                 what's left to build, written for Claude Code
@@ -63,7 +64,7 @@ HANDOFF.md                 what's left to build, written for Claude Code
 
 - Change a design value in `css/tokens.css` (and the same token in `data/tokens.json`, which stays the source of truth). Components only use `var(--…)` tokens, never raw colours.
 - Change a component in its own `css/components/<name>.css`, and its v2 material in `css/materials.css` (search for its class). If you only use some components, link `tokens.css`, `base.css` and just those files, keeping the order in `pippa.css`.
-- Brand rules (logo use, colour ratios, typography, glass, voice) are in `docs/brand-and-foundations.md`. How the brand changes per audience (Pippa Labs, Pippa PA, Pippa BA, Agora) is in `docs/brand-breakdown.md`. Pippa Labs logo files are in `docs/pippa-labs-logos.md`; marketing assets and rules in `docs/marketing-design.md`. Copy rules are in `docs/1-voice-and-tone.md`.
+- Brand rules (logo use, colour ratios, typography, glass, voice) are in `docs/brand-and-foundations.md`. How the brand changes per audience (Pippa Labs, Pippa PA, Pippa BA, Agora) is in `docs/brand-breakdown.md`. Pippa Labs logo files are in `docs/pippa-labs-logos.md`; marketing assets and rules in `docs/marketing-design.md`; the image library in `docs/imagery.md`. Copy rules are in `docs/1-voice-and-tone.md`.
 
 ## Status
 

@@ -17,7 +17,7 @@ Where each v1.0 placeholder stands now that the Pippa tool kit is in. Everything
 | Icon library (v2) | Utility stroke set | 30 kit cells-node glyphs in `Icon` and group **Icon library** | 16 glyphs still v1 style (search, alert, info, pen, users, file, image, trash, lock, bell, home, heart, chevrons, arrow-left, minus) |
 | Materials (v2) | Flat fills | Kit gradients as `gradient-*` tokens, `shadow-soft`, cream and glass cards | Kit colours are reconstructed from a screenshot; confirm against source files if they exist. Dark theme materials not defined |
 | Glow (v2) | — | Listening green glow; Pipon glow marks (soft bloom, radiant fade, wide aura) | Pick which glow treatment is the default |
-| Imagery | Spectral placeholder art | Art direction defined (human, material, composition) | Brand photography |
+| Imagery | Spectral placeholder art | Art direction defined; image library in **Imagery**: 28 lifestyle scenes, 16 clean glass backgrounds (13 Nov 2026) | Swap the spectral placeholder art in MediaCard and preview stages |
 | Sound | — | Principles only | A branded sonic system needs a production specification |
 | Voice | `1-voice-and-tone.md` | Guidelines' tone of voice agrees; audience split Labs / Pippa / On added to the README | — |
 

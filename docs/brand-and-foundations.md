@@ -232,7 +232,8 @@ The kit's surfaces are soft gloss, frosted glass and light blooms. They come fro
 - **Material:** pale sage glass, warm stone, cream and restrained olive; tactile surfaces, soft shadows, subtle refraction. Preserve the supplied brand shapes in every render.
 - **Composition:** one clear focal point with room for copy; quiet backgrounds and controlled contrast. Avoid neon colour, busy collages and decorative interfaces that overwhelm the message.
 - Behind glass and text, imagery keeps a relative luminance of at least 0.35, with soft atmospheric shapes and no dark vignettes.
-- v1.0 placeholder art (spectral gradients in MediaCard and preview stages) is replaced by brand photography.
+- v1.0 placeholder art (spectral gradients in MediaCard and preview stages) is replaced by brand imagery.
+- **Image library:** 28 lifestyle scenes and 16 clean glass backgrounds in `assets/imagery/` (13 November 2026). How to use them: `docs/imagery.md`.
 
 ## Motion and sound
 

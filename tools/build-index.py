@@ -104,7 +104,7 @@ for c, items in cats[1:]:
     nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
 nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('pippa-labs-logos', 'Pippa Labs logos', 'Brand', 'logo wordmark svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
-           + link('iconography', 'Iconography', 'Brand', 'v2 brand assets logos glow marks icons icon library pippa icon') + '</ul></div>')
+           + link('imagery', 'Imagery', 'Brand', 'imagery images photos lifestyle clean glass backgrounds photography') + link('iconography', 'Iconography', 'Brand', 'v2 brand assets logos glow marks icons icon library pippa icon') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
 CLEAR_ICON = '<svg class="pp-icon pp-icon--sm pp-icon--kit" viewBox="0 0 64 64" data-icon="x" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M14 14 L50 50 M50 14 L14 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
@@ -181,9 +181,38 @@ mk_html = ('<p class="t-body-md note">What to use when Pippa appears outside the
            '<li><strong>Colour:</strong> 70% neutral, 20% organic, 10% spectral. Spectral washes are imagery, never more than a tenth of the piece.</li>'
            '<li><strong>Imagery:</strong> people with agency in believable settings; sage glass, warm stone, cream and olive; one focal point with room for copy.</li>'
            '<li><strong>Type and copy:</strong> Hanken Grotesk, sentence case, no letter-spaced headlines. Campaign lines may be \u201cconfident, a little rebellious\u201d; never in product UI.</li></ul>'
-           '<p class="t-body-sm note">Not supplied yet: PNG and print masters for the Pippa wordmark, Cells and Pipon; the Agora master; brand photography; slide, social and email templates. '
+           '<p class="t-body-sm note">Not supplied yet: PNG and print masters for the Pippa wordmark, Cells and Pipon; the Agora master; slide, social and email templates. '
            'Full guidance: <code>docs/marketing-design.md</code>.</p>')
 body.append(f'<section id="marketing-design" class="block"><h2 class="t-headline">Marketing design</h2>{mk_html}</section>')
+
+IM = 'assets/imagery/'
+IM_DARK = {'02', '08', '11'}
+def im_title(name):
+    return name.split('-', 1)[1].rsplit('.', 1)[0].replace('-', ' ').capitalize()
+def im_grid(folder, label):
+    files = sorted((root / 'assets' / 'imagery' / folder).glob('*.png'))
+    items = []
+    for f in files:
+        num = f.name[:2]
+        cap = im_title(f.name) if folder == 'lifestyle' else f'{num} · ' + ('dark' if num in IM_DARK else 'light')
+        items.append(f'<li><img src="{IM}web/{folder}/{f.stem}.jpg" alt="{label} {num}: {esc(cap)}" loading="lazy" width="960" height="540">'
+                     f'<span class="mk-meta"><span>{esc(cap)}</span>{dl(IM + folder + "/" + f.name, "PNG")}</span></li>')
+    return '<ul class="im-grid">' + ''.join(items) + '</ul>'
+im_html = ('<p class="t-body-md note">The Pippa image library (13 November 2026): 28 lifestyle scenes and 16 clean glass backgrounds, 1920 × 1080. '
+           'Previews here are 960 px JPEGs; download the PNG master for anything printed, full-screen or edited.</p>'
+           '<h3 class="t-title-md sub">Lifestyle</h3>'
+           '<p class="t-body-sm note">People with agency in calm, sunlit settings, with Pippa\u2019s glass objects in hand or close by. Each file is named for the idea it carries: pick the one that matches the message.</p>'
+           + im_grid('lifestyle', 'Lifestyle') +
+           '<h3 class="t-title-md sub">Clean glass backgrounds</h3>'
+           '<p class="t-body-sm note">Glass forms on quiet sage, cream or dark grounds, with room for copy or UI. Light: black text and logos. Dark (02, 08, 11): white.</p>'
+           + im_grid('clean-glass', 'Clean glass background') +
+           '<h3 class="t-title-md sub">Rules</h3>'
+           '<ul class="bb-points t-body-sm">'
+           '<li><strong>One image per view,</strong> with room for copy. No collages.</li>'
+           '<li><strong>Text over imagery:</strong> keep a relative luminance of at least 0.35 behind text and glass, or put the text on a solid or glass surface.</li>'
+           '<li><strong>Keep them as supplied:</strong> crop to fit; never recolour, add effects or composite logos into them.</li></ul>'
+           '<p class="t-body-sm note">Full guidance: <code>docs/imagery.md</code>. Art direction: <code>docs/brand-and-foundations.md</code> (Imagery and art direction).</p>')
+body.append(f'<section id="imagery" class="block"><h2 class="t-headline">Imagery</h2>{im_html}</section>')
 
 # Brand breakdown: the founder's one-page grid (docs/brand-breakdown.md, assets/brand-breakdown/) -------------
 BB = 'assets/brand-breakdown/'
@@ -296,6 +325,10 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .mk-banners{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-4)}}
 .mk-banners li{{display:grid;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}}
 .mk-banners img{{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:var(--radius-md)}}
+
+.im-grid{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-4)}}
+.im-grid li{{display:grid;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle)}}
+.im-grid img{{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);display:block}}
 .mk-meta{{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);font-size:12px;color:var(--color-text-secondary)}}
 .bb{{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-xl);overflow:hidden;background:var(--color-surface-default);margin-bottom:var(--space-5)}}
 .bb>div{{padding:var(--space-4);border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}}
