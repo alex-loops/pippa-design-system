@@ -104,7 +104,7 @@ for c, items in cats[1:]:
     nav.append(f'<div class="navgrp"><p class="t-overline navh">{esc(c)}</p><ul>'
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
 nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('pippa-labs-logos', 'Pippa Labs logos', 'Brand', 'logo wordmark svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
-           + link('brand-assets', 'v2 brand assets', 'Brand', 'logos glow marks icons icon library') + '</ul></div>')
+           + link('iconography', 'Iconography', 'Brand', 'v2 brand assets logos glow marks icons icon library pippa icon') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
 CLEAR_ICON = '<svg class="pp-icon pp-icon--sm pp-icon--kit" viewBox="0 0 64 64" data-icon="x" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M14 14 L50 50 M50 14 L14 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
@@ -220,7 +220,7 @@ bb_html = ('<p class="t-body-md note">How one brand is applied across four audie
            '<p class="t-body-sm note">Full guidance and the open questions for the founder: <code>docs/brand-breakdown.md</code>. '
            f'<a href="{BB}pippa-brand-breakdown.pdf" target="_blank" rel="noopener">Open the original PDF</a>.</p>')
 body.append(f'<section id="brand-breakdown" class="block"><h2 class="t-headline">Brand breakdown</h2>{bb_html}</section>')
-body.append(f'<section id="brand-assets" class="block"><h2 class="t-headline">v2 brand assets</h2>{assets_html}</section>')
+body.append(f'<section id="iconography" class="block"><h2 class="t-headline">Iconography</h2>{assets_html}</section>')
 
 page = f'''<!doctype html>
 <html lang="en" data-theme="light">
