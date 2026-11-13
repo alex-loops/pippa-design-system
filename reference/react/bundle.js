@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"PippaDS","components":[{"name":"Icon"},{"name":"Surface"},{"name":"Button"},{"name":"IconButton"},{"name":"ButtonGroup"},{"name":"Chip"},{"name":"TextField"},{"name":"SearchField"},{"name":"TextArea"},{"name":"Select"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"OptionList"},{"name":"Slider"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"TopBar"},{"name":"BottomNav"},{"name":"Sidebar"},{"name":"Menu"},{"name":"Listbox"},{"name":"Breadcrumbs"},{"name":"Badge"},{"name":"Banner"},{"name":"Toast"},{"name":"Progress"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Tooltip"},{"name":"Popover"},{"name":"Modal"},{"name":"Sheet"},{"name":"OverviewCard"},{"name":"StatCard"},{"name":"MediaCard"},{"name":"VoiceButton"},{"name":"VoiceSheet"},{"name":"Composer"},{"name":"RadialMenu"},{"name":"PlanFlow"},{"name":"ApprovalCard"},{"name":"TrustDial"},{"name":"PermissionRequest"}]} */
+/* @ds-bundle: {"format":4,"namespace":"PippaDS","components":[{"name":"Icon"},{"name":"Surface"},{"name":"Button"},{"name":"IconButton"},{"name":"ButtonGroup"},{"name":"Chip"},{"name":"TextField"},{"name":"SearchField"},{"name":"TextArea"},{"name":"Select"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"OptionList"},{"name":"Slider"},{"name":"Tabs"},{"name":"SegmentedControl"},{"name":"TopBar"},{"name":"BottomNav"},{"name":"Sidebar"},{"name":"Menu"},{"name":"Listbox"},{"name":"Breadcrumbs"},{"name":"Badge"},{"name":"Banner"},{"name":"Toast"},{"name":"Progress"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Tooltip"},{"name":"Popover"},{"name":"Modal"},{"name":"Sheet"},{"name":"OverviewCard"},{"name":"StatCard"},{"name":"MediaCard"},{"name":"VoiceButton"},{"name":"VoiceSheet"},{"name":"Composer"},{"name":"RadialMenu"},{"name":"PlanFlow"},{"name":"ApprovalCard"},{"name":"PiponThinking"},{"name":"TrustDial"},{"name":"PermissionRequest"}]} */
 (function () {
   "use strict";
   var React = window.React, h = React.createElement;
@@ -799,6 +799,27 @@
       h("div", { className: "pp-approve__status", role: "status" }, s === "pending" ? h("i", { "aria-hidden": true }) : h(Icon, { name: "check", size: "sm" }), s === "pending" ? (props.pendingText || "Waiting for your approval") : (props.approvedText || "Done. You can undo this.")));
   }
 
+  /* ---------- PiponThinking (the thinking indicator in Pippa's chat bubble) ---------- */
+  var PIPON_A = "M122.31123,67.93764C63.59677,90.71673,42.36337,163.09633,85.9956,210.745c45.37667,46.84534,90.11434,14.44591,116.0335,34.97952c12.67348,11.90863,10.40016,30.93875,10.72585,46.84296c-0.02753,8.67126,0.88892,17.91104-2.21271,26.22424c-3.62396,10.62354-16.31282,14.90414-26.63702,12.15973c-7.64322-1.88788-14.74818-9.33191-17.02274-17.22107c-1.51633-4.99844-1.37239-10.81302-2.06502-16.14981c-0.59219-13.44031-12.62834-11.09296-22.11896-11.77396c-40.6604-1.61273-79.99915-22.22079-103.46796-55.55463C-26.488,140.02095,41.87937,22.05704,147.96271,13.53838";
+  var PIPON_B = "M70.65509,114.19234c29.31187-56.9673,104.91556-70.11284,147.17517-19.5923c15.25728,18.58832,22.26196,43.54348,18.90611,67.28794c-0.56535,15.43758-6.19836,32.11797-0.51028,47.175c9.79976,20.51083,36.29198,18.23833,55.46663,21.19281c11.48654,0.97418,24.96429,4.86412,35.29974-2.19141c8.91312-6.50134,11.03943-20.44505,5.5983-29.75742c-4.32281-7.50308-12.33871-13.46039-21.11401-14.23915c-19.62671-0.69347-28.73724-7.51044-26.2963-28.10054c2.49078-40.34889-14.02423-80.99265-44.21573-107.8239C157.89015-27.5412,34.73326,29.3033,14.89413,134.08011";
+  var THINKING_LABELS = { reading: "Reading your message\u2026", understanding: "Understanding\u2026", writing: "Writing\u2026" };
+  function PiponThinking(props) {
+    var state = props.state || "reading", filled = props.variant === "filled", id = "pipon" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+    var svg = filled
+      ? h("svg", { viewBox: "-20 -20 389 385" },
+          h("defs", null,
+            h("mask", { id: id + "a", maskUnits: "userSpaceOnUse", x: "-80", y: "-80", width: "509", height: "505" }, h("path", { className: "pp-thinking__trace-a", pathLength: 100, d: PIPON_A })),
+            h("mask", { id: id + "b", maskUnits: "userSpaceOnUse", x: "-80", y: "-80", width: "509", height: "505" }, h("path", { className: "pp-thinking__trace-b", pathLength: 100, d: PIPON_B }))),
+          h("path", { className: "pp-thinking__fill", mask: "url(#" + id + "a)", d: PIPON_A }),
+          h("path", { className: "pp-thinking__fill", mask: "url(#" + id + "b)", d: PIPON_B }))
+      : h("svg", { viewBox: "-20 -20 389 385" }, h("path", { pathLength: 100, d: PIPON_A }), h("path", { pathLength: 100, d: PIPON_B }));
+    return h("div", { className: cx("pp-thinking", filled && "pp-thinking--filled", props.className), "data-state": state, role: "status", "aria-live": "polite" },
+      h("span", { className: "pp-thinking__mark", "aria-hidden": "true" }, svg),
+      h("span", { className: "pp-thinking__label", "aria-hidden": "true" },
+        Object.keys(THINKING_LABELS).map(function (k) { return h("span", { key: k, "data-l": k }, THINKING_LABELS[k]); })),
+      h("span", { className: "pp-thinking__sr" }, THINKING_LABELS[state]));
+  }
+
   /* ---------- TrustDial ---------- */
   function TrustDial(props) {
     var stops = props.stops || [], v = useValue(props.value, props.defaultValue != null ? props.defaultValue : 0, props.onValueChange), idx = v[0];
@@ -835,6 +856,6 @@
       props.footnote ? h("p", { className: "pp-perm__foot", style: { margin: 0 } }, props.footnote) : null);
   }
 
-  var api = { Icon: Icon, Surface: Surface, Button: Button, IconButton: IconButton, ButtonGroup: ButtonGroup, Chip: Chip, TextField: TextField, SearchField: SearchField, TextArea: TextArea, Select: Select, Checkbox: Checkbox, RadioGroup: RadioGroup, Switch: Switch, OptionList: OptionList, Slider: Slider, Tabs: Tabs, SegmentedControl: SegmentedControl, TopBar: TopBar, BottomNav: BottomNav, Sidebar: Sidebar, Menu: Menu, Listbox: Listbox, Breadcrumbs: Breadcrumbs, registerIcons: registerIcons, resetIcons: resetIcons, Badge: Badge, Banner: Banner, Toast: Toast, ToastProvider: ToastProvider, useToast: useToast, Progress: Progress, ProgressRing: ProgressRing, Skeleton: Skeleton, SkeletonGroup: SkeletonGroup, EmptyState: EmptyState, Tooltip: Tooltip, Popover: Popover, Modal: Modal, Sheet: Sheet, OverviewCard: OverviewCard, StatCard: StatCard, MediaCard: MediaCard, VoiceButton: VoiceButton, Waveform: Waveform, VoiceSheet: VoiceSheet, Composer: Composer, RadialMenu: RadialMenu, PlanFlow: PlanFlow, ApprovalCard: ApprovalCard, TrustDial: TrustDial, PermissionRequest: PermissionRequest };
+  var api = { Icon: Icon, Surface: Surface, Button: Button, IconButton: IconButton, ButtonGroup: ButtonGroup, Chip: Chip, TextField: TextField, SearchField: SearchField, TextArea: TextArea, Select: Select, Checkbox: Checkbox, RadioGroup: RadioGroup, Switch: Switch, OptionList: OptionList, Slider: Slider, Tabs: Tabs, SegmentedControl: SegmentedControl, TopBar: TopBar, BottomNav: BottomNav, Sidebar: Sidebar, Menu: Menu, Listbox: Listbox, Breadcrumbs: Breadcrumbs, registerIcons: registerIcons, resetIcons: resetIcons, Badge: Badge, Banner: Banner, Toast: Toast, ToastProvider: ToastProvider, useToast: useToast, Progress: Progress, ProgressRing: ProgressRing, Skeleton: Skeleton, SkeletonGroup: SkeletonGroup, EmptyState: EmptyState, Tooltip: Tooltip, Popover: Popover, Modal: Modal, Sheet: Sheet, OverviewCard: OverviewCard, StatCard: StatCard, MediaCard: MediaCard, VoiceButton: VoiceButton, Waveform: Waveform, VoiceSheet: VoiceSheet, Composer: Composer, RadialMenu: RadialMenu, PlanFlow: PlanFlow, ApprovalCard: ApprovalCard, TrustDial: TrustDial, PermissionRequest: PermissionRequest, PiponThinking: PiponThinking };
   window.PippaDS = Object.assign(window.PippaDS || {}, api);
 })();

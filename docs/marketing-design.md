@@ -12,6 +12,7 @@ What to use when Pippa appears outside the product: social posts and banners, th
 | Imagery | `assets/imagery/` (lifestyle, clean-glass; 960 px previews in `web/`) | 28 lifestyle scenes and 16 clean glass backgrounds. See **Imagery**. |
 | Glow marks | `assets/glow-marks/` | Pipon with soft bloom, radiant fade and wide aura, black and white. |
 | App icons | `assets/app-icons/` | Ten treatments of the Pipon symbol. None chosen yet (see Brand readiness). |
+| Slack emoji (team) | `assets/slack-emoji/` | The thinking study as six animated 128 × 128 GIFs (`:pippa-pipon:`, `:pippa-dots:`, `:pippa-shimmer:`, `:pippa-sphere:`, `:pippa-apps:`, `:pippa-ring:`). Internal use only, not for product UI or public marketing. |
 | Design elements | `assets/brand-breakdown/` | The gradient and glass references from the founder's brand breakdown. |
 
 ## Which brand, which look

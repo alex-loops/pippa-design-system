@@ -19,11 +19,12 @@ components/<Name>/
   README.md                guidelines: anatomy, properties, states, accessibility, tokens, copy
 fonts/                     Hanken Grotesk variable WOFF2 (upright + italic) + licence; Doto (dot matrix, round dots) + licence
 assets/logos/              logo masters (SVG): wordmark, Pippa Labs, Cells, Pipon; wordmark, Pippa Labs and Cells also as PNG
-assets/app-icons/          ten app-icon treatments (SVG)
+assets/app-icons/          ten app-icon treatments (SVG); favicon/: the Pipon favicons, line and filled
 assets/glow-marks/         v2: Pipon glow marks (soft bloom, radiant fade, wide aura; black and white)
 assets/icon-library/       v2: the 30 cells-node icons (SVG masters)
 assets/ui-kit/             v2: the UI kit reference boards and gradients
 assets/imagery/            lifestyle scenes and clean glass backgrounds (PNG masters, 960px web previews)
+assets/slack-emoji/        the thinking study as animated Slack emoji (team use)
 assets/applications/       marketing applications: LinkedIn page banners (not masters)
 assets/brand-breakdown/    the founder's brand breakdown (PDF) and the images taken from it
 data/                      tokens.json (source of truth), DTCG export, component specs and token bindings

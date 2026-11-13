@@ -24,8 +24,18 @@ def tiles(folder, cls, show_img_alt):
     files = sorted((root / folder).glob('*.svg'))
     return f'<ul class="{cls}">' + ''.join(
         f'<li><img src="{folder}/{f.name}" alt="{esc(f.stem) if show_img_alt else ""}"><span>{esc(f.stem)}</span></li>' for f in files) + '</ul>'
-assets_html = ('<p class="t-body-sm note">Pipon glow marks and the cells-node icon library (SVG masters in assets/).</p>'
-               + tiles('assets/glow-marks', 'glows', True) + tiles('assets/icon-library', 'icons', False))
+FAV = 'assets/app-icons/favicon/'
+def _dl(href, label):
+    return f'<a class="pp-btn pp-btn--tonal pp-btn--sm" href="{href}" download><span class="pp-btn__label">{label}</span></a>'
+def fav_tile(path, label, ground):
+    return (f'<li><span class="fav-ground {ground}"><img src="{path}favicon.svg" alt="{label} favicon" width="48" height="48"></span><span>{label}</span>'
+            f'<span class="pl-dl">{_dl(path + "favicon.svg", "SVG")}{_dl(path + "favicon.ico", "ICO")}{_dl(path + "favicon-512.png", "PNG 512")}{_dl(path + "apple-touch-icon.png", "Apple")}</span></li>')
+fav_html = ('<h3 class="t-title-md sub">Favicons</h3>'
+            '<p class="t-body-sm note">The Pipon as the browser-tab icon, line (default) and filled. The SVG follows light and dark; ICO and PNGs (32, 192, 512) are ink on transparent; the Apple touch icon is ink on cream. '
+            'Optional thinking tab icon: <code>js/pipon-favicon.js</code>. Details: <code>assets/app-icons/favicon/README.md</code>.</p>'
+            '<ul class="favs">' + fav_tile(FAV, 'Line', 'pl-light') + fav_tile(FAV + 'filled/', 'Filled', 'pl-light') + '</ul>')
+assets_html = ('<p class="t-body-sm note">Pipon glow marks, the cells-node icon library and the favicons (masters in assets/).</p>'
+               + tiles('assets/glow-marks', 'glows', True) + tiles('assets/icon-library', 'icons', False) + fav_html)
 
 palette = {t['name']: t['value'] for t in tokens['color']['tokens'] if t['name'].startswith('palette-')}
 def resolve(v):
@@ -181,6 +191,11 @@ mk_html = ('<p class="t-body-md note">What to use when Pippa appears outside the
            '<ul class="mk-banners">' + ''.join(
                f'<li><img src="{APPS}{b.name}" alt="LinkedIn banner {i + 1}" loading="lazy"><span class="mk-meta"><code>{b.name}</code>{dl(APPS + b.name, "Download")}</span></li>'
                for i, b in enumerate(banners)) + '</ul>'
+           '<h3 class="t-title-md sub">Slack emoji (team)</h3>'
+           '<p class="t-body-sm note">The thinking study as animated Slack emoji: each plays reading, understanding and writing, then loops. 128 \u00d7 128 GIF under Slack\u2019s 128 KB limit. Internal use only.</p>'
+           '<ul class="emo-row">' + ''.join(
+               f'<li><img src="assets/slack-emoji/pippa-{k}.gif" alt="{t} emoji" width="64" height="64" loading="lazy"><span>{t}</span><code>:pippa-{k}:</code>{dl("assets/slack-emoji/pippa-" + k + ".gif", "GIF")}</li>'
+               for k, t in [('pipon', 'Pipon trace'), ('dots', 'Dot matrix'), ('shimmer', 'Prism shimmer'), ('sphere', 'Glass sphere'), ('apps', 'Agent App tiles'), ('ring', 'Life Ring')]) + '</ul>'
            '<h3 class="t-title-md sub">Which brand, which look</h3>'
            '<ul class="bb-points t-body-sm">'
            '<li><strong>Pippa Labs:</strong> the Pippa Labs wordmark; plain, neutral pages with gradients adding colour.</li>'
@@ -326,6 +341,12 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .pl-ground{{display:grid;place-items:center;height:220px;padding:var(--space-8)}}
 .pl-ground img{{width:min(320px,80%);height:auto}}
 .pl-tall img{{width:auto;height:170px}}
+.favs,.emo-row{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.favs{{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.favs li,.emo-row li{{display:grid;gap:var(--space-2);justify-items:center;padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);font-size:12px;line-height:16px;color:var(--color-text-secondary);text-align:center}}
+.fav-ground{{display:grid;place-items:center;width:72px;height:72px;border-radius:var(--radius-md)}}
+.favs .pl-dl,.emo-row .pl-dl{{justify-content:center}}
+.emo-row img{{width:64px;height:64px;border-radius:50%;background:#fff}}
 .pl-light{{background:var(--color-bg-canvas)}}
 .pl-dark{{background:var(--palette-neutral-800)}}
 .pl-tile figcaption{{display:grid;gap:var(--space-1);padding:var(--space-4) var(--space-5) var(--space-5)}}

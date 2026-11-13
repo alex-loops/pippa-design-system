@@ -1476,6 +1476,60 @@
       "screenshot": "visual-reference/screenshots/PermissionRequest.png"
     },
     {
+      "name": "PiponThinking",
+      "group": "Pippa",
+      "export": "PiponThinking",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Pippa's thinking indicator: the Pipon traced in a chat bubble while a reply is on its way (reading, understanding, writing).",
+      "source": "Added. The Pipon thinking study (alex-loops/pippa-thinking) and its developer handoff, 13 Nov 2026.",
+      "anatomy": "Incoming chat bubble → Pipon symbol (26px, two stroked paths) → label. Labels share one grid cell so the width never jumps; a hidden copy is announced.",
+      "properties": [
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "reading · understanding · writing"
+        },
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "line (default) · filled"
+        }
+      ],
+      "states": "Reading: a short stroke runs along both curves (1.4s). Understanding: draws, holds, lets go (2.4s). Writing: the symbol nods (0.8s). Labels cross-fade; each state shows at least ~600ms.",
+      "responsive": "Fixed size, aligned with incoming chat bubbles.",
+      "accessibility": [
+        "role=status, aria-live=polite; visible labels aria-hidden, the current label in a visually hidden span.",
+        "Reduced motion: the whole symbol fades gently; the label still changes."
+      ],
+      "tokens": {
+        "bubble": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "stroke-hairline",
+          "radius-lg",
+          "radius-xs"
+        ],
+        "symbol": [
+          "color-text-tertiary"
+        ],
+        "label": [
+          "font-text",
+          "color-text-secondary"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Labels as written: Reading your message…, Understanding…, Writing…"
+      },
+      "figma": "Component set `PiponThinking`: State × Variant. Pipon as two stroked paths; motion documented in the README.",
+      "documentation": "components/docs/PiponThinking.md",
+      "preview": "components/previews/PiponThinking.html",
+      "screenshot": "visual-reference/screenshots/PiponThinking.png"
+    },
+    {
       "name": "PlanFlow",
       "group": "Pippa",
       "export": "PlanFlow",

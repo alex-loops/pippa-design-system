@@ -1,0 +1,57 @@
+/* PiponThinking · the thinking indicator: what Pippa shows in the chat between the user's message and her reply.
+   Markup: .pp-thinking(.pp-thinking--filled)[data-state="reading|understanding|writing"] > .pp-thinking__mark > svg (two paths) + .pp-thinking__label > span[data-l] × 3 + .pp-thinking__sr
+   From the Pipon thinking handoff (pippa-thinking repo, 13 Nov 2026). var() fallbacks are the light-theme values. */
+
+/* the bubble: an incoming chat bubble, Pippa's side */
+.pp-thinking{
+  position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  padding:var(--space-2,8px) var(--space-4,16px) var(--space-2,8px) var(--space-3,12px);
+  border-radius:var(--radius-lg,24px);border-top-left-radius:var(--radius-xs,8px);
+  background:var(--color-surface-raised,#FFFFFF);
+  border:var(--stroke-hairline,1px) solid var(--color-border-subtle,#ECE7DE);
+  color:var(--color-text-secondary,#514B3C);
+}
+
+/* the symbol: 26px in a 28px cell, thin line in tertiary text colour */
+.pp-thinking__mark{flex:none;display:grid;place-items:center;width:28px;height:28px}
+.pp-thinking__mark svg{display:block;width:26px;height:26px;overflow:visible}
+.pp-thinking__mark path{fill:none;stroke:var(--color-text-tertiary,#6E675A);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+
+/* labels cross-fade in one grid cell, so the bubble keeps the width of the longest */
+.pp-thinking__label{display:grid;font-family:var(--font-text,inherit);font-size:15px;line-height:22px}
+.pp-thinking__label span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1)}
+.pp-thinking[data-state="reading"] [data-l="reading"],
+.pp-thinking[data-state="understanding"] [data-l="understanding"],
+.pp-thinking[data-state="writing"] [data-l="writing"]{opacity:1;transform:none}
+
+/* the current label for screen readers (the visible ones are aria-hidden) */
+.pp-thinking__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* reading: a short stroke runs along both curves (paths use pathLength="100") */
+.pp-thinking[data-state="reading"] path{stroke-dasharray:22 78;animation:pp-pipon-trace 1.4s linear infinite}
+.pp-thinking[data-state="reading"] path+path{animation-delay:-.7s}
+/* understanding: the symbol draws itself, holds, then lets go */
+.pp-thinking[data-state="understanding"] path{stroke-dasharray:100 100;animation:pp-pipon-draw 2.4s cubic-bezier(.6,0,.3,1) infinite}
+.pp-thinking[data-state="understanding"] path+path{animation-delay:.25s}
+/* writing: the symbol holds and nods */
+.pp-thinking[data-state="writing"] svg{animation:pp-pipon-nod .8s ease-in-out infinite;transform-origin:50% 60%}
+
+/* filled variant (.pp-thinking--filled): the solid Pipon, as in the logo. Each filled shape sits under a
+   mask made of its own outline, stroked thick; the outline paths run the same animations as the line
+   version, so the fill appears and disappears where the line would be. */
+.pp-thinking--filled path.pp-thinking__fill{fill:var(--color-text-tertiary,#6E675A);stroke:none;animation:none;stroke-dasharray:none}
+.pp-thinking--filled mask path{stroke:#fff;stroke-width:120}
+.pp-thinking--filled[data-state="reading"] mask .pp-thinking__trace-b{animation-delay:-.7s}
+.pp-thinking--filled[data-state="understanding"] mask .pp-thinking__trace-b{animation-delay:.25s}
+
+@keyframes pp-pipon-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes pp-pipon-draw{0%{stroke-dashoffset:100}45%,55%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes pp-pipon-nod{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-8deg) scale(.92)}}
+
+/* reduced motion: nothing travels; the whole symbol shows and fades gently, the label still changes */
+@media (prefers-reduced-motion:reduce){
+  .pp-thinking path,.pp-thinking svg{animation:none!important;stroke-dasharray:none!important}
+  .pp-thinking__label span{transform:none!important}
+  .pp-thinking__mark{animation:pp-pipon-calm 2s ease-in-out infinite}
+}
+@keyframes pp-pipon-calm{0%,100%{opacity:1}50%{opacity:.5}}

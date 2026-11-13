@@ -20,3 +20,5 @@ Iridescence stops: `#B6C6AD` `#C3C7AC` `#F1C5B5` `#E4ADD2` `#CDCCBA` `#B6C2A6`. 
 - `Pippa-symbol-editable.svg` — the shared editable centreline every treatment uses: one stroked path, ink `#000000`, stroke 36 on a 400 viewBox, round caps and joins. Redrawn from the raster, so slightly different from the `on-pippa-symbol` master.
 - `All-ten-icons.svg` (2160 × 840), `01-solid-and-iridescent-board.svg`, `02-glass-board.svg` (2160 × 400) and `02-glass-board-with-reflection.svg` (2160 × 560) — presentation boards.
 - `preview.png` — raster preview of all ten.
+
+`favicon/`: the Pipon favicons, line and filled (SVG, ICO, PNG 32/192/512, Apple touch icon), from the Pipon thinking handoff. See `favicon/README.md`.
