@@ -210,19 +210,15 @@ The kit's surfaces are soft gloss, frosted glass and light blooms. They come fro
 
 ## Iconography
 
-**v2 icon library: cells-node glyphs** (group **Icon library**, from the UI kit). 30 icons on a 64 grid: 4px rounded strokes that end in 5px nodes, echoing the Cells emblem. In components they draw through `Icon` at `size-icon-sm` / `-md` / `-lg` in `currentColor`.
+**One Icon, two sets** (rules on the Icon page and in `components/Icon/README.md`; the list is `data/icons.json`).
 
-| Kit glyph | `Icon` name(s) |
-|---|---|
-| arrow, plus, check, close, send, mic, mic-off, calendar, settings, waveform, leaf, pause, more, stop, play | `arrow-right`, `plus`, `check`, `x`, `send`, `mic`, `mic-off`, `calendar`, `settings`, `waveform`, `leaf`, `pause`, `more`, `stop`, `play` |
-| explore | `compass` (and brand `discover`, `explore`) |
-| spark (diamond of four nodes) | `sparkle`, `spark`; also the checkbox mark and the switch knob |
-| speaker, muted, record, replay, chat, captions, attach, headphones, add, reflect, brand, saved, volume | the same names (new in v2) |
-
-- Brand concepts now point at kit glyphs where one exists: `voice` → mic, `discover` / `explore` → explore, `plan` → calendar, `reflect` → reflect, `pipon` → brand. `create` (pen), `connect` (users), `overview` (home), `request` (bell) and `notes` (file) still use v1 glyphs.
-- **No kit glyph yet** (v1 stroke glyphs stay, 24 grid, 1.75 stroke): `arrow-left`, `minus`, `chevron-down`, `chevron-right`, `search`, `alert`, `info`, `pen`, `users`, `file`, `image`, `trash`, `lock`, `bell`, `home`, `heart`. They read lighter beside the kit set; draw these in the kit style before release. The kit's own search field uses the explore glyph; the system keeps the magnifier for search.
-- The kit icons were redrawn consistently from a flattened screenshot, so original nodes cannot be recovered; the SVGs are the masters now. Their ink in the files is `#252820`; in code it is `currentColor`.
-- Swap any glyph with `PippaDS.registerIcons()`; components ask for concepts, so nothing else changes.
+- **Pippa Brand Icons** (Voice and Playback) carry Pippa's voice and audio experience: `mic`, `mic-off`, `waveform`, `play`, `pause`, `stop`. The v2 UI kit's cells-node glyphs: 64 grid, 4px rounded strokes ending in 5px nodes, echoing the Cells emblem. `mic-off` was redrawn as the mic with a node-ended slash so it reads as muted.
+- **Standard UI Icons** are [Phosphor Icons](https://phosphoricons.com/), regular weight, for every other action: navigation, settings, messaging, search, saved, send, replay, volume, calendar, edit, delete and the rest. Familiar shapes read at a glance on phone and desktop. Phosphor 2.1.1, MIT, in `assets/phosphor/`.
+- **Concepts:** components ask for the concept (`voice`, `plan`, `explore`…) and `data/icons.json` points it at an icon: `voice` → mic; `explore` / `discover` → compass; `reflect` → brain; `plan`, `create`, `connect`, `overview`, `request`, `notes` → their standard icons.
+- **Pipon** is a brand identity asset (see Logos), not an interface icon, and is not in the icon library.
+- **Weight:** Phosphor regular only. **Sizes:** `size-icon-sm` 16, `-md` 20, `-lg` 24, `-xl` 32, separate from control and touch-target sizes.
+- The other kit SVGs in `assets/icon-library/` stay as brand artwork. Their ink in the files is `#252820`; in code icons use `currentColor`.
+- Component pages still draw the previous glyphs until the migration pass (`docs/icon-migration.md`).
 - Icons inherit their label's colour token; never colour an icon alone to carry meaning. Every icon-only button has an accessible name.
 - **App icons** (group **App icons**): ten treatments of a redrawn Pipon symbol (`Pippa-symbol-editable.svg`), 400 × 400 SVG masters, close vector reconstructions; the treatment has not been chosen.
 

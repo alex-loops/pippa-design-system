@@ -14,6 +14,7 @@ css/
   materials.css            v2: the UI kit gloss, glass and glow over every component (loaded last)
 js/
   core.js                  small shared helpers (init, focus trap, outside click, arrow keys)
+  icons.js                 the Icon: PippaDS.icon() for Pippa Brand Icons and Phosphor icons (generated from data/icons.json)
 components/<Name>/
   index.html               demo page: every variant and state, real markup to copy
   README.md                guidelines: anatomy, properties, states, accessibility, tokens, copy
@@ -21,13 +22,14 @@ fonts/                     Hanken Grotesk variable WOFF2 (upright + italic) + li
 assets/logos/              logo masters (SVG): wordmark, Pippa Labs, Cells, Pipon; wordmark, Pippa Labs and Cells also as PNG
 assets/app-icons/          ten app-icon treatments (SVG); favicon/: the Pipon favicons, line and filled
 assets/glow-marks/         v2: Pipon glow marks (soft bloom, radiant fade, wide aura; black and white)
-assets/icon-library/       v2: the 30 cells-node icons (SVG masters)
+assets/icon-library/       v2: the cells-node SVG masters (6 are the Pippa Brand Icons, the rest brand artwork)
+assets/phosphor/           Standard UI Icons: the curated Phosphor regular SVGs + licence
 assets/ui-kit/             v2: the UI kit reference boards and gradients
 assets/imagery/            lifestyle scenes and clean glass backgrounds (PNG masters, 960px web previews)
 assets/slack-emoji/        the thinking study as animated Slack emoji (team use)
 assets/applications/       marketing applications: LinkedIn page banners (not masters)
 assets/brand-breakdown/    the founder's brand breakdown (PDF) and the images taken from it
-data/                      tokens.json (source of truth), DTCG export, component specs and token bindings
+data/                      tokens.json (source of truth), icons.json (icon registry), DTCG export, component specs and token bindings
 docs/                      brand and foundations, brand breakdown, logos, marketing design, imagery, voice and tone,
                            accessibility, Figma and Agora guides, and records (copy review, verification, PDF audit, export validation)
 reference/react/           the React implementation, for porting behaviour (same bundle as the claude.ai Design System page)
@@ -51,7 +53,7 @@ HANDOFF.md                 what's left to build, written for Claude Code
 - Copy markup from a component's `index.html` (open it, inspect, or read the source). Class names are the API: `pp-<component>` for the block, `pp-<component>__<part>` for parts, `pp-<component>--<variant>` for variants.
 - Put `class="pp-root"` on `body` (or a wrapper) so text, box-sizing and fonts apply.
 - Dark: add `data-theme="dark"` to any container; everything inside re-themes. Product screens use light; dark is for widget boards.
-- Icons are inline SVG in the markup in `currentColor`. v2 kit glyphs use a 64 grid (class `pp-icon--kit`); 16 utility glyphs without a kit version keep the v1 24 grid.
+- Icons are inline SVG in `currentColor`, from two sets: Pippa Brand Icons (cells-node, 64 grid, `pp-icon--kit`) for voice and playback, and Standard UI Icons (Phosphor regular, 256 grid, `pp-icon--ph`) for everyday actions. Copy markup from the Icon page, or load `js/icons.js` after `core.js` and use `PippaDS.icon(name, { size })`. Component pages still show the previous glyphs until the migration in `docs/icon-migration.md`.
 
 ## What changed in v2
 

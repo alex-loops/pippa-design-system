@@ -34,7 +34,7 @@ fav_html = ('<h3 class="t-title-md sub">Favicons</h3>'
             '<p class="t-body-sm note">The Pipon as the browser-tab icon, line (default) and filled. The SVG follows light and dark; ICO and PNGs (32, 192, 512) are ink on transparent; the Apple touch icon is ink on cream. '
             'Optional thinking tab icon: <code>js/pipon-favicon.js</code>. Details: <code>assets/app-icons/favicon/README.md</code>.</p>'
             '<ul class="favs">' + fav_tile(FAV, 'Line', 'pl-light') + fav_tile(FAV + 'filled/', 'Filled', 'pl-light') + '</ul>')
-assets_html = ('<p class="t-body-sm note">Pipon glow marks, the cells-node icon library and the favicons (masters in assets/).</p>'
+assets_html = ('<p class="t-body-sm note">Pipon glow marks, the cells-node icon masters and the favicons (masters in assets/). The glow marks and cells-node masters are brand artwork; the icons approved for product UI are on the Icon page.</p>'
                + tiles('assets/glow-marks', 'glows', True) + tiles('assets/icon-library', 'icons', False) + fav_html)
 
 palette = {t['name']: t['value'] for t in tokens['color']['tokens'] if t['name'].startswith('palette-')}
@@ -127,7 +127,7 @@ search_html = ('<div class="pp-field navsearch"><label class="pp-vh" for="navq">
                '<p class="t-body-sm navnone" id="navnone" role="status" aria-live="polite"></p></div>')
 
 # Measured content heights, so anchors land right before every frame has loaded.
-HEIGHTS = {k: v for k, v in (x.split(':') for x in 'Icon:1294 Surface:970 DotMatrix:1160 Button:1758 ButtonGroup:448 Chip:554 IconButton:576 Checkbox:564 OptionList:946 RadioGroup:272 SearchField:488 Select:286 Slider:398 Switch:604 TextArea:406 TextField:844 BottomNav:1626 Breadcrumbs:474 Listbox:722 Menu:760 NavigationPatterns:1364 SegmentedControl:594 Sidebar:1276 Tabs:793 TopBar:956 Badge:480 Banner:1055 EmptyState:780 Progress:824 Skeleton:438 Toast:854 Modal:1054 Popover:630 Sheet:1114 Tooltip:368 MediaCard:740 OverviewCard:532 StatCard:784 ApprovalCard:918 Composer:342 PermissionRequest:687 PlanFlow:498 RadialMenu:456 TrustDial:470 VoiceButton:944 VoiceSheet:836 Screens:3060'.split())}
+HEIGHTS = {k: v for k, v in (x.split(':') for x in 'Icon:7000 Surface:970 DotMatrix:1160 Button:1758 ButtonGroup:448 Chip:554 IconButton:576 Checkbox:564 OptionList:946 RadioGroup:272 SearchField:488 Select:286 Slider:398 Switch:604 TextArea:406 TextField:844 BottomNav:1626 Breadcrumbs:474 Listbox:722 Menu:760 NavigationPatterns:1364 SegmentedControl:594 Sidebar:1276 Tabs:793 TopBar:956 Badge:480 Banner:1055 EmptyState:780 Progress:824 Skeleton:438 Toast:854 Modal:1054 Popover:630 Sheet:1114 Tooltip:368 MediaCard:740 OverviewCard:532 StatCard:784 ApprovalCard:918 Composer:342 PermissionRequest:687 PlanFlow:498 RadialMenu:456 TrustDial:470 VoiceButton:944 VoiceSheet:836 Screens:3060'.split())}
 
 def comp(n, blurb):
     return (f'<section id="{slug(n)}" class="comp"><div class="comp-h"><h3 class="t-title-md">{esc(n)}</h3>'
