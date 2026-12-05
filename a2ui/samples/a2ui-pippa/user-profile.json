@@ -1,0 +1,230 @@
+{
+  "name": "User profile",
+  "description": "Pippa edition: a profile with avatar beside the name as the title, the bio, counts as small headings over caption labels, and one primary Follow button naming the person.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-user-profile",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-user-profile",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "header",
+              "bio",
+              "divider",
+              "stats_row",
+              "actions"
+            ]
+          },
+          {
+            "id": "header",
+            "component": "Row",
+            "children": [
+              "avatar",
+              "info"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "avatar",
+            "component": "Image",
+            "url": {
+              "@path": "/avatar"
+            },
+            "fit": "cover",
+            "variant": "avatar",
+            "description": {
+              "@call": "formatString",
+              "args": {
+                "value": "${/name}"
+              }
+            }
+          },
+          {
+            "id": "info",
+            "component": "Column",
+            "children": [
+              "name",
+              "username"
+            ]
+          },
+          {
+            "id": "name",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/name}"
+              }
+            }
+          },
+          {
+            "id": "username",
+            "component": "Text",
+            "text": {
+              "@path": "/username"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "bio",
+            "component": "Text",
+            "text": {
+              "@path": "/bio"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "stats_row",
+            "component": "Row",
+            "children": [
+              "followers_col",
+              "following_col",
+              "posts_col"
+            ],
+            "justify": "spaceAround",
+            "align": "start"
+          },
+          {
+            "id": "followers_col",
+            "component": "Column",
+            "children": [
+              "followers_count",
+              "followers_label"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "followers_count",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "#### ${formatNumber(value: ${/followers})}"
+              }
+            }
+          },
+          {
+            "id": "followers_label",
+            "component": "Text",
+            "text": "Followers",
+            "variant": "caption"
+          },
+          {
+            "id": "following_col",
+            "component": "Column",
+            "children": [
+              "following_count",
+              "following_label"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "following_count",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "#### ${formatNumber(value: ${/following})}"
+              }
+            }
+          },
+          {
+            "id": "following_label",
+            "component": "Text",
+            "text": "Following",
+            "variant": "caption"
+          },
+          {
+            "id": "posts_col",
+            "component": "Column",
+            "children": [
+              "posts_count",
+              "posts_label"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "posts_count",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "#### ${formatNumber(value: ${/posts})}"
+              }
+            }
+          },
+          {
+            "id": "posts_label",
+            "component": "Text",
+            "text": "Posts",
+            "variant": "caption"
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "follow_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "follow_btn",
+            "component": "Button",
+            "child": "follow_btn_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "follow",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "follow_btn_text",
+            "component": "Text",
+            "text": {
+              "@path": "/followText"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-user-profile",
+        "value": {
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop",
+          "name": "Sarah Chen",
+          "username": "@sarahchen",
+          "bio": "Product Designer at Tech Co. Creating delightful experiences.",
+          "followers": 12400,
+          "following": 892,
+          "posts": 347,
+          "followText": "Follow Sarah"
+        }
+      }
+    }
+  ]
+}

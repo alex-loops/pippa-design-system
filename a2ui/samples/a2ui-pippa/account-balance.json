@@ -1,0 +1,127 @@
+{
+  "name": "Account balance",
+  "description": "Pippa edition: an account balance with the account as the title, the balance as the one big figure, and Pay bill as the single primary action next to a tonal Transfer.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-account-balance",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-account-balance",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "account_name",
+              "balance",
+              "updated",
+              "divider",
+              "actions"
+            ]
+          },
+          {
+            "id": "account_name",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/accountName}"
+              }
+            }
+          },
+          {
+            "id": "balance",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "## ${formatCurrency(value: ${/balance}, currency: 'USD')}"
+              }
+            }
+          },
+          {
+            "id": "updated",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "Available balance · ${/lastUpdated}"
+              }
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "transfer_btn",
+              "pay_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "transfer_btn_text",
+            "component": "Text",
+            "text": "Transfer money"
+          },
+          {
+            "id": "transfer_btn",
+            "component": "Button",
+            "child": "transfer_btn_text",
+            "action": {
+              "event": {
+                "name": "transfer",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "pay_btn_text",
+            "component": "Text",
+            "text": "Pay bill"
+          },
+          {
+            "id": "pay_btn",
+            "component": "Button",
+            "child": "pay_btn_text",
+            "action": {
+              "event": {
+                "name": "pay_bill",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-account-balance",
+        "value": {
+          "accountName": "Primary Checking",
+          "balance": 12458.32,
+          "lastUpdated": "Updated just now"
+        }
+      }
+    }
+  ]
+}

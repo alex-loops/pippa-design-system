@@ -1,0 +1,86 @@
+/* Layout and content rules for the Pippa A2UI components (src/catalog). Everything else comes from the Design System
+   CSS (css/pippa.css): these are only the parts A2UI has and the Design System doesn't (rows, columns, lists, Markdown
+   text, media). Tokens only. Load after css/pippa.css. */
+
+/* Render A2UI surfaces inside a .pp-root element (the Design System's base: border-box sizing, Hanken Grotesk 15/22).
+   .pippa-a2ui gets the same base here, so components measure as they do on the Design System pages. */
+.pippa-a2ui { color: var(--color-text-primary); font-family: var(--font-text); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+.pippa-a2ui *, .pippa-a2ui *::before, .pippa-a2ui *::after { box-sizing: border-box; }
+
+/* A2UI wraps every React component in a host element (<a2ui-react-NAME>). Make the hosts transparent so the Pippa
+   element is the real flex child (for gap and `weight`). */
+a2ui-react-text, a2ui-react-icon, a2ui-react-image, a2ui-react-video, a2ui-react-audioplayer, a2ui-react-divider,
+a2ui-react-row, a2ui-react-column, a2ui-react-list, a2ui-react-card, a2ui-react-tabs, a2ui-react-modal,
+a2ui-react-button, a2ui-react-textfield, a2ui-react-datetimeinput, a2ui-react-checkbox, a2ui-react-choicepicker,
+a2ui-react-slider, a2ui-react-quickreplies, a2ui-react-inlinenote, a2ui-react-assistantactivity,
+a2ui-react-timeslotpicker, a2ui-react-confirmationcard, a2ui-react-draftcard, a2ui-react-approvalcard,
+a2ui-react-planpasses { display: contents; }
+
+/* Row, Column, List: Pippa spacing (4px grid). Invisible containers have no padding of their own. */
+.pp-a2-stack { display: flex; min-width: 0; }
+.pp-a2-stack--column { flex-direction: column; gap: var(--space-3); }
+.pp-a2-stack--row { flex-direction: row; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.pp-a2-stack--row > * > * { min-width: 0; } /* > * is A2UI's host element (display: contents) */
+/* Inputs always fill their column, even when the agent centres it (a centred column would shrink them to a stub). */
+.pp-a2-stack--column > * > :is(.pp-slider, .pp-field, .pp-a2-choices, .pp-a2-audio, .pp-a2-media, .pp-a2-divider) { align-self: stretch; }
+.pp-slider { min-width: 160px; }
+.pp-a2-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.pp-a2-list--horizontal { flex-direction: row; overflow-x: auto; gap: var(--space-3); scroll-snap-type: x proximity; }
+.pp-a2-list--horizontal > li { flex: none; scroll-snap-align: start; }
+/* Card: the flat Pippa card (as the reskin's app cards and ConfirmationCard): raised white, hairline, 24px corners,
+   soft shadow, no gloss. Cards inside cards drop the shadow and use the sunken fill so they stay distinct. */
+.pp-a2-card { min-width: 0; box-sizing: border-box; padding: var(--space-5); border-radius: var(--radius-lg);
+  background: var(--color-surface-raised); border: var(--stroke-hairline) solid var(--color-border-subtle); box-shadow: var(--shadow-sm); }
+.pp-a2-card .pp-a2-card { padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-sunken); border-color: transparent; box-shadow: none; }
+
+/* Text: Markdown in the Pippa type scale. Captions are secondary text, never italic. */
+.pp-a2-text { color: var(--color-text-primary); min-width: 0; overflow-wrap: anywhere; }
+.pp-a2-text--caption { color: var(--color-text-secondary); }
+.pp-a2-text > :first-child { margin-top: 0; }
+.pp-a2-text > :last-child { margin-bottom: 0; }
+.pp-a2-text p { margin: 0 0 var(--space-2); }
+.pp-a2-text h1, .pp-a2-text h2, .pp-a2-text h3, .pp-a2-text h4, .pp-a2-text h5, .pp-a2-text h6 { margin: 0 0 var(--space-1); color: var(--color-text-primary); }
+.pp-a2-text ul, .pp-a2-text ol { margin: 0 0 var(--space-2); padding-left: var(--space-5); }
+.pp-a2-text li + li { margin-top: var(--space-1); }
+.pp-a2-text em { font-style: normal; color: var(--color-text-secondary); }
+.pp-a2-text strong { font-weight: 500; }
+.pp-a2-text code { background: var(--color-surface-sunken); border-radius: var(--radius-xs); padding: 1px var(--space-1); }
+.pp-a2-text blockquote { margin: 0 0 var(--space-2); padding-left: var(--space-3); border-left: 2px solid var(--color-border-default); color: var(--color-text-secondary); }
+
+/* Icon */
+.pp-a2-icon { display: inline-flex; color: var(--color-text-secondary); flex: none; }
+
+/* Images: Pippa radii; A2UI's size variants on the Pippa scale */
+.pp-a2-img { display: block; max-width: 100%; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.pp-a2-img--icon { width: 24px; height: 24px; border-radius: var(--radius-xs); }
+.pp-a2-img--smallFeature { width: 96px; height: 96px; }
+.pp-a2-img--mediumFeature { width: 100%; aspect-ratio: 16 / 9; }
+.pp-a2-img--largeFeature { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
+.pp-a2-img--header { width: 100%; aspect-ratio: 21 / 9; border-radius: var(--radius-lg); }
+
+/* Media */
+.pp-a2-media { display: block; width: 100%; border-radius: var(--radius-lg); background: var(--color-surface-sunken); }
+.pp-a2-audio { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-sunken); }
+.pp-a2-audio__desc { margin: 0; color: var(--color-text-secondary); }
+.pp-a2-audio audio { width: 100%; }
+
+/* Divider */
+.pp-a2-divider { border: 0; border-top: var(--stroke-hairline) solid var(--color-border-subtle); margin: var(--space-1) 0; width: 100%; }
+.pp-a2-divider--v { width: 0; height: auto; align-self: stretch; border-top: 0; border-left: var(--stroke-hairline) solid var(--color-border-subtle); margin: 0 var(--space-1); }
+
+/* Buttons: the label is phrasing content, and the host stays a real inline element so the button gets its accessible
+   name from the text (Chrome doesn't compute a name through display: contents hosts). */
+.pp-a2-btn a2ui-react-text, .pp-a2-btn a2ui-react-icon { display: inline !important; } /* A2UI sets display: contents inline on hosts */
+.pp-a2-btn .pp-btn__label .pp-a2-text, .pp-a2-btn .pp-btn__label .pp-a2-text p { display: inline; color: inherit; font: inherit; margin: 0; }
+.pp-a2-btn .pp-btn__label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.pp-a2-btn .pp-a2-icon { color: inherit; }
+
+/* Tabs, Modal, ChoicePicker filter */
+.pp-a2-tabpanel { padding-top: var(--space-4); outline: none; }
+.pp-a2-tabpanel:focus-visible { box-shadow: 0 0 0 3px var(--color-focus-halo); border-radius: var(--radius-xs); }
+.pp-a2-trigger { display: contents; }
+.pp-a2-scrim { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--space-4); }
+.pp-a2-choices { display: grid; gap: var(--space-2); min-width: 0; }
+fieldset.pp-a2-choices { margin: 0; padding: 0; border: 0; }
+.pp-a2-choices .pp-field__label { margin: 0; }
+.pp-a2-filter { margin-bottom: var(--space-1); }

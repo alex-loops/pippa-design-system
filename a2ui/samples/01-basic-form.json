@@ -1,0 +1,228 @@
+{
+ "name": "Basic components",
+ "description": "A2UI basic components an agent uses for a form (Card, Text, TextField, DateTimeInput, ChoicePicker as chips and as radios, CheckBox, Slider, Button), rendered as Pippa components.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "prefs",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "prefs",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "col"
+     },
+     {
+      "id": "col",
+      "component": "Column",
+      "children": [
+       "title",
+       "lead",
+       "name",
+       "when",
+       "style",
+       "pace",
+       "flex",
+       "budget",
+       "notes",
+       "actions"
+      ]
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "### Your weekend in Lisbon"
+     },
+     {
+      "id": "lead",
+      "component": "Text",
+      "variant": "caption",
+      "text": "A few details so I can plan around you. Change anything later."
+     },
+     {
+      "id": "name",
+      "component": "TextField",
+      "label": "Who's going",
+      "value": {
+       "@path": "/who"
+      },
+      "placeholder": "For example, Maya and Sam"
+     },
+     {
+      "id": "when",
+      "component": "DateTimeInput",
+      "label": "Arriving",
+      "enableDate": true,
+      "enableTime": false,
+      "value": {
+       "@path": "/arrive"
+      }
+     },
+     {
+      "id": "style",
+      "component": "ChoicePicker",
+      "label": "What you enjoy",
+      "variant": "multipleSelection",
+      "displayStyle": "chips",
+      "options": [
+       {
+        "label": "Food",
+        "value": "food"
+       },
+       {
+        "label": "Museums",
+        "value": "museums"
+       },
+       {
+        "label": "Walks",
+        "value": "walks"
+       },
+       {
+        "label": "Music",
+        "value": "music"
+       }
+      ],
+      "value": {
+       "@path": "/likes"
+      }
+     },
+     {
+      "id": "flex",
+      "component": "CheckBox",
+      "label": "My dates can move a day either way",
+      "value": {
+       "@path": "/flexible"
+      }
+     },
+     {
+      "id": "budget",
+      "component": "Slider",
+      "label": "Budget per person (€)",
+      "min": 50,
+      "max": 600,
+      "steps": 11,
+      "value": {
+       "@path": "/budget"
+      }
+     },
+     {
+      "id": "notes",
+      "component": "TextField",
+      "label": "Anything else",
+      "variant": "longText",
+      "value": {
+       "@path": "/notes"
+      },
+      "placeholder": "Allergies, accessibility, must-sees"
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "justify": "end",
+      "children": [
+       "later",
+       "go"
+      ]
+     },
+     {
+      "id": "pace",
+      "component": "ChoicePicker",
+      "label": "How do you like to get around",
+      "variant": "mutuallyExclusive",
+      "options": [
+       {
+        "label": "Walking",
+        "value": "walk"
+       },
+       {
+        "label": "Public transport",
+        "value": "transit"
+       },
+       {
+        "label": "Taxis when it's late",
+        "value": "taxi"
+       }
+      ],
+      "value": {
+       "@path": "/pace"
+      }
+     },
+     {
+      "id": "later",
+      "component": "Button",
+      "variant": "borderless",
+      "child": "later_t",
+      "action": {
+       "event": {
+        "name": "not_now"
+       }
+      }
+     },
+     {
+      "id": "later_t",
+      "component": "Text",
+      "text": "Not now"
+     },
+     {
+      "id": "go",
+      "component": "Button",
+      "variant": "primary",
+      "child": "go_t",
+      "action": {
+       "event": {
+        "name": "plan_weekend",
+        "context": {
+         "who": {
+          "@path": "/who"
+         },
+         "arrive": {
+          "@path": "/arrive"
+         },
+         "likes": {
+          "@path": "/likes"
+         },
+         "budget": {
+          "@path": "/budget"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "go_t",
+      "component": "Text",
+      "text": "Plan my weekend"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "prefs",
+    "path": "/",
+    "value": {
+     "who": "Maya and Sam",
+     "arrive": "2027-03-12",
+     "likes": [
+      "food",
+      "walks"
+     ],
+     "flexible": true,
+     "budget": 250,
+     "notes": "",
+     "pace": [
+      "transit"
+     ]
+    }
+   }
+  }
+ ]
+}

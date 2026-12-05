@@ -1,0 +1,221 @@
+{
+  "name": "Email compose",
+  "description": "Pippa edition: an email draft read back before sending, with the subject as the title, to / from as label / value rows, the message as body text, a note that nothing goes out without your tap, and Send email as the single primary action beside a borderless Discard.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-email-compose",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-email-compose",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "subject_value",
+              "draft_meta",
+              "address_rows",
+              "divider",
+              "message",
+              "draft_note",
+              "actions"
+            ]
+          },
+          {
+            "id": "subject_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/subject}"
+              }
+            }
+          },
+          {
+            "id": "draft_meta",
+            "component": "Text",
+            "text": "Draft email",
+            "variant": "caption"
+          },
+          {
+            "id": "address_rows",
+            "component": "Column",
+            "children": [
+              "to_row",
+              "from_row"
+            ]
+          },
+          {
+            "id": "to_row",
+            "component": "Row",
+            "children": [
+              "to_row_label",
+              "to_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "to_row_label",
+            "component": "Text",
+            "text": "To",
+            "variant": "caption"
+          },
+          {
+            "id": "to_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/to"
+            }
+          },
+          {
+            "id": "from_row",
+            "component": "Row",
+            "children": [
+              "from_row_label",
+              "from_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "from_row_label",
+            "component": "Text",
+            "text": "From",
+            "variant": "caption"
+          },
+          {
+            "id": "from_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/from"
+            }
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "message",
+            "component": "Column",
+            "children": [
+              "greeting",
+              "body_text",
+              "closing",
+              "signature"
+            ]
+          },
+          {
+            "id": "greeting",
+            "component": "Text",
+            "text": {
+              "@path": "/greeting"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "body_text",
+            "component": "Text",
+            "text": {
+              "@path": "/body"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "closing",
+            "component": "Text",
+            "text": {
+              "@path": "/closing"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "signature",
+            "component": "Text",
+            "text": {
+              "@path": "/signature"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "draft_note",
+            "component": "InlineNote",
+            "tone": "neutral",
+            "text": "Nothing is sent until you tap Send email."
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "discard_btn",
+              "send_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "discard_btn_text",
+            "component": "Text",
+            "text": "Discard"
+          },
+          {
+            "id": "discard_btn",
+            "component": "Button",
+            "child": "discard_btn_text",
+            "action": {
+              "event": {
+                "name": "discard",
+                "context": {}
+              }
+            },
+            "variant": "borderless"
+          },
+          {
+            "id": "send_btn_text",
+            "component": "Text",
+            "text": "Send email"
+          },
+          {
+            "id": "send_btn",
+            "component": "Button",
+            "child": "send_btn_text",
+            "action": {
+              "event": {
+                "name": "send",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-email-compose",
+        "value": {
+          "from": "alex@acme.com",
+          "to": "jordan@acme.com",
+          "subject": "Q4 Revenue Forecast",
+          "greeting": "Hi Jordan,",
+          "body": "Following up on our call. Please review the attached Q4 forecast and let me know if you have questions before the board meeting.",
+          "closing": "Best,",
+          "signature": "Alex"
+        }
+      }
+    }
+  ]
+}

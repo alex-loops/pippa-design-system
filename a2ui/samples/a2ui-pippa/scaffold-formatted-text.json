@@ -1,0 +1,75 @@
+{
+ "name": "Formatted text",
+ "description": "Pippa edition: the live formatString echo in a card, with a sentence-case title, a plain field label and the output under a caption label.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-formatted-text",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-formatted-text",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "title",
+       "input_field",
+       "divider",
+       "result_label",
+       "result_text"
+      ],
+      "justify": "start",
+      "align": "stretch"
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "### Formatted text"
+     },
+     {
+      "id": "input_field",
+      "component": "TextField",
+      "label": "Type something",
+      "value": {
+       "@path": "/inputValue"
+      },
+      "placeholder": "For example, dinner at 8",
+      "variant": "shortText"
+     },
+     {
+      "id": "divider",
+      "component": "Divider"
+     },
+     {
+      "id": "result_label",
+      "component": "Text",
+      "text": "What I'll show",
+      "variant": "caption"
+     },
+     {
+      "id": "result_text",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "You typed: ${/inputValue}"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

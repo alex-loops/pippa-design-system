@@ -1,0 +1,189 @@
+/* Pippa theme for A2UI (basic catalog, web renderers: React, Lit, Angular).
+   Maps every --a2ui-* variable the basic catalog reads to a Pippa Design System token, so agent-built UI
+   looks like Pippa with no component code. Load after css/pippa.css (the tokens) and after A2UI's own styles.
+
+   Why the selector list: a custom property that uses var() is resolved where it's declared, so the mapping
+   is declared again in every theme scope ([data-theme], .a2ui-light, .a2ui-dark). Dark mode then follows
+   the Design System's [data-theme="dark"] tokens. A2UI's own .a2ui-dark class is mapped to the same tokens.
+
+   Source of truth for the values: css/tokens.css. Never put raw colours here. */
+
+:root,
+[data-theme],
+.a2ui-light,
+.a2ui-dark {
+  /* Colour roles */
+  --a2ui-color-background: var(--color-bg-canvas);
+  --a2ui-color-on-background: var(--color-text-primary);
+  --a2ui-color-surface: var(--color-surface-raised);
+  --a2ui-color-on-surface: var(--color-text-primary);
+  --a2ui-color-primary: var(--color-action-primary);
+  --a2ui-color-primary-hover: var(--color-action-primary-hover);
+  --a2ui-color-primary-dark: var(--color-action-primary-pressed);
+  --a2ui-color-primary-light: var(--color-surface-accent);
+  --a2ui-color-on-primary: var(--color-action-on-primary);
+  --a2ui-color-secondary: var(--color-action-secondary);
+  --a2ui-color-secondary-hover: var(--color-action-secondary-hover);
+  --a2ui-color-secondary-dark: var(--color-action-secondary-hover);
+  --a2ui-color-secondary-light: var(--color-surface-sunken);
+  --a2ui-color-on-secondary: var(--color-action-on-secondary);
+  --a2ui-color-input: var(--color-surface-raised);
+  --a2ui-color-on-input: var(--color-text-primary);
+  --a2ui-color-border: var(--color-border-subtle);
+  --a2ui-text-color-text: var(--color-text-primary);
+  --a2ui-text-color: var(--color-text-primary);
+  --a2ui-text-caption-color: var(--color-text-secondary);
+  --a2ui-text-a-color: var(--color-text-link);
+  --a2ui-text-a-font-weight: 500;
+
+  /* Shape and lines */
+  --a2ui-border-width: var(--stroke-hairline);
+  --a2ui-border: var(--stroke-hairline) solid var(--color-border-subtle);
+  --a2ui-border-radius: var(--radius-sm);
+
+  /* Type: Hanken Grotesk, the Pippa scale (body 15/22, small 13/18, titles 17 / 22 / 28) */
+  --a2ui-font-family-title: var(--font-display);
+  --a2ui-font-family-monospace: var(--font-mono);
+  --a2ui-font-size: 15px;
+  --a2ui-font-size-xs: 13px;
+  --a2ui-font-size-s: 13px;
+  --a2ui-font-size-m: 15px;
+  --a2ui-font-size-l: 17px;
+  --a2ui-font-size-xl: 22px;
+  --a2ui-font-size-2xl: 28px;
+  --a2ui-line-height-body: 1.47;      /* 22 / 15 */
+  --a2ui-line-height-headings: 1.27;  /* 28 / 22 */
+  --a2ui-label-font-size: 13px;
+  --a2ui-label-font-weight: 500;
+
+  /* Spacing: the Design System's 4px grid */
+  --a2ui-grid-base: var(--space-2);
+  --a2ui-spacing-xs: var(--space-1);
+  --a2ui-spacing-s: var(--space-2);
+  --a2ui-spacing-m: var(--space-3);
+  --a2ui-spacing-l: var(--space-4);
+  --a2ui-spacing-xl: var(--space-6);
+  --a2ui-row-gap: var(--space-2);
+  --a2ui-column-gap: var(--space-2);
+  --a2ui-list-gap: var(--space-2);
+  --a2ui-list-padding: 0;
+
+  /* Button: pill, Pippa primary (ink on light, sage on dark), secondary is the tonal button */
+  --a2ui-button-border-radius: var(--radius-full);
+  --a2ui-button-padding: 10px var(--space-5);
+  --a2ui-button-margin: var(--space-1) 0;
+  --a2ui-button-background: var(--color-action-secondary);
+  --a2ui-button-box-shadow: none;
+  --a2ui-button-font-weight: 500;
+  --a2ui-button-border: 0;
+
+  /* Card: the flat Pippa card (raised white, hairline, 24px corners, soft shadow) */
+  --a2ui-card-background: var(--color-surface-raised);
+  --a2ui-card-border: var(--stroke-hairline) solid var(--color-border-subtle);
+  --a2ui-card-border-radius: var(--radius-lg);
+  --a2ui-card-box-shadow: var(--shadow-sm);
+  --a2ui-card-padding: var(--space-4);
+  --a2ui-card-margin: 0;
+
+  /* Fields: flat white, ink hairline, 8px corners, focus halo comes from the Design System focus ring */
+  --a2ui-textfield-width: 100%;
+  --a2ui-textfield-border: var(--stroke-hairline) solid var(--color-text-primary);
+  --a2ui-textfield-border-radius: var(--radius-xs);
+  --a2ui-textfield-padding: 10px var(--space-3);
+  --a2ui-textfield-color-border-focus: var(--color-focus-ring);
+  --a2ui-textfield-color-error: var(--color-feedback-error-fg);
+  --a2ui-textfield-label-font-size: 13px;
+  --a2ui-textfield-label-font-weight: 500;
+  --a2ui-datetimeinput-width: 100%;
+  --a2ui-datetimeinput-border: var(--stroke-hairline) solid var(--color-text-primary);
+  --a2ui-datetimeinput-border-radius: var(--radius-xs);
+  --a2ui-datetimeinput-padding: 10px var(--space-3);
+  --a2ui-datetimeinput-background: var(--color-surface-raised);
+  --a2ui-datetimeinput-color: var(--color-text-primary);
+  --a2ui-datetimeinput-color-error: var(--color-feedback-error-fg);
+  --a2ui-datetimeinput-label-font-size: 13px;
+  --a2ui-datetimeinput-label-font-weight: 500;
+
+  /* CheckBox and ChoicePicker: Pippa selection (lilac) and chips */
+  --a2ui-checkbox-size: 20px;
+  --a2ui-checkbox-gap: var(--space-3);
+  --a2ui-checkbox-margin: var(--space-1) 0;
+  --a2ui-checkbox-border: var(--stroke-hairline) solid var(--color-border-strong);
+  --a2ui-checkbox-border-radius: 6px;
+  --a2ui-checkbox-background: var(--color-surface-raised);
+  --a2ui-checkbox-color-error: var(--color-feedback-error-fg);
+  --a2ui-checkbox-label-font-size: 15px;
+  --a2ui-checkbox-label-font-weight: 400;
+  --a2ui-choicepicker-gap: var(--space-2);
+  --a2ui-choicepicker-padding: 0;
+  --a2ui-choicepicker-label-color: var(--color-text-secondary);
+  --a2ui-choicepicker-label-font-size: 13px;
+  --a2ui-choicepicker-label-font-weight: 500;
+  --a2ui-choicepicker-checkbox-size: 20px;
+  --a2ui-choicepicker-chip-border-radius: var(--radius-full);
+  --a2ui-choicepicker-chip-border: var(--stroke-hairline) solid var(--color-border-default);
+  --a2ui-choicepicker-chip-background: var(--color-surface-raised);
+  /* Selected chips take their text colour from --a2ui-color-on-primary, so they use the primary fill (ink).
+     The lilac Design System Chip needs a Pippa ChoicePicker that replaces the basic one. */
+  --a2ui-choicepicker-chip-background-selected: var(--color-action-primary);
+  --a2ui-choicepicker-chip-padding: 6px var(--space-4);
+  --a2ui-choicepicker-chip-font-size: 15px;
+  --a2ui-choicepicker-chip-font-weight: 500;
+  --a2ui-choicepicker-color-error: var(--color-feedback-error-fg);
+  --a2ui-choicepicker-filter-padding: 10px var(--space-3);
+  --a2ui-choicepicker-filter-margin-bottom: var(--space-2);
+
+  /* Slider */
+  --a2ui-slider-track-color: var(--color-control-track);
+  --a2ui-slider-thumb-color: var(--color-control-on);
+  --a2ui-slider-margin: var(--space-2) 0;
+  --a2ui-slider-color-error: var(--color-feedback-error-fg);
+  --a2ui-slider-label-font-size: 13px;
+  --a2ui-slider-label-font-weight: 500;
+
+  /* Tabs: Pippa underline tabs */
+  --a2ui-tabs-border: var(--stroke-hairline) solid var(--color-border-subtle);
+  --a2ui-tabs-header-background: transparent;
+  --a2ui-tabs-header-background-active: transparent;
+  --a2ui-tabs-header-color: var(--color-text-secondary);
+  --a2ui-tabs-header-color-active: var(--color-text-primary);
+  --a2ui-tabs-content-padding: var(--space-4) 0;
+
+  /* Modal: Pippa dialog */
+  --a2ui-modal-background: var(--color-surface-raised);
+  --a2ui-modal-border-radius: var(--radius-xl);
+  --a2ui-modal-box-shadow: var(--shadow-lg);
+  --a2ui-modal-padding: var(--space-6);
+  --a2ui-modal-backdrop-bg: var(--color-surface-scrim);
+
+  /* Divider */
+  --a2ui-divider-border: var(--stroke-hairline) solid var(--color-border-subtle);
+  --a2ui-divider-spacing: var(--space-3);
+
+  /* Images, icons, media */
+  --a2ui-image-border-radius: var(--radius-md);
+  --a2ui-image-icon-size: 24px;
+  --a2ui-image-avatar-size: 44px;
+  --a2ui-image-small-feature-size: 96px;
+  --a2ui-image-large-feature-size: 240px;
+  --a2ui-image-header-size: 200px;
+  --a2ui-icon-size: 20px;
+  --a2ui-icon-color: currentColor;
+  --a2ui-video-border-radius: var(--radius-md);
+  --a2ui-audioplayer-background: var(--color-surface-sunken);
+  --a2ui-audioplayer-border-radius: var(--radius-md);
+  --a2ui-audioplayer-padding: var(--space-3);
+  --a2ui-audioplayer-description-color: var(--color-text-secondary);
+}
+
+/* Native controls inside the basic catalog (checkbox, radio, range, date) take the Pippa control colour;
+   accent-color is inherited, so it reaches into the components' shadow DOM. */
+:root, [data-theme] { accent-color: var(--color-control-checked); }
+
+/* Surfaces fill their container and use the Pippa body type. */
+.pippa-a2ui {
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text-primary);
+}

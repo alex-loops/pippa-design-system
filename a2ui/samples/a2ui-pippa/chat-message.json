@@ -1,0 +1,189 @@
+{
+  "name": "Chat message",
+  "description": "Pippa edition: a channel's latest messages with the channel as the title, each message as avatar, name, time and text from the list template, and one primary Reply button.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-chat-message",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-chat-message",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "channel_name",
+              "channel_meta",
+              "divider",
+              "messages_list",
+              "actions"
+            ]
+          },
+          {
+            "id": "channel_name",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### #${/channelName}"
+              }
+            }
+          },
+          {
+            "id": "channel_meta",
+            "component": "Text",
+            "text": "Latest messages",
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "messages_list",
+            "component": "Column",
+            "children": {
+              "path": "/messages",
+              "componentId": "message_template"
+            },
+            "align": "stretch"
+          },
+          {
+            "id": "message_template",
+            "component": "Row",
+            "children": [
+              "msg_avatar",
+              "msg_content"
+            ],
+            "align": "start"
+          },
+          {
+            "id": "msg_avatar",
+            "component": "Image",
+            "url": {
+              "@path": "avatar"
+            },
+            "description": {
+              "@path": "username"
+            },
+            "fit": "cover",
+            "variant": "avatar"
+          },
+          {
+            "id": "msg_content",
+            "component": "Column",
+            "children": [
+              "msg_header",
+              "msg_text"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "msg_header",
+            "component": "Row",
+            "children": [
+              "msg_username",
+              "msg_time"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "msg_username",
+            "component": "Text",
+            "text": {
+              "@path": "username"
+            }
+          },
+          {
+            "id": "msg_time",
+            "component": "Text",
+            "text": {
+              "@call": "formatDate",
+              "args": {
+                "value": {
+                  "@path": "timestamp"
+                },
+                "format": "h:mm a"
+              }
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "msg_text",
+            "component": "Text",
+            "text": {
+              "@path": "text"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "reply_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "reply_btn_text",
+            "component": "Text",
+            "text": "Reply"
+          },
+          {
+            "id": "reply_btn",
+            "component": "Button",
+            "child": "reply_btn_text",
+            "action": {
+              "event": {
+                "name": "reply",
+                "context": {
+                  "channel": {
+                    "@path": "/channelName"
+                  }
+                }
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-chat-message",
+        "value": {
+          "channelName": "project-updates",
+          "messages": [
+            {
+              "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop",
+              "username": "Mike Chen",
+              "timestamp": "2025-12-15T10:32:00Z",
+              "text": "Just pushed the new API changes. Ready for review."
+            },
+            {
+              "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+              "username": "Sarah Kim",
+              "timestamp": "2025-12-15T10:45:00Z",
+              "text": "Great! I'll take a look after standup."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

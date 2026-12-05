@@ -1,0 +1,95 @@
+{
+  "name": "Workout summary",
+  "description": "Pippa edition: a finished workout as a ConfirmationCard, with the date in the overline, the duration as the big value, the run as the title, duration, calories and distance as receipt rows, and Share workout.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-workout-summary",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-workout-summary",
+        "components": [
+          {
+            "id": "root",
+            "component": "ConfirmationCard",
+            "overline": {
+              "@call": "formatString",
+              "args": {
+                "value": "Done · ${formatDate(value: ${/date}, format: 'EEEE d MMMM, h:mm a')}"
+              }
+            },
+            "value": {
+              "@path": "/duration"
+            },
+            "title": {
+              "@call": "formatString",
+              "args": {
+                "value": "${/workoutType} · ${/distance} km"
+              }
+            },
+            "receipt": [
+              {
+                "part": "Duration",
+                "value": {
+                  "@path": "/duration"
+                }
+              },
+              {
+                "part": "Calories",
+                "value": {
+                  "@call": "formatNumber",
+                  "args": {
+                    "value": {
+                      "@path": "/calories"
+                    }
+                  }
+                }
+              },
+              {
+                "part": "Distance",
+                "value": {
+                  "@call": "formatString",
+                  "args": {
+                    "value": "${/distance} km"
+                  }
+                }
+              }
+            ],
+            "actions": [
+              {
+                "label": "Share workout",
+                "icon": "share",
+                "action": {
+                  "event": {
+                    "name": "share_workout",
+                    "context": {}
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-workout-summary",
+        "value": {
+          "icon": "favorite",
+          "workoutType": "Morning run",
+          "duration": "32:15",
+          "calories": 385,
+          "distance": 5.2,
+          "date": "2025-12-15T07:30:00Z"
+        }
+      }
+    }
+  ]
+}

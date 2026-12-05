@@ -1,0 +1,58 @@
+{
+ "name": "Markdown text support",
+ "description": "Pippa edition: the same Markdown showcase with a sentence-case title, a caption saying what's supported, and the sample's heading brought down to a section level so it sits under the title.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-markdown-text",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-markdown-text",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "title_text",
+       "intro",
+       "divider",
+       "markdown_content"
+      ],
+      "align": "stretch"
+     },
+     {
+      "id": "title_text",
+      "component": "Text",
+      "text": "### Markdown rendering"
+     },
+     {
+      "id": "intro",
+      "component": "Text",
+      "text": "Text supports simple Markdown: headings, bold, italics, lists and links.",
+      "variant": "caption"
+     },
+     {
+      "id": "divider",
+      "component": "Divider"
+     },
+     {
+      "id": "markdown_content",
+      "component": "Text",
+      "text": "#### A section heading\n\nThis is **bold** text and *italic* text.\n\n- First list item\n- Second list item\n\n[Link to Google](https://google.com)"
+     }
+    ]
+   }
+  }
+ ]
+}

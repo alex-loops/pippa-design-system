@@ -1,0 +1,105 @@
+{
+  "name": "Stats card",
+  "description": "Pippa edition: a metric card with the label as a caption, the revenue as a heading, the trend in words and one primary action to see the breakdown.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-stats-card",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-stats-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "metric_name",
+              "value",
+              "trend_text",
+              "actions"
+            ]
+          },
+          {
+            "id": "metric_name",
+            "component": "Text",
+            "text": {
+              "@path": "/metricName"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "value",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "## ${formatCurrency(value: ${/value}, currency: 'USD')}"
+              }
+            }
+          },
+          {
+            "id": "trend_text",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "Up ${/trendPercent}% from last month"
+              }
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "breakdown_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "breakdown_btn",
+            "component": "Button",
+            "child": "breakdown_btn_text",
+            "action": {
+              "event": {
+                "name": "view_breakdown",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          },
+          {
+            "id": "breakdown_btn_text",
+            "component": "Text",
+            "text": "Show breakdown"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-stats-card",
+        "value": {
+          "icon": "payment",
+          "metricName": "Monthly revenue",
+          "value": 48294,
+          "trendIcon": "arrowForward",
+          "trendPercent": 12.5
+        }
+      }
+    }
+  ]
+}

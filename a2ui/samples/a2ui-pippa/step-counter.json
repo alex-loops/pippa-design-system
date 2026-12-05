@@ -1,0 +1,144 @@
+{
+  "name": "Step counter",
+  "description": "Pippa edition: today's steps as a heading with progress to the goal as a caption, distance and calories as label/value rows, and no buttons for a glanceable stat.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-step-counter",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-step-counter",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "title",
+              "steps_display",
+              "goal_text",
+              "divider",
+              "stats"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "### Today's steps"
+          },
+          {
+            "id": "steps_display",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "## ${formatNumber(value: ${/steps})}"
+              }
+            }
+          },
+          {
+            "id": "goal_text",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "${/progress}% of your ${formatNumber(value: ${/goal})} goal · ${formatNumber(value: ${/remaining})} to go"
+              }
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "stats",
+            "component": "Column",
+            "children": [
+              "distance_row",
+              "calories_row"
+            ]
+          },
+          {
+            "id": "distance_row",
+            "component": "Row",
+            "children": [
+              "distance_row_label",
+              "distance_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "distance_row_label",
+            "component": "Text",
+            "text": "Distance",
+            "variant": "caption"
+          },
+          {
+            "id": "distance_row_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "${/distance} mi"
+              }
+            }
+          },
+          {
+            "id": "calories_row",
+            "component": "Row",
+            "children": [
+              "calories_row_label",
+              "calories_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "calories_row_label",
+            "component": "Text",
+            "text": "Calories",
+            "variant": "caption"
+          },
+          {
+            "id": "calories_row_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatNumber",
+              "args": {
+                "value": {
+                  "@path": "/calories"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-step-counter",
+        "value": {
+          "steps": 8432,
+          "goal": 10000,
+          "progress": 84,
+          "distance": 3.8,
+          "calories": 312,
+          "remaining": 1568
+        }
+      }
+    }
+  ]
+}

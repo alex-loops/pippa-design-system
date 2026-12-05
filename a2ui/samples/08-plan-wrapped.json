@@ -1,0 +1,75 @@
+{
+ "name": "A plan, wrapped",
+ "description": "ConfirmationCard as a plan receipt: one row per part, and the next steps.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "wrap",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "wrap",
+    "components": [
+     {
+      "id": "root",
+      "component": "ConfirmationCard",
+      "overline": "Planned",
+      "value": "You're all set",
+      "title": "Dinner in Lisbon, Friday",
+      "receipt": [
+       {
+        "part": "Where to eat",
+        "value": "Casa do Largo"
+       },
+       {
+        "part": "Weather",
+        "value": "17°C"
+       },
+       {
+        "part": "Cost",
+        "value": "€120"
+       },
+       {
+        "part": "The evening",
+        "value": "19:30–22:30"
+       }
+      ],
+      "actions": [
+       {
+        "label": "Send to a chat",
+        "icon": "share",
+        "action": {
+         "event": {
+          "name": "share"
+         }
+        }
+       },
+       {
+        "label": "Remind me to book",
+        "icon": "bell",
+        "action": {
+         "event": {
+          "name": "remind"
+         }
+        }
+       },
+       {
+        "label": "Show details",
+        "icon": "chevron-down",
+        "action": {
+         "event": {
+          "name": "details"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

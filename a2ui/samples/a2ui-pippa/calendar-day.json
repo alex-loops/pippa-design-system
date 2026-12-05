@@ -1,0 +1,179 @@
+{
+  "name": "Calendar day",
+  "description": "Pippa edition: a day's plan with the date as the title, each event as a title / time row from the list template, and Add to calendar as the single primary action beside a borderless Discard.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-calendar-day",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-calendar-day",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "day_name",
+              "day_number",
+              "events_label",
+              "events_col",
+              "divider",
+              "actions"
+            ]
+          },
+          {
+            "id": "day_name",
+            "component": "Text",
+            "text": {
+              "@call": "formatDate",
+              "args": {
+                "value": {
+                  "@path": "/date"
+                },
+                "format": "EEEE"
+              }
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "day_number",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${formatDate(value: ${/date}, format: 'MMMM d')}"
+              }
+            }
+          },
+          {
+            "id": "events_label",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "#### ${/eventCount} ${pluralize(value: ${/eventCount}, one: 'event', other: 'events')}"
+              }
+            }
+          },
+          {
+            "id": "events_col",
+            "component": "Column",
+            "children": {
+              "path": "/events",
+              "componentId": "event_template"
+            }
+          },
+          {
+            "id": "event_template",
+            "component": "Row",
+            "children": [
+              "event_title",
+              "event_time"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "event_title",
+            "component": "Text",
+            "text": {
+              "@path": "title"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "event_time",
+            "component": "Text",
+            "text": {
+              "@path": "time"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "discard_btn",
+              "add_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "discard_btn_text",
+            "component": "Text",
+            "text": "Discard"
+          },
+          {
+            "id": "discard_btn",
+            "component": "Button",
+            "child": "discard_btn_text",
+            "action": {
+              "event": {
+                "name": "discard",
+                "context": {}
+              }
+            },
+            "variant": "borderless"
+          },
+          {
+            "id": "add_btn_text",
+            "component": "Text",
+            "text": "Add to calendar"
+          },
+          {
+            "id": "add_btn",
+            "component": "Button",
+            "child": "add_btn_text",
+            "action": {
+              "event": {
+                "name": "add",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-calendar-day",
+        "value": {
+          "date": "2025-12-28",
+          "events": [
+            {
+              "title": "Lunch",
+              "time": "12:00 - 12:45 PM"
+            },
+            {
+              "title": "Q1 roadmap review",
+              "time": "1:00 - 2:00 PM"
+            },
+            {
+              "title": "Team standup",
+              "time": "3:30 - 4:00 PM"
+            }
+          ],
+          "eventCount": 3
+        }
+      }
+    }
+  ]
+}

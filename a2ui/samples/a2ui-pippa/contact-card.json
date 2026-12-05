@@ -1,0 +1,216 @@
+{
+  "name": "Contact card",
+  "description": "Pippa edition: a contact with avatar, name as the title and role as a caption, phone, email and location as label / value rows, and Send message as the single primary action beside a tonal Call.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-contact-card",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-contact-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "header",
+              "divider",
+              "contact_info",
+              "actions"
+            ]
+          },
+          {
+            "id": "header",
+            "component": "Column",
+            "children": [
+              "avatar_image",
+              "name",
+              "title"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "avatar_image",
+            "component": "Image",
+            "url": {
+              "@path": "/avatar"
+            },
+            "description": {
+              "@path": "/name"
+            },
+            "fit": "cover",
+            "variant": "avatar"
+          },
+          {
+            "id": "name",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/name}"
+              }
+            }
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": {
+              "@path": "/title"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "contact_info",
+            "component": "Column",
+            "children": [
+              "phone_row",
+              "email_row",
+              "location_row"
+            ]
+          },
+          {
+            "id": "phone_row",
+            "component": "Row",
+            "children": [
+              "phone_row_label",
+              "phone_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "phone_row_label",
+            "component": "Text",
+            "text": "Phone",
+            "variant": "caption"
+          },
+          {
+            "id": "phone_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/phone"
+            }
+          },
+          {
+            "id": "email_row",
+            "component": "Row",
+            "children": [
+              "email_row_label",
+              "email_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "email_row_label",
+            "component": "Text",
+            "text": "Email",
+            "variant": "caption"
+          },
+          {
+            "id": "email_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/email"
+            }
+          },
+          {
+            "id": "location_row",
+            "component": "Row",
+            "children": [
+              "location_row_label",
+              "location_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "location_row_label",
+            "component": "Text",
+            "text": "Location",
+            "variant": "caption"
+          },
+          {
+            "id": "location_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/location"
+            }
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "call_btn",
+              "message_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "call_btn_text",
+            "component": "Text",
+            "text": "Call"
+          },
+          {
+            "id": "call_btn",
+            "component": "Button",
+            "child": "call_btn_text",
+            "action": {
+              "event": {
+                "name": "call",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "message_btn_text",
+            "component": "Text",
+            "text": "Send message"
+          },
+          {
+            "id": "message_btn",
+            "component": "Button",
+            "child": "message_btn_text",
+            "action": {
+              "event": {
+                "name": "message",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-contact-card",
+        "value": {
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+          "name": "David Park",
+          "title": "Engineering Manager",
+          "phone": "+1 (555) 234-5678",
+          "email": "david.park@company.com",
+          "location": "San Francisco, CA"
+        }
+      }
+    }
+  ]
+}

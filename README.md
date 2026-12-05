@@ -32,6 +32,7 @@ assets/brand-breakdown/    the founder's brand breakdown (PDF) and the images ta
 data/                      tokens.json (source of truth), icons.json (icon registry), DTCG export, component specs and token bindings
 docs/                      brand and foundations, brand breakdown, logos, marketing design, imagery, voice and tone,
                            accessibility, Figma and Agora guides, and records (copy review, verification, PDF audit, export validation)
+a2ui/                      A2UI (agent-built UI): Pippa theme, Pippa catalog, samples and gallery (see a2ui/README.md)
 reference/react/           the React implementation, for porting behaviour (same bundle as the claude.ai Design System page)
 HANDOFF.md                 what's left to build, written for Claude Code
 ```

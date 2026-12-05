@@ -1,0 +1,215 @@
+{
+ "name": "Restaurant card",
+ "description": "Pippa edition: a restaurant card with the name as the title, cuisine, rating and delivery facts as captions, and one primary Start order.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-restaurant-card",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-restaurant-card",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "restaurant_image",
+       "content"
+      ]
+     },
+     {
+      "id": "restaurant_image",
+      "component": "Image",
+      "url": {
+       "@path": "/image"
+      },
+      "fit": "cover",
+      "variant": "header",
+      "description": {
+       "@call": "formatString",
+       "args": {
+        "value": "Inside ${/name}"
+       }
+      }
+     },
+     {
+      "id": "content",
+      "component": "Column",
+      "children": [
+       "name_row",
+       "cuisine",
+       "rating_row",
+       "divider",
+       "details_row",
+       "actions"
+      ]
+     },
+     {
+      "id": "name_row",
+      "component": "Row",
+      "children": [
+       "restaurant_name",
+       "price_range"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "restaurant_name",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/name}"
+       }
+      }
+     },
+     {
+      "id": "price_range",
+      "component": "Text",
+      "text": {
+       "@path": "/priceRange"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "cuisine",
+      "component": "Text",
+      "text": {
+       "@path": "/cuisine"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "rating_row",
+      "component": "Row",
+      "children": [
+       "rating",
+       "reviews"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "rating",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/rating} rating"
+       }
+      }
+     },
+     {
+      "id": "reviews",
+      "component": "Text",
+      "text": {
+       "@path": "/reviewCount"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "divider",
+      "component": "Divider"
+     },
+     {
+      "id": "details_row",
+      "component": "Row",
+      "children": [
+       "distance_row",
+       "delivery_time"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "distance_row",
+      "component": "Row",
+      "children": [
+       "distance_icon",
+       "distance"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "distance_icon",
+      "component": "Icon",
+      "name": "locationOn"
+     },
+     {
+      "id": "distance",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/distance} away"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "delivery_time",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Delivers in ${/deliveryTime}"
+       }
+      }
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "order_btn"
+      ],
+      "justify": "end"
+     },
+     {
+      "id": "order_btn_text",
+      "component": "Text",
+      "text": "Start order"
+     },
+     {
+      "id": "order_btn",
+      "component": "Button",
+      "child": "order_btn_text",
+      "action": {
+       "event": {
+        "name": "start_order",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-restaurant-card",
+    "value": {
+     "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&h=150&fit=crop",
+     "name": "The Italian Kitchen",
+     "priceRange": "$$$",
+     "cuisine": "Italian • Pasta • Wine Bar",
+     "rating": "4.8",
+     "reviewCount": "(2,847 reviews)",
+     "distance": "0.8 mi",
+     "deliveryTime": "25-35 min"
+    }
+   }
+  }
+ ]
+}

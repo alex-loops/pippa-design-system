@@ -1,0 +1,160 @@
+{
+ "name": "A trip plan in parts",
+ "description": "PlanPasses (proposal): a research answer the person checks part by part, with Pippa's guesses marked. Each \"Looks good\" sends an event.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "plan",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "plan",
+    "components": [
+     {
+      "id": "root",
+      "component": "PlanPasses",
+      "title": "3 days in Venice",
+      "takeaway": "Fly direct to Treviso, then take the bus into Venice. Share your dates and I'll narrow down the flights.",
+      "details": [
+       {
+        "label": "From Bucharest",
+        "action": {
+         "event": {
+          "name": "change",
+          "context": {
+           "field": "from"
+          }
+         }
+        }
+       },
+       {
+        "label": "March 2027",
+        "guess": true,
+        "action": {
+         "event": {
+          "name": "change",
+          "context": {
+           "field": "dates"
+          }
+         }
+        }
+       },
+       {
+        "label": "2 people",
+        "guess": true,
+        "action": {
+         "event": {
+          "name": "change",
+          "context": {
+           "field": "people"
+          }
+         }
+        }
+       }
+      ],
+      "passes": [
+       {
+        "title": "Flights",
+        "art": {
+         "kind": "route",
+         "from": "OTP",
+         "to": "TSF",
+         "sub": "Direct · 1 h 50"
+        },
+        "facts": "Wizz Air · from €38 each way",
+        "items": [
+         {
+          "text": "Tue and Sat departures in March",
+          "source": "Wizz Air",
+          "href": "https://wizzair.com"
+         }
+        ],
+        "note": "March 2027 schedules and fares aren't confirmed yet.",
+        "check": {
+         "event": {
+          "name": "checked",
+          "context": {
+           "part": "flights"
+          }
+         }
+        }
+       },
+       {
+        "title": "Airport transfer",
+        "art": {
+         "kind": "stat",
+         "big": "€12",
+         "sub": "ATVO bus to Piazzale Roma · 70 min"
+        },
+        "items": [
+         {
+          "text": "Runs with every arrival",
+          "source": "ATVO"
+         }
+        ],
+        "check": {
+         "event": {
+          "name": "checked",
+          "context": {
+           "part": "transfer"
+          }
+         }
+        }
+       },
+       {
+        "title": "Weather",
+        "art": {
+         "kind": "stat",
+         "big": "11°C",
+         "sub": "Mild, some rain"
+        },
+        "check": {
+         "event": {
+          "name": "checked",
+          "context": {
+           "part": "weather"
+          }
+         }
+        }
+       },
+       {
+        "title": "Three days",
+        "art": {
+         "kind": "timeline",
+         "big": "3 days",
+         "sub": "Sights, islands, food"
+        },
+        "steps": [
+         {
+          "label": "Day 1",
+          "text": "St Mark's, Doge's Palace, a walk to Rialto"
+         },
+         {
+          "label": "Day 2",
+          "text": "Murano and Burano by vaporetto"
+         },
+         {
+          "label": "Day 3",
+          "text": "Dorsoduro, the Accademia, cicchetti"
+         }
+        ],
+        "check": {
+         "event": {
+          "name": "checked",
+          "context": {
+           "part": "days"
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

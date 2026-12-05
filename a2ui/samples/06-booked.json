@@ -1,0 +1,70 @@
+{
+ "name": "Booked",
+ "description": "After the action: ConfirmationCard with the actor named and Undo.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "done",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "done",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "msg",
+       "card"
+      ]
+     },
+     {
+      "id": "msg",
+      "component": "Text",
+      "text": "Booked the design walkthrough for us."
+     },
+     {
+      "id": "card",
+      "component": "ConfirmationCard",
+      "overline": "Booked · Mon 7 Dec",
+      "value": "11:00",
+      "title": "Design walkthrough · 30 min",
+      "provenance": "Booked with your Pippa",
+      "actions": [
+       {
+        "label": "Undo",
+        "icon": "replay",
+        "action": {
+         "event": {
+          "name": "undo"
+         }
+        }
+       },
+       {
+        "label": "Add to calendar",
+        "icon": "calendar",
+        "action": {
+         "event": {
+          "name": "add_to_calendar"
+         }
+        }
+       },
+       {
+        "label": "Show details",
+        "action": {
+         "event": {
+          "name": "details"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

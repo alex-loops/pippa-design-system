@@ -1,0 +1,260 @@
+{
+ "name": "Recipe card",
+ "description": "Pippa edition: the recipe tabs with a sentence-case title, rating and timings as one caption line, section labels on each tab and one primary Save recipe.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-recipe-card",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-recipe-card",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "card_col"
+     },
+     {
+      "id": "card_col",
+      "component": "Column",
+      "children": [
+       "tabs_container",
+       "actions"
+      ]
+     },
+     {
+      "id": "tabs_container",
+      "component": "Tabs",
+      "tabs": [
+       {
+        "title": "Overview",
+        "child": "overview_col"
+       },
+       {
+        "title": "Ingredients",
+        "child": "ingredients_col"
+       },
+       {
+        "title": "Instructions",
+        "child": "instructions_col"
+       }
+      ]
+     },
+     {
+      "id": "overview_col",
+      "component": "Column",
+      "children": [
+       "recipe_image",
+       "overview_content"
+      ]
+     },
+     {
+      "id": "recipe_image",
+      "component": "Image",
+      "url": {
+       "@path": "/image"
+      },
+      "fit": "cover",
+      "variant": "largeFeature",
+      "description": {
+       "@path": "/title"
+      }
+     },
+     {
+      "id": "overview_content",
+      "component": "Column",
+      "children": [
+       "title",
+       "rating_row",
+       "times"
+      ]
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/title}"
+       }
+      }
+     },
+     {
+      "id": "rating_row",
+      "component": "Row",
+      "children": [
+       "rating",
+       "review_count"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "rating",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/rating} rating"
+       }
+      }
+     },
+     {
+      "id": "review_count",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${formatNumber(value: ${/reviewCount})} ${pluralize(value: ${/reviewCount}, one: 'review', other: 'reviews')}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "times",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/prepTime} · ${/cookTime} · ${/servings}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "ingredients_col",
+      "component": "Column",
+      "children": [
+       "ingredients_label",
+       "ingredients_list"
+      ]
+     },
+     {
+      "id": "ingredients_label",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "#### Ingredients · ${/servings}"
+       }
+      }
+     },
+     {
+      "id": "ingredients_list",
+      "component": "Column",
+      "children": {
+       "path": "/ingredients",
+       "componentId": "item_template"
+      }
+     },
+     {
+      "id": "instructions_col",
+      "component": "Column",
+      "children": [
+       "instructions_label",
+       "instructions_list"
+      ]
+     },
+     {
+      "id": "instructions_label",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "#### Steps · ${/prepTime}, ${/cookTime}"
+       }
+      }
+     },
+     {
+      "id": "instructions_list",
+      "component": "Column",
+      "children": {
+       "path": "/instructions",
+       "componentId": "item_template"
+      }
+     },
+     {
+      "id": "item_template",
+      "component": "Text",
+      "text": {
+       "@path": "text"
+      }
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "save_btn"
+      ],
+      "justify": "end"
+     },
+     {
+      "id": "save_btn_text",
+      "component": "Text",
+      "text": "Save recipe"
+     },
+     {
+      "id": "save_btn",
+      "component": "Button",
+      "child": "save_btn_text",
+      "action": {
+       "event": {
+        "name": "save_recipe",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-recipe-card",
+    "value": {
+     "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=180&fit=crop",
+     "title": "Mediterranean Quinoa Bowl",
+     "rating": "4.9",
+     "reviewCount": 1247,
+     "prepTime": "15 min prep",
+     "cookTime": "20 min cook",
+     "servings": "Serves 4",
+     "ingredients": [
+      {
+       "text": "1 cup quinoa"
+      },
+      {
+       "text": "2 cups water"
+      },
+      {
+       "text": "1 cucumber, diced"
+      },
+      {
+       "text": "1 cup cherry tomatoes, halved"
+      }
+     ],
+     "instructions": [
+      {
+       "text": "1. Rinse quinoa and bring to a boil in water."
+      },
+      {
+       "text": "2. Reduce heat and simmer for 15 minutes."
+      },
+      {
+       "text": "3. Fluff with a fork and let cool."
+      },
+      {
+       "text": "4. Mix with diced vegetables."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

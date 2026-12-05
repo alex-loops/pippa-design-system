@@ -1,0 +1,74 @@
+{
+ "name": "Ask first, then a draft",
+ "description": "ApprovalCard before Pippa acts for the person, and a DraftCard for a message Pippa wrote that only goes out on their tap.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "appr",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "appr",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "appr",
+       "draft"
+      ]
+     },
+     {
+      "id": "appr",
+      "component": "ApprovalCard",
+      "icon": "calendar",
+      "title": "Ask the team's Pippas for free times?",
+      "details": [
+       {
+        "icon": "users",
+        "label": "Maya, Sam and Ines"
+       },
+       {
+        "icon": "lock",
+        "label": "Only free times are shared"
+       }
+      ],
+      "approveLabel": "Go ahead",
+      "approve": {
+       "event": {
+        "name": "approve"
+       }
+      },
+      "editLabel": "Not now",
+      "edit": {
+       "event": {
+        "name": "decline"
+       }
+      }
+     },
+     {
+      "id": "draft",
+      "component": "DraftCard",
+      "to": "Design team",
+      "text": "Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.",
+      "sendLabel": "Send to the room",
+      "send": {
+       "event": {
+        "name": "send_draft"
+       }
+      },
+      "edit": {
+       "event": {
+        "name": "edit_draft"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

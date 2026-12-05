@@ -1,0 +1,215 @@
+{
+ "name": "Financial data grid",
+ "description": "Pippa edition: a market snapshot with a title, sentence-case column labels over a divider, the weighted grid template kept, the payment icon dropped and an InlineNote saying the prices are a snapshot.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-financial-grid",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-financial-grid",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "title",
+       "subtitle",
+       "header_row",
+       "header_divider",
+       "grid_list",
+       "snapshot_note"
+      ],
+      "align": "stretch"
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "### Markets"
+     },
+     {
+      "id": "subtitle",
+      "component": "Text",
+      "text": "Prices in USD, with the change over the last 24 hours.",
+      "variant": "caption"
+     },
+     {
+      "id": "header_row",
+      "component": "Row",
+      "children": [
+       "col_asset",
+       "col_price",
+       "col_change",
+       "col_market_cap"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "col_asset",
+      "component": "Text",
+      "text": "Asset",
+      "variant": "caption",
+      "weight": 2
+     },
+     {
+      "id": "col_price",
+      "component": "Text",
+      "text": "Price",
+      "variant": "caption",
+      "weight": 1
+     },
+     {
+      "id": "col_change",
+      "component": "Text",
+      "text": "24h change",
+      "variant": "caption",
+      "weight": 1
+     },
+     {
+      "id": "col_market_cap",
+      "component": "Text",
+      "text": "Market cap",
+      "variant": "caption",
+      "weight": 1.5
+     },
+     {
+      "id": "header_divider",
+      "component": "Divider"
+     },
+     {
+      "id": "grid_list",
+      "component": "List",
+      "children": {
+       "path": "/assets",
+       "componentId": "row_template"
+      }
+     },
+     {
+      "id": "row_template",
+      "component": "Row",
+      "children": [
+       "asset_name_col",
+       "asset_price",
+       "asset_change",
+       "asset_market_cap"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "asset_name_col",
+      "component": "Column",
+      "children": [
+       "asset_name",
+       "asset_symbol"
+      ],
+      "weight": 2
+     },
+     {
+      "id": "asset_name",
+      "component": "Text",
+      "text": {
+       "@path": "name"
+      },
+      "variant": "body"
+     },
+     {
+      "id": "asset_symbol",
+      "component": "Text",
+      "text": {
+       "@path": "symbol"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "asset_price",
+      "component": "Text",
+      "text": {
+       "@call": "formatCurrency",
+       "args": {
+        "value": {
+         "@path": "price"
+        },
+        "currency": "USD"
+       }
+      },
+      "weight": 1
+     },
+     {
+      "id": "asset_change",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${change}%"
+       }
+      },
+      "weight": 1
+     },
+     {
+      "id": "asset_market_cap",
+      "component": "Text",
+      "text": {
+       "@call": "formatCurrency",
+       "args": {
+        "value": {
+         "@path": "marketCap"
+        },
+        "currency": "USD"
+       }
+      },
+      "variant": "caption",
+      "weight": 1.5
+     },
+     {
+      "id": "snapshot_note",
+      "component": "InlineNote",
+      "tone": "neutral",
+      "text": "A snapshot, not a live quote. Prices move between updates."
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-financial-grid",
+    "value": {
+     "assets": [
+      {
+       "name": "Bitcoin",
+       "symbol": "BTC",
+       "price": 43500.25,
+       "change": 1.2,
+       "marketCap": 850000000000
+      },
+      {
+       "name": "Ethereum",
+       "symbol": "ETH",
+       "price": 2250.5,
+       "change": -0.5,
+       "marketCap": 270000000000
+      },
+      {
+       "name": "Solana",
+       "symbol": "SOL",
+       "price": 95.8,
+       "change": 5.4,
+       "marketCap": 40000000000
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

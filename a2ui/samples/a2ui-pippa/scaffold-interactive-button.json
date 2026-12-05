@@ -1,0 +1,64 @@
+{
+ "name": "Interactive button",
+ "description": "Pippa edition: a single action in a card, with a plain line saying what the tap does and one primary Send event at the end.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-interactive-button",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-interactive-button",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "title",
+       "actions"
+      ]
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "Tap the button and I'll get the event."
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "action_button"
+      ],
+      "justify": "end"
+     },
+     {
+      "id": "action_button",
+      "component": "Button",
+      "child": "button_label",
+      "action": {
+       "event": {
+        "name": "button_clicked",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     },
+     {
+      "id": "button_label",
+      "component": "Text",
+      "text": "Send event"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@ tokens = json.loads((root / 'data/tokens.json').read_text())
 esc = html.escape
 
 # Component groups in page order. A component folder missing from data/components.json goes in EXTRA.
-GROUPS = ['Foundations', 'Actions', 'Forms', 'Navigation', 'Feedback', 'Overlays', 'Widgets', 'Pippa', 'Screens']
+GROUPS = ['Foundations', 'Actions', 'Forms', 'Navigation', 'Data', 'Conversation', 'Feedback', 'Overlays', 'Widgets', 'Pippa', 'Screens']
 EXTRA = {'DotMatrix': ('Foundations', "Pippa's 5\u00d77 round-dot lettering for one readout or a short capital title: three sizes, solid or outline.")}
 known = {c['name']: (c['group'], c['summary']) for c in json.loads((root / 'data/components.json').read_text())['components']}
 cats = {g: [] for g in GROUPS}
@@ -115,6 +115,7 @@ for c, items in cats[1:]:
                + ''.join(link(slug(n), n, c, b) for n, b in items) + '</ul></div>')
 nav.append('<div class="navgrp"><p class="t-overline navh">Brand</p><ul>' + link('logos', 'Logos', 'Brand', 'logos pippa labs wordmark cells brain svg png download black white maker') + link('marketing-design', 'Marketing design', 'Brand', 'marketing linkedin banners social applications email website') + link('brand-breakdown', 'Brand breakdown', 'Brand', 'audiences pippa labs pa ba agora pipon logo colours pairs gradients glass founder')
            + link('imagery', 'Imagery', 'Brand', 'imagery images photos lifestyle clean glass backgrounds photography') + link('iconography', 'Iconography', 'Brand', 'v2 brand assets logos glow marks icons icon library pippa icon') + '</ul></div>')
+nav.append('<div class="navgrp"><p class="t-overline navh">A2UI</p><ul>' + link('a2ui', 'A2UI for agents', 'A2UI', 'a2ui agent ui catalog generative json gallery') + '</ul></div>')
 
 SEARCH_ICON = '<svg class="pp-icon pp-icon--md" viewBox="0 0 24 24" data-icon="search" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4 4"></path></svg>'
 CLEAR_ICON = '<svg class="pp-icon pp-icon--sm pp-icon--kit" viewBox="0 0 64 64" data-icon="x" data-icon-tier="utility" aria-hidden="true" focusable="false"><path d="M14 14 L50 50 M50 14 L14 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
@@ -278,6 +279,34 @@ bb_html = ('<p class="t-body-md note">How one brand is applied across four audie
 body.append(f'<section id="brand-breakdown" class="block"><h2 class="t-headline">Brand breakdown</h2>{bb_html}</section>')
 body.append(f'<section id="iconography" class="block"><h2 class="t-headline">Iconography</h2>{assets_html}</section>')
 
+A2 = 'a2ui/'
+A2_BASIC = [('Text', 'Pippa type: body, caption (secondary, never italic); ### card title 22/28, ## key figure 28/34'),
+            ('Button', 'Button: default tonal, primary, borderless text'), ('Card', 'flat Pippa card'),
+            ('TextField, DateTimeInput', 'TextField / TextArea; errors after the field is used'),
+            ('CheckBox, ChoicePicker', 'Checkbox; RadioGroup or Checkbox group; Chip'), ('Slider, Tabs, Modal', 'Slider, Tabs, Modal'),
+            ('Row, Column, List, Divider', 'Pippa spacing and hairline'), ('Icon, Image, Video, AudioPlayer', 'Pippa icons, Avatar, Pippa media frames')]
+A2_PIPPA = ['QuickReplies', 'InlineNote', 'AssistantActivity', 'TimeSlotPicker', 'ConfirmationCard', 'DraftCard', 'ApprovalCard', 'PlanPasses']
+a2_html = ('<p class="t-body-md note">How agents build Pippa UI. <a class="pp-link" href="https://a2ui.org" target="_blank" rel="noopener">A2UI</a> (protocol v1.0) lets an agent send interface as JSON; '
+           'the app renders it with the <strong>Pippa catalog</strong>: A2UI’s 18 basic components rebuilt as Pippa components, plus 8 Pippa components, with the Pippa writing rules for agents. '
+           '<span class="pp-badge pp-badge--warning pp-badge--sm">Work in progress</span></p>'
+           '<div class="pl-dl a2-links">'
+           f'<a class="pp-btn pp-btn--primary pp-btn--md" href="{A2}gallery/index.html" target="_blank" rel="noopener"><span class="pp-btn__label">Open the gallery</span></a>'
+           f'<a class="pp-btn pp-btn--tonal pp-btn--md" href="{A2}catalogs/pippa/v1/catalog.json" target="_blank" rel="noopener"><span class="pp-btn__label">Catalog for agents (JSON)</span></a>'
+           f'<a class="pp-btn pp-btn--text pp-btn--md" href="{A2}README.md" target="_blank" rel="noopener"><span class="pp-btn__label">How it works</span></a></div>'
+           '<p class="t-body-sm note">The gallery has 8 Pippa samples (trip plan, find a time, booked, approve and draft…), Pippa editions of A2UI’s 43 official examples, and the 43 originals as they come from A2UI, all rendered with the Pippa catalog. Light and dark; the actions an agent would receive show under each sample.</p>'
+           '<h3 class="t-title-md sub">Basic components, rebuilt as Pippa</h3>'
+           '<table class="pl-table t-body-sm"><thead><tr><th>A2UI</th><th>Pippa</th></tr></thead><tbody>'
+           + ''.join(f'<tr><td><code>{a}</code></td><td>{b}</td></tr>' for a, b in A2_BASIC) + '</tbody></table>'
+           '<h3 class="t-title-md sub">Pippa components agents can use</h3>'
+           '<p class="t-body-sm note">' + ' · '.join(f'<a class="pp-link" href="components/{n}/index.html">{n}</a>' for n in A2_PIPPA) + '. Same markup as the component pages; specs in each README.</p>'
+           '<h3 class="t-title-md sub">Still to do</h3>'
+           '<ul class="bb-points t-body-sm">'
+           '<li>Polish some components and editions (next round).</li>'
+           '<li>Missing pieces the examples ran into: progress bar, step tracker, stat tile with trend, track list row, status badge, rating stars, an image on ConfirmationCard; icons for weather, cart, card, star and phone.</li>'
+           '<li>Engineering: adopt in <code>pippa_pa_frontend</code>; then split <code>a2ui/</code> into its own package (<code>Pippa-Labs/pippa-a2ui</code>).</li></ul>'
+           '<p class="t-body-sm note">Source: <code>a2ui/</code> (theme, catalog, samples, gallery). Run it: <code>cd a2ui && npm install && npm run dev</code>.</p>')
+body.append(f'<section id="a2ui" class="block"><h2 class="t-headline">A2UI for agents</h2>{a2_html}</section>')
+
 page = f'''<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -341,6 +370,7 @@ code{{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--c
 .pl-ground{{display:grid;place-items:center;height:220px;padding:var(--space-8)}}
 .pl-ground img{{width:min(320px,80%);height:auto}}
 .pl-tall img{{width:auto;height:170px}}
+.a2-links{{margin:var(--space-4) 0 var(--space-3)}}
 .favs,.emo-row{{list-style:none;margin:0 0 var(--space-6);padding:0;display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .favs{{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
 .favs li,.emo-row li{{display:grid;gap:var(--space-2);justify-items:center;padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);font-size:12px;line-height:16px;color:var(--color-text-secondary);text-align:center}}

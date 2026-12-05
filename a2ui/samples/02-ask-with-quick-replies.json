@@ -1,0 +1,85 @@
+{
+ "name": "Pippa asks one thing",
+ "description": "Before a multi-step plan: what Pippa will do (caption), the one question, quick replies, and the quiet activity for the steps that don't need the answer.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "ask",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "ask",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "lead",
+       "ask",
+       "qr",
+       "act"
+      ]
+     },
+     {
+      "id": "lead",
+      "component": "Text",
+      "variant": "caption",
+      "text": "I'll look up flights, airport transfers and things to do in Venice."
+     },
+     {
+      "id": "ask",
+      "component": "Text",
+      "text": "**Which city or airport are you flying from?**"
+     },
+     {
+      "id": "qr",
+      "component": "QuickReplies",
+      "options": [
+       {
+        "label": "Bucharest (OTP)",
+        "action": {
+         "event": {
+          "name": "reply",
+          "context": {
+           "text": "Bucharest (OTP)"
+          }
+         }
+        }
+       },
+       {
+        "label": "Cluj-Napoca (CLJ)",
+        "action": {
+         "event": {
+          "name": "reply",
+          "context": {
+           "text": "Cluj-Napoca (CLJ)"
+          }
+         }
+        }
+       },
+       {
+        "label": "Somewhere else",
+        "icon": "pen",
+        "action": {
+         "event": {
+          "name": "reply_other"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "act",
+      "component": "AssistantActivity",
+      "quiet": true,
+      "status": "Checking the weather in Venice…"
+     }
+    ]
+   }
+  }
+ ]
+}

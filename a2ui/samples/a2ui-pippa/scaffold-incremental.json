@@ -1,0 +1,188 @@
+{
+ "name": "Incremental",
+ "description": "Pippa edition: the restaurant list streams in as cards with a title, caption facts and an address line; the later update adds a Book table button to each card.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-incremental",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-incremental",
+    "path": "/",
+    "value": {
+     "restaurants": [
+      {
+       "title": "The Golden Fork",
+       "subtitle": "Fine Dining & Spirits",
+       "address": "123 Gastronomy Lane"
+      },
+      {
+       "title": "Ocean's Bounty",
+       "subtitle": "Fresh Daily Seafood",
+       "address": "456 Shoreline Dr"
+      },
+      {
+       "title": "Pizzeria Roma",
+       "subtitle": "Authentic Wood-Fired Pizza",
+       "address": "789 Napoli Way"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-incremental",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "heading",
+       "restaurant_list"
+      ]
+     },
+     {
+      "id": "heading",
+      "component": "Text",
+      "text": "### Restaurants near you"
+     },
+     {
+      "id": "restaurant_list",
+      "component": "Column",
+      "children": {
+       "path": "/restaurants",
+       "componentId": "restaurant_card"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-incremental",
+    "components": [
+     {
+      "id": "restaurant_card",
+      "component": "Card",
+      "child": "rc_col"
+     },
+     {
+      "id": "rc_col",
+      "component": "Column",
+      "children": [
+       "rc_title",
+       "rc_subtitle",
+       "rc_address_row"
+      ]
+     },
+     {
+      "id": "rc_title",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "#### ${title}"
+       }
+      }
+     },
+     {
+      "id": "rc_subtitle",
+      "component": "Text",
+      "text": {
+       "@path": "subtitle"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "rc_address_row",
+      "component": "Row",
+      "children": [
+       "rc_address_icon",
+       "rc_address"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "rc_address_icon",
+      "component": "Icon",
+      "name": "locationOn"
+     },
+     {
+      "id": "rc_address",
+      "component": "Text",
+      "text": {
+       "@path": "address"
+      },
+      "variant": "caption"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-incremental",
+    "path": "/restaurants/3",
+    "value": {
+     "title": "Spice Route",
+     "subtitle": "Exotic Flavors from the East",
+     "address": "101 Silk Road St"
+    }
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-incremental",
+    "components": [
+     {
+      "id": "rc_col",
+      "component": "Column",
+      "children": [
+       "rc_title",
+       "rc_subtitle",
+       "rc_address_row",
+       "rc_actions"
+      ]
+     },
+     {
+      "id": "rc_actions",
+      "component": "Row",
+      "children": [
+       "rc_button"
+      ],
+      "justify": "end"
+     },
+     {
+      "id": "rc_button",
+      "component": "Button",
+      "child": "rc_button_label",
+      "action": {
+       "event": {
+        "name": "book_now",
+        "context": {
+         "restaurantName": {
+          "@path": "title"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "rc_button_label",
+      "component": "Text",
+      "text": "Book table"
+     }
+    ]
+   }
+  }
+ ]
+}

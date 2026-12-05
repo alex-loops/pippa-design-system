@@ -1,0 +1,167 @@
+{
+ "name": "Product card",
+ "description": "Pippa edition: a product card with the price as the heading, the old price and review count as captions, and one primary Add to cart.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-product-card",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-product-card",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "image",
+       "details"
+      ]
+     },
+     {
+      "id": "image",
+      "component": "Image",
+      "url": {
+       "@path": "/imageUrl"
+      },
+      "fit": "cover",
+      "variant": "largeFeature",
+      "description": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/name}"
+       }
+      }
+     },
+     {
+      "id": "details",
+      "component": "Column",
+      "children": [
+       "name",
+       "rating_row",
+       "price_row",
+       "actions"
+      ]
+     },
+     {
+      "id": "name",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/name}"
+       }
+      }
+     },
+     {
+      "id": "rating_row",
+      "component": "Row",
+      "children": [
+       "stars",
+       "reviews"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "stars",
+      "component": "Text",
+      "text": {
+       "@path": "/stars"
+      }
+     },
+     {
+      "id": "reviews",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "${formatNumber(value: ${/reviewCount})} ${pluralize(value: ${/reviewCount}, one: 'review', other: 'reviews')}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "price_row",
+      "component": "Row",
+      "children": [
+       "price",
+       "original_price"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "price",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "## ${formatCurrency(value: ${/price}, currency: 'USD')}"
+       }
+      }
+     },
+     {
+      "id": "original_price",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Was ${formatCurrency(value: ${/originalPrice}, currency: 'USD')}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "add_cart_btn"
+      ],
+      "justify": "end"
+     },
+     {
+      "id": "add_cart_btn_text",
+      "component": "Text",
+      "text": "Add to cart"
+     },
+     {
+      "id": "add_cart_btn",
+      "component": "Button",
+      "child": "add_cart_btn_text",
+      "action": {
+       "event": {
+        "name": "addToCart",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-product-card",
+    "value": {
+     "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop",
+     "name": "Wireless Headphones Pro",
+     "stars": "★★★★★",
+     "reviewCount": 2847,
+     "price": 199.99,
+     "originalPrice": 249.99
+    }
+   }
+  }
+ ]
+}

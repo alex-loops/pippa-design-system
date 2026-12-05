@@ -1,0 +1,150 @@
+{
+  "name": "Credit card",
+  "description": "Pippa edition: a saved card with the network as the title, the masked number as the key figure, holder and expiry as label / value rows, and an InlineNote saying only you can see it.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-credit-card",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-credit-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "card_type_row",
+              "card_number",
+              "divider",
+              "card_details",
+              "private_note"
+            ]
+          },
+          {
+            "id": "card_type_row",
+            "component": "Row",
+            "children": [
+              "card_type",
+              "card_kind"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "card_type",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/cardType}"
+              }
+            }
+          },
+          {
+            "id": "card_kind",
+            "component": "Text",
+            "text": "Credit card",
+            "variant": "caption"
+          },
+          {
+            "id": "card_number",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "#### ${/cardNumber}"
+              }
+            }
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "card_details",
+            "component": "Column",
+            "children": [
+              "holder_row",
+              "expiry_row"
+            ]
+          },
+          {
+            "id": "holder_row",
+            "component": "Row",
+            "children": [
+              "holder_row_label",
+              "holder_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "holder_row_label",
+            "component": "Text",
+            "text": "Card holder",
+            "variant": "caption"
+          },
+          {
+            "id": "holder_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/holderName"
+            }
+          },
+          {
+            "id": "expiry_row",
+            "component": "Row",
+            "children": [
+              "expiry_row_label",
+              "expiry_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "expiry_row_label",
+            "component": "Text",
+            "text": "Expires",
+            "variant": "caption"
+          },
+          {
+            "id": "expiry_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/expiryDate"
+            }
+          },
+          {
+            "id": "private_note",
+            "component": "InlineNote",
+            "tone": "neutral",
+            "text": "Only you can see this card."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-credit-card",
+        "value": {
+          "cardType": "VISA",
+          "cardNumber": "•••• •••• •••• 4242",
+          "holderName": "SARAH JOHNSON",
+          "expiryDate": "09/27"
+        }
+      }
+    }
+  ]
+}

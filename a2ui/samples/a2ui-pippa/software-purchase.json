@@ -1,0 +1,197 @@
+{
+ "name": "Software purchase",
+ "description": "Pippa edition: a license checkout with the product as the title, label/value rows, the total as a heading, a note that nothing is charged before the tap, and one primary Buy license next to a borderless Cancel.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-software-purchase",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-software-purchase",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "overline",
+       "title",
+       "divider1",
+       "options",
+       "divider2",
+       "total_label",
+       "total_value",
+       "charge_note",
+       "actions"
+      ]
+     },
+     {
+      "id": "overline",
+      "component": "Text",
+      "text": "License purchase",
+      "variant": "caption"
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/productName}"
+       }
+      }
+     },
+     {
+      "id": "divider1",
+      "component": "Divider"
+     },
+     {
+      "id": "options",
+      "component": "Column",
+      "children": [
+       "seats_row",
+       "period_picker"
+      ]
+     },
+     {
+      "id": "seats_row",
+      "component": "Row",
+      "children": [
+       "seats_row_label",
+       "seats_row_value"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "seats_row_label",
+      "component": "Text",
+      "text": "Seats",
+      "variant": "caption"
+     },
+     {
+      "id": "seats_row_value",
+      "component": "Text",
+      "text": {
+       "@path": "/seats"
+      }
+     },
+     {
+      "id": "period_picker",
+      "component": "ChoicePicker",
+      "label": "Billing period",
+      "options": [
+       {
+        "label": "Annual",
+        "value": "annual"
+       },
+       {
+        "label": "Monthly",
+        "value": "monthly"
+       }
+      ],
+      "value": {
+       "@path": "/billingPeriod"
+      },
+      "variant": "mutuallyExclusive",
+      "displayStyle": "chips"
+     },
+     {
+      "id": "divider2",
+      "component": "Divider"
+     },
+     {
+      "id": "total_label",
+      "component": "Text",
+      "text": "Total, in US dollars",
+      "variant": "caption"
+     },
+     {
+      "id": "total_value",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "## ${formatCurrency(value: ${/total}, currency: 'USD')}/year"
+       }
+      }
+     },
+     {
+      "id": "charge_note",
+      "component": "InlineNote",
+      "tone": "neutral",
+      "text": "Nothing is charged until you tap Buy license."
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "cancel_btn",
+       "confirm_btn"
+      ],
+      "justify": "end",
+      "align": "center"
+     },
+     {
+      "id": "cancel_btn",
+      "component": "Button",
+      "child": "cancel_btn_text",
+      "action": {
+       "event": {
+        "name": "cancel",
+        "context": {}
+       }
+      },
+      "variant": "borderless"
+     },
+     {
+      "id": "cancel_btn_text",
+      "component": "Text",
+      "text": "Cancel"
+     },
+     {
+      "id": "confirm_btn",
+      "component": "Button",
+      "child": "confirm_btn_text",
+      "action": {
+       "event": {
+        "name": "confirm",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     },
+     {
+      "id": "confirm_btn_text",
+      "component": "Text",
+      "text": "Buy license"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-software-purchase",
+    "value": {
+     "productName": "Design Suite Pro",
+     "seats": "10 seats",
+     "billingPeriod": [
+      "annual"
+     ],
+     "total": 1188.0
+    }
+   }
+  }
+ ]
+}

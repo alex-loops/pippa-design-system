@@ -1,0 +1,197 @@
+{
+  "name": "Shipping status",
+  "description": "Pippa edition: a package tracker that leads with the delivery time as a heading, lists the steps with their state, flags the estimate with an InlineNote and ends on one primary action.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-shipping-status",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-shipping-status",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "title",
+              "tracking_number",
+              "eta_text",
+              "eta_caption",
+              "divider",
+              "steps_label",
+              "steps_list",
+              "eta_note",
+              "actions"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "### Your package"
+          },
+          {
+            "id": "tracking_number",
+            "component": "Text",
+            "text": {
+              "@path": "/trackingNumber"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "eta_text",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "## ${/etaTime}"
+              }
+            }
+          },
+          {
+            "id": "eta_caption",
+            "component": "Text",
+            "text": {
+              "@path": "/eta"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "steps_label",
+            "component": "Text",
+            "text": "#### Progress"
+          },
+          {
+            "id": "steps_list",
+            "component": "Column",
+            "children": {
+              "path": "/steps",
+              "componentId": "step_item_template"
+            }
+          },
+          {
+            "id": "step_item_template",
+            "component": "Row",
+            "children": [
+              "step_lead",
+              "step_state"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "step_lead",
+            "component": "Row",
+            "children": [
+              "step_icon",
+              "step_text"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "step_icon",
+            "component": "Icon",
+            "name": {
+              "@path": "icon"
+            }
+          },
+          {
+            "id": "step_text",
+            "component": "Text",
+            "text": {
+              "@path": "label"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "step_state",
+            "component": "Text",
+            "text": {
+              "@path": "state"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "eta_note",
+            "component": "InlineNote",
+            "tone": "info",
+            "text": "This is the carrier's estimate. I'll tell you if it changes."
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "track_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "track_btn",
+            "component": "Button",
+            "child": "track_btn_text",
+            "action": {
+              "event": {
+                "name": "track_package",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          },
+          {
+            "id": "track_btn_text",
+            "component": "Text",
+            "text": "Track package"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-shipping-status",
+        "value": {
+          "trackingNumber": "Tracking: 1Z999AA10123456784",
+          "steps": [
+            {
+              "icon": "check",
+              "label": "Order placed",
+              "state": "Done"
+            },
+            {
+              "icon": "check",
+              "label": "Shipped",
+              "state": "Done"
+            },
+            {
+              "icon": "send",
+              "label": "Out for delivery",
+              "state": "Now"
+            },
+            {
+              "icon": "home",
+              "label": "Delivered",
+              "state": "Next"
+            }
+          ],
+          "eta": "Estimated delivery: Today by 8 PM",
+          "etaTime": "Today by 8 PM"
+        }
+      }
+    }
+  ]
+}

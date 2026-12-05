@@ -1,0 +1,205 @@
+{
+ "name": "Movie card",
+ "description": "Pippa edition: poster, the title as a heading with year and genre as captions, rating and runtime as label/value rows instead of star and calendar icons, and Watch trailer as the one primary button opening the Modal with the Video.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-movie-card",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-movie-card",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "poster",
+       "content"
+      ]
+     },
+     {
+      "id": "poster",
+      "component": "Image",
+      "url": {
+       "@path": "/poster"
+      },
+      "fit": "cover",
+      "variant": "largeFeature",
+      "description": {
+       "@call": "formatString",
+       "args": {
+        "value": "${/title} poster"
+       }
+      }
+     },
+     {
+      "id": "content",
+      "component": "Column",
+      "children": [
+       "title_row",
+       "genre",
+       "facts_divider",
+       "rating_row",
+       "runtime_row",
+       "actions"
+      ]
+     },
+     {
+      "id": "title_row",
+      "component": "Row",
+      "children": [
+       "movie_title",
+       "year"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "movie_title",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/title}"
+       }
+      }
+     },
+     {
+      "id": "year",
+      "component": "Text",
+      "text": {
+       "@path": "/year"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "genre",
+      "component": "Text",
+      "text": {
+       "@path": "/genre"
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "facts_divider",
+      "component": "Divider"
+     },
+     {
+      "id": "rating_row",
+      "component": "Row",
+      "children": [
+       "rating_label",
+       "rating_value"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "rating_label",
+      "component": "Text",
+      "text": "Rating",
+      "variant": "caption"
+     },
+     {
+      "id": "rating_value",
+      "component": "Text",
+      "text": {
+       "@path": "/rating"
+      },
+      "variant": "body"
+     },
+     {
+      "id": "runtime_row",
+      "component": "Row",
+      "children": [
+       "runtime_label",
+       "runtime_text"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "runtime_label",
+      "component": "Text",
+      "text": "Runtime",
+      "variant": "caption"
+     },
+     {
+      "id": "runtime_text",
+      "component": "Text",
+      "text": {
+       "@path": "/runtime"
+      },
+      "variant": "body"
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "trailer_modal"
+      ],
+      "justify": "end",
+      "align": "center"
+     },
+     {
+      "id": "watch_trailer_btn_text",
+      "component": "Text",
+      "text": "Watch trailer"
+     },
+     {
+      "id": "watch_trailer_btn",
+      "component": "Button",
+      "child": "watch_trailer_btn_text",
+      "action": {
+       "event": {
+        "name": "open_trailer"
+       }
+      },
+      "variant": "primary"
+     },
+     {
+      "id": "trailer_modal",
+      "component": "Modal",
+      "trigger": "watch_trailer_btn",
+      "content": "trailer_video"
+     },
+     {
+      "id": "trailer_video",
+      "component": "Video",
+      "url": {
+       "@path": "/trailerUrl"
+      },
+      "posterUrl": {
+       "@path": "/poster"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-movie-card",
+    "value": {
+     "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop",
+     "title": "Interstellar",
+     "year": "(2014)",
+     "genre": "Sci-Fi • Adventure • Drama",
+     "rating": "8.7/10",
+     "runtime": "2h 49min",
+     "trailerUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+    }
+   }
+  }
+ ]
+}

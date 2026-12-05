@@ -1,0 +1,132 @@
+{
+ "name": "Find a time",
+ "description": "The scheduling pattern: free times from everyone's Pippa, one pick (two-way bound to /slot), a caveat, and one primary button that books the picked time.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "sched",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "sched",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "title",
+       "lead",
+       "slots",
+       "note",
+       "row"
+      ]
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "### 30 minutes, next week"
+     },
+     {
+      "id": "lead",
+      "component": "Text",
+      "variant": "caption",
+      "text": "Times that work for Maya, Sam and you. Only free times were shared."
+     },
+     {
+      "id": "slots",
+      "component": "TimeSlotPicker",
+      "value": {
+       "@path": "/slot"
+      },
+      "slots": [
+       {
+        "id": "mon11",
+        "day": "Mon 7",
+        "time": "11:00"
+       },
+       {
+        "id": "tue14",
+        "day": "Tue 8",
+        "time": "14:00",
+        "state": "partial",
+        "note": "Works for 3 of 4"
+       },
+       {
+        "id": "wed16",
+        "day": "Wed 9",
+        "time": "16:00",
+        "state": "busy"
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "component": "InlineNote",
+      "tone": "info",
+      "text": "No times from Ines: Ines's calendar isn't shared with this room."
+     },
+     {
+      "id": "row",
+      "component": "Row",
+      "justify": "end",
+      "children": [
+       "notnow",
+       "book"
+      ]
+     },
+     {
+      "id": "notnow",
+      "component": "Button",
+      "variant": "borderless",
+      "child": "notnow_t",
+      "action": {
+       "event": {
+        "name": "not_now"
+       }
+      }
+     },
+     {
+      "id": "notnow_t",
+      "component": "Text",
+      "text": "Not now"
+     },
+     {
+      "id": "book",
+      "component": "Button",
+      "variant": "primary",
+      "child": "book_t",
+      "action": {
+       "event": {
+        "name": "book",
+        "context": {
+         "slot": {
+          "@path": "/slot"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "book_t",
+      "component": "Text",
+      "text": "Book this time"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "sched",
+    "path": "/",
+    "value": {
+     "slot": "mon11"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "name": "Flight status",
+ "description": "Pippa edition: the route as the title, departure and arrival times as the big figures (formatDate inside formatString), status as a label/value row, and one primary Add to calendar with Share status beside it.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-flight-status",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-flight-status",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "header_row",
+       "route",
+       "divider",
+       "times_row",
+       "status_divider",
+       "status_row",
+       "actions"
+      ],
+      "align": "stretch"
+     },
+     {
+      "id": "header_row",
+      "component": "Row",
+      "children": [
+       "flight_number",
+       "date"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "flight_number",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Flight ${/flightNumber}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "date",
+      "component": "Text",
+      "text": {
+       "@call": "formatDate",
+       "args": {
+        "value": {
+         "@path": "/date"
+        },
+        "format": "E, MMM d"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "route",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "### ${/origin} to ${/destination}"
+       }
+      }
+     },
+     {
+      "id": "divider",
+      "component": "Divider"
+     },
+     {
+      "id": "times_row",
+      "component": "Row",
+      "children": [
+       "departure_col",
+       "arrival_col"
+      ],
+      "justify": "spaceBetween",
+      "align": "start"
+     },
+     {
+      "id": "departure_col",
+      "component": "Column",
+      "children": [
+       "departure_label",
+       "departure_time"
+      ],
+      "align": "start"
+     },
+     {
+      "id": "departure_label",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Departs ${/origin}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "departure_time",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "## ${formatDate(value: ${/departureTime}, format: 'h:mm a')}"
+       }
+      }
+     },
+     {
+      "id": "arrival_col",
+      "component": "Column",
+      "children": [
+       "arrival_label",
+       "arrival_time"
+      ],
+      "align": "end"
+     },
+     {
+      "id": "arrival_label",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Arrives ${/destination}"
+       }
+      },
+      "variant": "caption"
+     },
+     {
+      "id": "arrival_time",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "## ${formatDate(value: ${/arrivalTime}, format: 'h:mm a')}"
+       }
+      }
+     },
+     {
+      "id": "status_divider",
+      "component": "Divider"
+     },
+     {
+      "id": "status_row",
+      "component": "Row",
+      "children": [
+       "status_label",
+       "status_value"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "status_label",
+      "component": "Text",
+      "text": "Status",
+      "variant": "caption"
+     },
+     {
+      "id": "status_value",
+      "component": "Text",
+      "text": {
+       "@path": "/status"
+      }
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "share_btn",
+       "calendar_btn"
+      ],
+      "justify": "end",
+      "align": "center"
+     },
+     {
+      "id": "share_btn_text",
+      "component": "Text",
+      "text": "Share status"
+     },
+     {
+      "id": "share_btn",
+      "component": "Button",
+      "child": "share_btn_text",
+      "action": {
+       "event": {
+        "name": "share_status",
+        "context": {
+         "flightNumber": {
+          "@path": "/flightNumber"
+         }
+        }
+       }
+      },
+      "variant": "borderless"
+     },
+     {
+      "id": "calendar_btn_text",
+      "component": "Text",
+      "text": "Add to calendar"
+     },
+     {
+      "id": "calendar_btn",
+      "component": "Button",
+      "child": "calendar_btn_text",
+      "action": {
+       "event": {
+        "name": "add_to_calendar",
+        "context": {
+         "flightNumber": {
+          "@path": "/flightNumber"
+         },
+         "departureTime": {
+          "@path": "/departureTime"
+         }
+        }
+       }
+      },
+      "variant": "primary"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-flight-status",
+    "value": {
+     "flightNumber": "OS 87",
+     "date": "2025-12-15",
+     "origin": "Vienna",
+     "destination": "New York",
+     "departureTime": "2025-12-15T10:15:00Z",
+     "status": "On Time",
+     "arrivalTime": "2025-12-15T14:30:00Z"
+    }
+   }
+  }
+ ]
+}

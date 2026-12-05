@@ -1,0 +1,191 @@
+{
+  "name": "Task card",
+  "description": "Pippa edition: a task with its title as a heading, project and priority as label/value rows, the due date and done checkbox as inputs, and one primary Save task.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-task-card",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-task-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "title",
+              "description",
+              "divider",
+              "meta",
+              "due_date_input",
+              "status_checkbox",
+              "actions"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/title}"
+              }
+            }
+          },
+          {
+            "id": "description",
+            "component": "Text",
+            "text": {
+              "@path": "/description"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "meta",
+            "component": "Column",
+            "children": [
+              "project_row",
+              "priority_row"
+            ]
+          },
+          {
+            "id": "project_row",
+            "component": "Row",
+            "children": [
+              "project_row_label",
+              "project_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "project_row_label",
+            "component": "Text",
+            "text": "Project",
+            "variant": "caption"
+          },
+          {
+            "id": "project_row_value",
+            "component": "Text",
+            "text": {
+              "@path": "/project"
+            }
+          },
+          {
+            "id": "priority_row",
+            "component": "Row",
+            "children": [
+              "priority_label",
+              "priority_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "priority_label",
+            "component": "Text",
+            "text": "Priority",
+            "variant": "caption"
+          },
+          {
+            "id": "priority_value",
+            "component": "Row",
+            "children": [
+              "priority",
+              "priority_text"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "priority",
+            "component": "Icon",
+            "name": {
+              "@path": "/priorityIcon"
+            }
+          },
+          {
+            "id": "priority_text",
+            "component": "Text",
+            "text": {
+              "@path": "/priority"
+            }
+          },
+          {
+            "id": "due_date_input",
+            "component": "DateTimeInput",
+            "label": "Due",
+            "value": {
+              "@path": "/dueDate"
+            },
+            "enableDate": true,
+            "enableTime": true
+          },
+          {
+            "id": "status_checkbox",
+            "component": "CheckBox",
+            "label": "Mark as done",
+            "value": {
+              "@path": "/completed"
+            }
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "save_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "save_btn",
+            "component": "Button",
+            "child": "save_btn_text",
+            "action": {
+              "event": {
+                "name": "save_task",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          },
+          {
+            "id": "save_btn_text",
+            "component": "Text",
+            "text": "Save task"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-task-card",
+        "value": {
+          "completed": false,
+          "title": "Review pull request",
+          "description": "Review and approve the authentication module changes.",
+          "dueDate": "2025-12-15T17:00:00Z",
+          "project": "Backend",
+          "priorityIcon": "warning",
+          "priority": "High"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "name": "Coffee order",
+  "description": "Pippa edition: an order read back before paying, with the shop as the title, items from the list template, quiet subtotal and tax rows, the total as the big figure, and one primary Pay button that names the amount.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "gallery-coffee-order",
+        "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "gallery-coffee-order",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "main_column"
+          },
+          {
+            "id": "main_column",
+            "component": "Column",
+            "children": [
+              "store_name",
+              "store_meta",
+              "items_list",
+              "divider",
+              "totals",
+              "actions"
+            ]
+          },
+          {
+            "id": "store_name",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "### ${/storeName}"
+              }
+            }
+          },
+          {
+            "id": "store_meta",
+            "component": "Text",
+            "text": "Your order, ready to pay",
+            "variant": "caption"
+          },
+          {
+            "id": "items_list",
+            "component": "Column",
+            "children": {
+              "path": "/items",
+              "componentId": "order_item_template"
+            }
+          },
+          {
+            "id": "order_item_template",
+            "component": "Row",
+            "children": [
+              "item_details",
+              "item_price"
+            ],
+            "justify": "spaceBetween",
+            "align": "start"
+          },
+          {
+            "id": "item_details",
+            "component": "Column",
+            "children": [
+              "item_name",
+              "item_size"
+            ]
+          },
+          {
+            "id": "item_name",
+            "component": "Text",
+            "text": {
+              "@path": "name"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "item_size",
+            "component": "Text",
+            "text": {
+              "@path": "size"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "item_price",
+            "component": "Text",
+            "text": {
+              "@call": "formatCurrency",
+              "args": {
+                "value": {
+                  "@path": "price"
+                },
+                "currency": "USD"
+              }
+            },
+            "variant": "body"
+          },
+          {
+            "id": "divider",
+            "component": "Divider"
+          },
+          {
+            "id": "totals",
+            "component": "Column",
+            "children": [
+              "subtotal_row",
+              "tax_row",
+              "total_row"
+            ]
+          },
+          {
+            "id": "subtotal_row",
+            "component": "Row",
+            "children": [
+              "subtotal_row_label",
+              "subtotal_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "subtotal_row_label",
+            "component": "Text",
+            "text": "Subtotal",
+            "variant": "caption"
+          },
+          {
+            "id": "subtotal_row_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatCurrency",
+              "args": {
+                "value": {
+                  "@path": "/subtotal"
+                },
+                "currency": "USD"
+              }
+            }
+          },
+          {
+            "id": "tax_row",
+            "component": "Row",
+            "children": [
+              "tax_row_label",
+              "tax_row_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "tax_row_label",
+            "component": "Text",
+            "text": "Tax",
+            "variant": "caption"
+          },
+          {
+            "id": "tax_row_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatCurrency",
+              "args": {
+                "value": {
+                  "@path": "/tax"
+                },
+                "currency": "USD"
+              }
+            }
+          },
+          {
+            "id": "total_row",
+            "component": "Row",
+            "children": [
+              "total_label",
+              "total_value"
+            ],
+            "justify": "spaceBetween",
+            "align": "center"
+          },
+          {
+            "id": "total_label",
+            "component": "Text",
+            "text": "Total",
+            "variant": "caption"
+          },
+          {
+            "id": "total_value",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "## ${formatCurrency(value: ${/total}, currency: 'USD')}"
+              }
+            }
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "children": [
+              "add_btn",
+              "purchase_btn"
+            ],
+            "justify": "end",
+            "align": "center"
+          },
+          {
+            "id": "add_btn_text",
+            "component": "Text",
+            "text": "Add to cart"
+          },
+          {
+            "id": "add_btn",
+            "component": "Button",
+            "child": "add_btn_text",
+            "action": {
+              "event": {
+                "name": "add_to_cart",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "purchase_btn_text",
+            "component": "Text",
+            "text": {
+              "@call": "formatString",
+              "args": {
+                "value": "Pay ${formatCurrency(value: ${/total}, currency: 'USD')}"
+              }
+            }
+          },
+          {
+            "id": "purchase_btn",
+            "component": "Button",
+            "child": "purchase_btn_text",
+            "action": {
+              "event": {
+                "name": "purchase",
+                "context": {}
+              }
+            },
+            "variant": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "gallery-coffee-order",
+        "value": {
+          "storeName": "Sunrise Coffee",
+          "items": [
+            {
+              "name": "Oat Milk Latte",
+              "size": "Grande, Extra Shot",
+              "price": 6.45
+            },
+            {
+              "name": "Chocolate Croissant",
+              "size": "Warmed",
+              "price": 4.25
+            }
+          ],
+          "subtotal": 10.7,
+          "tax": 0.96,
+          "total": 11.66
+        }
+      }
+    }
+  ]
+}

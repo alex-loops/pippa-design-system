@@ -1,0 +1,148 @@
+{
+ "name": "Purchase complete",
+ "description": "Pippa edition: a ConfirmationCard for the order, with the price as the value, delivery and seller as receipt rows and View order as the next step.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-purchase-complete",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-purchase-complete",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "product_row",
+       "confirmation"
+      ]
+     },
+     {
+      "id": "product_row",
+      "component": "Row",
+      "children": [
+       "product_image",
+       "product_info"
+      ],
+      "align": "center"
+     },
+     {
+      "id": "product_image",
+      "component": "Image",
+      "url": {
+       "@path": "/productImage"
+      },
+      "fit": "cover",
+      "variant": "smallFeature",
+      "description": {
+       "@path": "/productName"
+      }
+     },
+     {
+      "id": "product_info",
+      "component": "Column",
+      "children": [
+       "product_name",
+       "product_note"
+      ]
+     },
+     {
+      "id": "product_name",
+      "component": "Text",
+      "text": {
+       "@call": "formatString",
+       "args": {
+        "value": "Ordered your ${/productName}."
+       }
+      }
+     },
+     {
+      "id": "product_note",
+      "component": "Text",
+      "text": "I'll let you know when it ships.",
+      "variant": "caption"
+     },
+     {
+      "id": "confirmation",
+      "component": "ConfirmationCard",
+      "overline": "Ordered",
+      "value": {
+       "@call": "formatCurrency",
+       "args": {
+        "value": {
+         "@path": "/price"
+        },
+        "currency": "USD"
+       }
+      },
+      "title": {
+       "@path": "/productName"
+      },
+      "provenance": {
+       "@call": "formatString",
+       "args": {
+        "value": "Sold by ${/seller}"
+       }
+      },
+      "receipt": [
+       {
+        "part": "Delivery",
+        "value": {
+         "@path": "/deliveryDate"
+        }
+       },
+       {
+        "part": "Sold by",
+        "value": {
+         "@path": "/seller"
+        }
+       },
+       {
+        "part": "Paid",
+        "value": {
+         "@call": "formatCurrency",
+         "args": {
+          "value": {
+           "@path": "/price"
+          },
+          "currency": "USD"
+         }
+        }
+       }
+      ],
+      "actions": [
+       {
+        "label": "View order",
+        "action": {
+         "event": {
+          "name": "view_details",
+          "context": {}
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-purchase-complete",
+    "value": {
+     "productImage": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop",
+     "productName": "Wireless Headphones Pro",
+     "price": 199.99,
+     "deliveryDate": "Arrives Dec 18 - Dec 20",
+     "seller": "TechStore Official"
+    }
+   }
+  }
+ ]
+}

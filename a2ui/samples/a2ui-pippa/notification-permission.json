@@ -1,0 +1,75 @@
+{
+ "name": "Notification permission",
+ "description": "Pippa edition: Pippa says why in one line, then an ApprovalCard (bell) asks one question with the description as its detail, Turn on as the approval and Not now as the soft no.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-notification-permission",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-notification-permission",
+    "components": [
+     {
+      "id": "root",
+      "component": "Column",
+      "children": [
+       "intro",
+       "approval"
+      ]
+     },
+     {
+      "id": "intro",
+      "component": "Text",
+      "text": "I can let you know when your order status changes."
+     },
+     {
+      "id": "approval",
+      "component": "ApprovalCard",
+      "icon": "bell",
+      "title": "Turn on notifications?",
+      "details": [
+       {
+        "icon": "bell",
+        "label": {
+         "@path": "/description"
+        }
+       }
+      ],
+      "approveLabel": "Turn on",
+      "approve": {
+       "event": {
+        "name": "accept",
+        "context": {}
+       }
+      },
+      "editLabel": "Not now",
+      "edit": {
+       "event": {
+        "name": "decline",
+        "context": {}
+       }
+      },
+      "status": "Waiting for your answer"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.0",
+   "updateDataModel": {
+    "surfaceId": "gallery-notification-permission",
+    "value": {
+     "icon": "check",
+     "title": "Enable notification",
+     "description": "Get alerts for order status changes"
+    }
+   }
+  }
+ ]
+}

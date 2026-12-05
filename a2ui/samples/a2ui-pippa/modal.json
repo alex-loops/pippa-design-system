@@ -1,0 +1,98 @@
+{
+ "name": "Modal sample",
+ "description": "Pippa edition: a card with a sentence-case title and one line on what happens, the Modal trigger as the single primary button at the end, and a short titled modal body.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "modal-sample-surface",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json",
+    "sendDataModel": true
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "modal-sample-surface",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "main_column"
+     },
+     {
+      "id": "main_column",
+      "component": "Column",
+      "children": [
+       "title",
+       "intro",
+       "actions"
+      ],
+      "align": "stretch"
+     },
+     {
+      "id": "title",
+      "component": "Text",
+      "text": "### Modal"
+     },
+     {
+      "id": "intro",
+      "component": "Text",
+      "text": "The button opens a modal on top of the page. Close it to come back here.",
+      "variant": "caption"
+     },
+     {
+      "id": "actions",
+      "component": "Row",
+      "children": [
+       "modal_comp"
+      ],
+      "justify": "end",
+      "align": "center"
+     },
+     {
+      "id": "modal_comp",
+      "component": "Modal",
+      "trigger": "open_btn",
+      "content": "modal_content"
+     },
+     {
+      "id": "open_btn_text",
+      "component": "Text",
+      "text": "Open modal"
+     },
+     {
+      "id": "open_btn",
+      "component": "Button",
+      "child": "open_btn_text",
+      "action": {
+       "event": {
+        "name": "openModalEvent",
+        "context": {}
+       }
+      },
+      "variant": "primary"
+     },
+     {
+      "id": "modal_content",
+      "component": "Column",
+      "children": [
+       "modal_title",
+       "modal_text"
+      ]
+     },
+     {
+      "id": "modal_title",
+      "component": "Text",
+      "text": "#### Inside the modal"
+     },
+     {
+      "id": "modal_text",
+      "component": "Text",
+      "text": "This is the content inside the modal."
+     }
+    ]
+   }
+  }
+ ]
+}

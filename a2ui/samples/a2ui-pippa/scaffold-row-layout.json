@@ -1,0 +1,47 @@
+{
+ "name": "Row layout",
+ "description": "Pippa edition: the two-sided row as a Pippa label / value row, caption on the left, body value on the right, in sentence case.",
+ "messages": [
+  {
+   "version": "1.0",
+   "createSurface": {
+    "surfaceId": "gallery-row-layout",
+    "catalogId": "https://getpippa.ai/a2ui/catalogs/pippa/v1/catalog.json"
+   }
+  },
+  {
+   "version": "1.0",
+   "updateComponents": {
+    "surfaceId": "gallery-row-layout",
+    "components": [
+     {
+      "id": "root",
+      "component": "Card",
+      "child": "row"
+     },
+     {
+      "id": "row",
+      "component": "Row",
+      "children": [
+       "left_text",
+       "right_text"
+      ],
+      "justify": "spaceBetween",
+      "align": "center"
+     },
+     {
+      "id": "left_text",
+      "component": "Text",
+      "text": "Left content",
+      "variant": "caption"
+     },
+     {
+      "id": "right_text",
+      "component": "Text",
+      "text": "Right content"
+     }
+    ]
+   }
+  }
+ ]
+}
