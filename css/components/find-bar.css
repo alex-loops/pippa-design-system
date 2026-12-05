@@ -1,0 +1,39 @@
+/* find-bar · added Dec 2026 (see docs/audit-2026-12-05.md). */
+/* Pippa Design System v2 · FindBar. Values come from tokens.css custom properties only (no raw hex, no palette-* in components).
+   Search in a chat: the DS SearchField, a counter ("2 of 7"), up / down ghost IconButtons and close. Inline in the chat header
+   (desktop, while the panel is 40em or wider) or compact (phones: field + Cancel in the header, the counter and arrows in a
+   results bar where the composer was). Matches are marked with mark.pp-hit; the current one adds .is-current.
+   From the reskin's in-chat search (gap-find, PR #12). */
+.pp-find{display:flex;align-items:center;gap:var(--space-1);min-width:0}
+.pp-find__field{flex:1 1 auto;min-width:0}
+.pp-find__field .pp-field{gap:0}
+.pp-find__nav{display:flex;align-items:center;gap:var(--space-1);min-width:0}
+.pp-find__arrows{display:flex;gap:var(--space-1)}
+.pp-find__count{color:var(--color-text-secondary);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* an arrow at its end: the glyph only, faded (a disabled fill would read as pressed in a ghost row) */
+:is(.pp-find,.pp-findbar) .pp-btn--ghost:disabled{background:none;border-color:transparent;color:var(--color-text-disabled);cursor:default}
+
+/* Inline: field takes the header's width; the count has a fixed slot as wide as "No matches", so nothing moves as it changes */
+.pp-find--inline{flex:1 1 auto}
+.pp-find--inline .pp-find__field{min-width:200px}
+.pp-find--inline .pp-find__count{display:inline-flex;flex-direction:column;align-items:flex-end;margin:0 var(--space-2) 0 var(--space-3)}
+.pp-find--inline .pp-find__count::before{content:"No matches";height:0;overflow:hidden;visibility:hidden}
+
+/* Compact: header row (field + Cancel) and the results bar */
+.pp-find--compact{min-height:60px;padding:var(--space-2) var(--space-1) var(--space-2) var(--space-4)}
+.pp-find--compact>.pp-btn{flex:none;--pp-px:var(--space-3)}
+.pp-findbar{display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--size-control-md) + var(--space-2));padding:var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom,0px)) var(--space-4);background:var(--color-surface-default);box-shadow:inset 0 var(--stroke-hairline) 0 var(--color-border-subtle)}
+.pp-findbar .pp-find__arrows{gap:0}
+
+/* The field's clear button gets a 44px touch area */
+@media (pointer:coarse){.pp-find .pp-control__btn{position:relative}.pp-find .pp-control__btn::after{content:"";position:absolute;inset:calc((var(--size-target-min) - 28px) / -2)}}
+
+/* Matches in the thread: soft amber; the current one full amber, 2px wider than its text (a spread, so nothing reflows) */
+mark.pp-hit{background:var(--color-highlight);color:inherit;border-radius:2px}
+mark.pp-hit.is-current{background:var(--color-highlight-current);box-shadow:0 0 0 2px var(--color-highlight-current);border-radius:3px}
+/* the message holding the current match flashes a warm tint once when search lands on it */
+.pp-found{animation:pp-found 1.4s var(--ease-standard)}
+@keyframes pp-found{0%,35%{background-color:color-mix(in srgb,var(--color-highlight-current) 45%,var(--color-surface-raised))}}
+
+@media (max-width:600px){.pp-find--inline .pp-find__field{min-width:0}}
+@media (prefers-reduced-motion:reduce){.pp-found{animation:none}}

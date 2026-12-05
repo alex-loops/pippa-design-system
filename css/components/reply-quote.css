@@ -1,0 +1,39 @@
+/* reply-quote · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* ReplyQuote: what a reply answers. Inside a bubble: who + their message, clamped. Above the composer: "Replying to Maya Torres" with a close button.
+   From Rooms PR #18 (rm-replyq, rm-replybar, round 13).
+   Markup: blockquote.pp-replyq(.pp-replyq--2) > cite.pp-replyq__who + p.pp-replyq__text  ·  .pp-replybar > .pp-replyq.pp-replyq--bar + .pp-btn--icon */
+
+.pp-replyq{
+  display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;margin:0;
+  padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs);
+  border:0;
+  background:color-mix(in srgb,var(--color-surface-sunken) 70%,transparent);
+  font-family:var(--font-text);text-align:left;color:inherit;text-decoration:none
+}
+/* in an outgoing (sage) bubble the quote is a lighter tile of the same colour */
+.pp-msg--out .pp-replyq{background:color-mix(in srgb,var(--color-surface-raised) 55%,transparent)}
+.pp-replyq__who{font-style:normal;font-size:12px;line-height:16px;font-weight:600;color:var(--color-text-primary)}
+.pp-replyq__text{margin:0;font-size:13px;line-height:18px;color:var(--color-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* two lines when the quote is long enough to need context */
+.pp-replyq--2 .pp-replyq__text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
+/* a quote of Pippa's private answer keeps her colour */
+.pp-replyq--assistant .pp-replyq__who{color:var(--color-assistant-fg)}
+/* interactive quote (a link or button that scrolls to the original message) */
+a.pp-replyq,button.pp-replyq{width:100%;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard)}
+a.pp-replyq:hover,button.pp-replyq:hover{background:var(--color-list-selected)}
+a.pp-replyq:focus-visible,button.pp-replyq:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+/* the bubble keeps the quote on top, then the text */
+.pp-msg__bubble>.pp-replyq{margin-bottom:calc(-1 * var(--space-1))}
+
+/* the bar above the composer while you write a reply */
+.pp-replybar{display:flex;align-items:center;gap:var(--space-2);min-width:0;padding:var(--space-2) var(--space-2) 0 0}
+.pp-replyq--bar{flex:1;padding:var(--space-2) var(--space-3);background:var(--color-bg-canvas)}
+.pp-replybar>.pp-btn{flex:none}
+.pp-replybar>.pp-btn::after{content:"";position:absolute;inset:calc((var(--size-control-sm) - var(--size-target-min)) / 2)}
+
+@media (max-width:600px){
+  .pp-replybar{padding:var(--space-2) var(--space-1) 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  a.pp-replyq,button.pp-replyq{transition:none}
+}

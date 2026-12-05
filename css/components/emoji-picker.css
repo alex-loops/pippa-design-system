@@ -1,0 +1,41 @@
+/* emoji-picker · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* EmojiPicker: a popover with a grid of emoji (the composer's 24 "Frequently used", or the full set for a reaction), optional search.
+   From the app reskin main (rk-emoji). Keyboard: one tab stop, arrow keys move through the grid (roving tabindex), Home / End, Escape closes.
+   Markup: .pp-emoji[role=dialog] > [.pp-emoji__search .pp-control--search] + .pp-emoji__title + .pp-emoji__grid[role=grid]
+             > .pp-emoji__row[role=row] > .pp-emoji__cell[role=gridcell] > button.pp-emoji__btn  (+ .pp-emoji__empty) */
+
+.pp-emoji{
+  box-sizing:border-box;display:grid;gap:var(--space-2);width:min(320px,100%);padding:var(--space-3);
+  border-radius:var(--radius-md);background:var(--color-surface-raised);
+  border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--shadow-md);
+  font-family:var(--font-text);color:var(--color-text-primary);
+  animation:pp-emoji-in var(--duration-base) var(--ease-standard)
+}
+/* anchored above its trigger (the composer's smiley); --below when there's no room above */
+.pp-emoji--above{position:absolute;left:0;bottom:calc(100% + var(--space-2));z-index:var(--z-dropdown)}
+.pp-emoji--below{position:absolute;left:0;top:calc(100% + var(--space-2));z-index:var(--z-dropdown)}
+.pp-emoji__search{margin:0 0 var(--space-1)}
+.pp-emoji__title{margin:0 0 0 var(--space-1);color:var(--color-text-tertiary)}
+
+/* 6 columns so every cell is at least 44px at the 320px width */
+.pp-emoji__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-1)}
+.pp-emoji__row,.pp-emoji__cell{display:contents}
+.pp-emoji__btn{display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:var(--size-target-min);padding:0;border:0;border-radius:var(--radius-xs);background:none;font-size:24px;line-height:1;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard)}
+.pp-emoji__btn:hover{background:var(--color-list-hover)}
+.pp-emoji__btn:focus-visible,.pp-emoji__btn.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px;background:var(--color-list-hover)}
+/* yours (when the picker opens from a reaction) */
+.pp-emoji__btn[aria-pressed="true"]{background:var(--color-list-selected)}
+.pp-emoji__empty{margin:0;padding:var(--space-4) var(--space-2);text-align:center;color:var(--color-text-secondary)}
+.pp-emoji__empty[hidden]{display:none}
+
+@keyframes pp-emoji-in{from{opacity:0;transform:translateY(var(--space-1))}to{opacity:1;transform:none}}
+
+/* phones: the panel takes the composer's width */
+@media (max-width:600px){
+  .pp-emoji{width:100%}
+  .pp-emoji--above,.pp-emoji--below{right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pp-emoji{animation:none}
+  .pp-emoji__btn{transition:none}
+}

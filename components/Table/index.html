@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · Table</title>
+<link rel="stylesheet" href="../../css/pippa.css">
+<style>
+/* Demo page layout only (section labels, frames, sample imagery). Not part of the component. */
+body{margin:0;padding:24px;background:var(--color-bg-canvas)}
+.sec{margin:0 0 28px}.sec:last-child{margin-bottom:0}
+.lbl{font:500 12px/16px var(--font-text);color:var(--color-text-tertiary);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tagx{font:600 10px/14px var(--font-text);padding:1px 7px;border-radius:999px;background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.tagx.add{background:var(--color-selection-bg);color:var(--color-selection-fg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.cell{display:grid;gap:6px;justify-items:start;padding:4px}
+.cap{font:12px/16px var(--font-text);color:var(--color-text-tertiary)}
+.dark{background:var(--color-bg-canvas);border-radius:var(--radius-xl);padding:20px;background-image:radial-gradient(rgba(127,127,110,.18) 1px,transparent 1.2px);background-size:8px 8px}
+.img{border-radius:var(--radius-xl);padding:24px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 50% at 82% 18%,rgba(217,202,186,.85),transparent 72%),radial-gradient(38% 34% at 70% 26%,rgba(179,157,132,.28),transparent 70%),radial-gradient(60% 55% at 8% 88%,var(--palette-spectral-mint),transparent 70%),radial-gradient(50% 50% at 85% 80%,var(--palette-spectral-peach),transparent 70%),radial-gradient(60% 50% at 30% 15%,var(--palette-spectral-violet),transparent 70%),var(--palette-mist-100)}
+.img::before{content:"";position:absolute;z-index:-1;width:42%;height:46%;right:6%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(81,75,60,.16),rgba(81,75,60,0));filter:blur(18px)}
+.img.dk{background-color:var(--color-bg-canvas);background-image:radial-gradient(40% 35% at 30% 25%,rgba(243,214,218,.42),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(181,227,176,.30),transparent 70%),radial-gradient(35% 25% at 40% 80%,rgba(180,154,230,.26),transparent 70%)}
+.img.dk::before{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.phone{width:100%;max-width:390px;border-radius:32px;overflow:hidden;border:1px solid var(--color-border-subtle);background:var(--color-bg-canvas);box-shadow:var(--shadow-md);position:relative}
+.frame{position:relative;border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg-canvas)}
+.card{background:var(--color-surface-default);border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);padding:16px}
+.ph{color:var(--color-text-secondary);font-size:14px;line-height:21px}
+body{font-family:var(--font-text);color:var(--color-text-primary)}
+.demo-back{display:inline-block;margin:0 0 16px;font:500 13px/16px var(--font-text);color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+<a class="demo-back" href="../../index.html">&larr; All components</a>
+<div id="root" class="pp-root">
+<div class="sec"><p class="lbl">Comparison table: caption, numbers right-aligned, an extra line under a row, source line<span class="tagx add">Added</span></p>
+<div style="max-width:560px">
+<div class="pp-table-wrap">
+<table class="pp-table pp-table--plain pp-table--stack">
+  <caption class="pp-table__caption t-label-md">Airport transfers</caption>
+  <thead><tr><th scope="col">Operator</th><th scope="col">To</th><th scope="col" class="pp-table__num">Time</th><th scope="col" class="pp-table__num">Fare</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ATVO bus</th><td data-label="To">Piazzale Roma</td><td data-label="Time" class="pp-table__num">70 min</td><td data-label="Fare" class="pp-table__num">€14</td></tr>
+    <tr><th scope="row">Barzi bus</th><td data-label="To">Tronchetto</td><td data-label="Time" class="pp-table__num">40 min</td><td data-label="Fare" class="pp-table__num">€10</td></tr>
+    <tr class="pp-table__extra"><td colspan="4">Then the People Mover to Piazzale Roma, €1.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="pp-table-source">Times and fares: <a class="pp-link" href="#">atvo.it</a>, <a class="pp-link" href="#">barziservice.com</a></p>
+</div>
+<p class="cap">From the Venice plan (PR #17): plain rows (no lines between), the line under the headers anchors the columns. The extra line belongs to the row above it (no line between them) and stays with it on phones.</p></div>
+
+<div class="sec"><p class="lbl">Data table in a card, one line per value (Settings › Agora API keys)<span class="tagx add">Added</span></p>
+<div class="card" style="max-width:760px;padding:var(--space-1) var(--space-5)">
+<div class="pp-table-wrap" role="region" aria-labelledby="tb-keys" tabindex="0">
+<table class="pp-table pp-table--nowrap pp-table--stack">
+  <caption id="tb-keys" class="pp-vh">Agora API keys</caption>
+  <thead><tr><th scope="col">Key</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pp-table__mono">ak_live_••••••••</span></td><td data-label="Created">Wednesday 19/08/2026 at 14:32</td><td data-label="Last used">Wednesday 19/08/2026 at 14:35</td><td data-label="Status"><span class="pp-badge pp-badge--success">Active</span></td></tr>
+    <tr><td><span class="pp-table__mono">ak_test_••••••••</span></td><td data-label="Created">Monday 03/08/2026 at 09:10</td><td data-label="Last used">Never</td><td data-label="Status"><span class="pp-badge pp-badge--neutral">Revoked</span></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<p class="cap">When a table can scroll sideways, its wrapper is a focusable region named by the caption, so keyboard users can scroll it.</p></div>
+
+<div class="sec"><p class="lbl">Wrapping text (Privacy policy permissions)<span class="tagx add">Added</span></p>
+<div style="max-width:720px">
+<div class="pp-table-wrap">
+<table class="pp-table pp-table--stack">
+  <thead><tr><th scope="col">Permission</th><th scope="col">What it allows</th><th scope="col">Why it is needed</th></tr></thead>
+  <tbody>
+    <tr><td><span class="pp-table__mono">calendar.events.readonly</span></td><td data-label="What it allows">Read-only access to events in your calendars</td><td data-label="Why it is needed">To answer questions about your own schedule, such as “what have I got on Thursday?”</td></tr>
+    <tr><td><span class="pp-table__mono">calendar.freebusy</span></td><td data-label="What it allows">Read-only access to when you are busy, with no event titles or attendees</td><td data-label="Why it is needed">To answer “when am I free for an hour this week?” without reading the contents of your meetings</td></tr>
+  </tbody>
+</table>
+</div></div></div>
+
+<div class="sec"><p class="lbl">Phone: rows stack into cards with labels</p>
+<div class="phone" style="max-width:360px;padding:16px">
+<div class="pp-table-wrap">
+<table class="pp-table pp-table--plain pp-table--cards">
+  <caption class="pp-table__caption t-label-md">Airport transfers</caption>
+  <thead><tr><th scope="col">Operator</th><th scope="col">To</th><th scope="col" class="pp-table__num">Time</th><th scope="col" class="pp-table__num">Fare</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ATVO bus</th><td data-label="To">Piazzale Roma</td><td data-label="Time" class="pp-table__num">70 min</td><td data-label="Fare" class="pp-table__num">€14</td></tr>
+    <tr><th scope="row">Barzi bus</th><td data-label="To">Tronchetto</td><td data-label="Time" class="pp-table__num">40 min</td><td data-label="Fare" class="pp-table__num">€10</td></tr>
+    <tr class="pp-table__extra"><td colspan="4">Then the People Mover to Piazzale Roma, €1.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="pp-table-source">Times and fares: <a class="pp-link" href="#">atvo.it</a></p>
+</div>
+<p class="cap"><code>pp-table--stack</code> does this under 600px; <code>pp-table--cards</code> forces it at any width (shown). Each card: the first cell as its title, the rest as labelled values side by side (<code>data-label</code>), the extra line inside its row's card.</p></div>
+
+<div class="sec"><p class="lbl">Dark theme</p>
+<div class="dark" data-theme="dark"><div style="max-width:560px">
+<div class="pp-table-wrap">
+<table class="pp-table pp-table--plain pp-table--stack">
+  <caption class="pp-table__caption t-label-md">Airport transfers</caption>
+  <thead><tr><th scope="col">Operator</th><th scope="col">To</th><th scope="col" class="pp-table__num">Time</th><th scope="col" class="pp-table__num">Fare</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ATVO bus</th><td data-label="To">Piazzale Roma</td><td data-label="Time" class="pp-table__num">70 min</td><td data-label="Fare" class="pp-table__num">€14</td></tr>
+    <tr><th scope="row">Barzi bus</th><td data-label="To">Tronchetto</td><td data-label="Time" class="pp-table__num">40 min</td><td data-label="Fare" class="pp-table__num">€10</td></tr>
+    <tr class="pp-table__extra"><td colspan="4">Then the People Mover to Piazzale Roma, €1.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="pp-table-source">Times and fares: <a class="pp-link" href="#">atvo.it</a></p>
+</div></div></div>
+</div>
+<script src="../../js/core.js"></script>
+<script src="../../js/icons.js"></script>
+<script src="../../js/avatar.js"></script>
+</body>
+</html>

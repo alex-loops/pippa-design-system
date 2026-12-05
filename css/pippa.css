@@ -45,4 +45,26 @@
 @import url("components/trust-dial.css");
 @import url("components/permission-request.css");
 @import url("components/glass-readability.css");
+/* Dec 2026 additions */
+@import url("components/chat-message.css");
+@import url("components/chat-thread.css");
+@import url("components/reply-quote.css");
+@import url("components/reactions.css");
+@import url("components/emoji-picker.css");
+@import url("components/assistant-activity.css");
+@import url("components/plan-passes.css");
+@import url("components/confirmation-card.css");
+@import url("components/draft-card.css");
+@import url("components/inline-note.css");
+@import url("components/time-slot-picker.css");
+@import url("components/mention-menu.css");
+@import url("components/find-bar.css");
+@import url("components/code-input.css");
+@import url("components/copy-button.css");
+@import url("components/list-row.css");
+@import url("components/description-list.css");
+@import url("components/table.css");
+@import url("components/link.css");
+@import url("components/pager.css");
+@import url("components/pipon-glass.css");
 @import url("materials.css");

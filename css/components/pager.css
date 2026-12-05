@@ -1,0 +1,32 @@
+/* pager · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only. */
+/* Pager: which page (card, cluster, slide) is in front. Dots in a row, the current one a short pill; or a vertical rail.
+   Indicator (spans, with "3 of 12" for screen readers) or interactive (buttons, aria-current; or role=tab in a tablist).
+   From Life Ring ring-dots / ring-rail and Home rk-deck__dots. The curved "smile" ArcSelector from Home becomes its arc form once settled. */
+.pp-pager{--pp-pager-dot:6px;--pp-pager-on:18px;--pp-pager-gap:calc(var(--space-1) + 2px);--pp-pager-off:var(--color-border-strong);--pp-pager-cur:var(--color-text-primary);display:inline-flex;align-items:center;gap:var(--space-2)}
+.pp-pager__dots{display:flex;align-items:center;gap:var(--pp-pager-gap);margin:0;padding:0;list-style:none}
+.pp-pager__dot{position:relative;display:block;flex:none;width:var(--pp-pager-dot);height:var(--pp-pager-dot);padding:0;border:0;border-radius:var(--radius-full);background:var(--pp-pager-off);transition:width var(--duration-slow) var(--ease-standard),height var(--duration-slow) var(--ease-standard),background-color var(--duration-slow) var(--ease-standard)}
+.pp-pager__dot.is-current,.pp-pager__dot[aria-current="true"],.pp-pager__dot[aria-current="page"],.pp-pager__dot[aria-selected="true"]{width:var(--pp-pager-on);background:var(--pp-pager-cur)}
+/* interactive dots: a 44px-tall target around each, without moving them apart */
+button.pp-pager__dot{cursor:pointer}
+button.pp-pager__dot::after{content:"";position:absolute;inset:calc((var(--size-target-min) - var(--pp-pager-dot)) / -2) calc(var(--pp-pager-gap) / -2)}
+button.pp-pager__dot:hover:not([aria-current="true"]):not([aria-selected="true"]){background:var(--color-text-tertiary)}
+button.pp-pager__dot:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:3px}
+/* previous / next: ghost icon buttons either side (pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm) */
+.pp-pager>.pp-btn{flex:none}
+
+/* rail: vertical bars at a screen's edge (Life Ring), indicator only */
+.pp-pager--rail{flex-direction:column}
+.pp-pager--rail .pp-pager__dots{flex-direction:column}
+.pp-pager--rail .pp-pager__dot{width:2px;height:var(--pp-pager-dot);border-radius:1px}
+.pp-pager--rail .pp-pager__dot.is-current,.pp-pager--rail .pp-pager__dot[aria-current="true"]{width:2px;height:var(--pp-pager-on)}
+/* line: short dashes in a row (Life Ring grid view) */
+.pp-pager--line .pp-pager__dot{height:2px;border-radius:1px}
+
+/* on-glass: over imagery or glass */
+.pp-pager--on-glass{--pp-pager-off:color-mix(in srgb,var(--color-text-on-glass) 45%,transparent);--pp-pager-cur:var(--color-text-on-glass)}
+.pp-pager--on-glass button.pp-pager__dot:hover:not([aria-current="true"]):not([aria-selected="true"]){background:color-mix(in srgb,var(--color-text-on-glass) 70%,transparent)}
+.pp-pager--on-glass button.pp-pager__dot:focus-visible{outline-color:var(--color-text-on-glass)}
+
+@media (prefers-reduced-motion: reduce){
+  .pp-pager__dot{transition:none}
+}

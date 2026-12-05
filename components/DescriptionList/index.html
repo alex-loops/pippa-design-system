@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · DescriptionList</title>
+<link rel="stylesheet" href="../../css/pippa.css">
+<style>
+/* Demo page layout only (section labels, frames, sample imagery). Not part of the component. */
+body{margin:0;padding:24px;background:var(--color-bg-canvas)}
+.sec{margin:0 0 28px}.sec:last-child{margin-bottom:0}
+.lbl{font:500 12px/16px var(--font-text);color:var(--color-text-tertiary);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tagx{font:600 10px/14px var(--font-text);padding:1px 7px;border-radius:999px;background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.tagx.add{background:var(--color-selection-bg);color:var(--color-selection-fg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.cell{display:grid;gap:6px;justify-items:start;padding:4px}
+.cap{font:12px/16px var(--font-text);color:var(--color-text-tertiary)}
+.dark{background:var(--color-bg-canvas);border-radius:var(--radius-xl);padding:20px;background-image:radial-gradient(rgba(127,127,110,.18) 1px,transparent 1.2px);background-size:8px 8px}
+.img{border-radius:var(--radius-xl);padding:24px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 50% at 82% 18%,rgba(217,202,186,.85),transparent 72%),radial-gradient(38% 34% at 70% 26%,rgba(179,157,132,.28),transparent 70%),radial-gradient(60% 55% at 8% 88%,var(--palette-spectral-mint),transparent 70%),radial-gradient(50% 50% at 85% 80%,var(--palette-spectral-peach),transparent 70%),radial-gradient(60% 50% at 30% 15%,var(--palette-spectral-violet),transparent 70%),var(--palette-mist-100)}
+.img::before{content:"";position:absolute;z-index:-1;width:42%;height:46%;right:6%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(81,75,60,.16),rgba(81,75,60,0));filter:blur(18px)}
+.img.dk{background-color:var(--color-bg-canvas);background-image:radial-gradient(40% 35% at 30% 25%,rgba(243,214,218,.42),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(181,227,176,.30),transparent 70%),radial-gradient(35% 25% at 40% 80%,rgba(180,154,230,.26),transparent 70%)}
+.img.dk::before{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.phone{width:100%;max-width:390px;border-radius:32px;overflow:hidden;border:1px solid var(--color-border-subtle);background:var(--color-bg-canvas);box-shadow:var(--shadow-md);position:relative}
+.frame{position:relative;border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg-canvas)}
+.card{background:var(--color-surface-default);border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);padding:16px}
+.ph{color:var(--color-text-secondary);font-size:14px;line-height:21px}
+body{font-family:var(--font-text);color:var(--color-text-primary)}
+.demo-back{display:inline-block;margin:0 0 16px;font:500 13px/16px var(--font-text);color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+<a class="demo-back" href="../../index.html">&larr; All components</a>
+<div id="root" class="pp-root">
+<div class="sec"><p class="lbl">Label / value / action (Settings › Agent details)<span class="tagx add">Added</span></p>
+<section aria-labelledby="dl-agent" style="display:grid;gap:var(--space-3);max-width:760px">
+<h2 id="dl-agent" class="t-title-sm" style="margin:0">Agent details</h2>
+<dl class="pp-dl pp-dl--card">
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Name</dt><dd class="pp-dl__value t-body-md">Maya's agent</dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="Rename agent"><svg class="pp-icon pp-icon--sm" data-icon="pen"></svg></button></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Status</dt><dd class="pp-dl__value"><span class="pp-badge pp-badge--success">Active</span></dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Agent type</dt><dd class="pp-dl__value"><span class="pp-badge pp-badge--neutral">Personal</span></dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Visibility</dt><dd class="pp-dl__value t-body-md">Private · Not searchable</dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Verification level</dt><dd class="pp-dl__value t-body-md">0</dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Created</dt><dd class="pp-dl__value t-body-md">Wednesday 19/08/2026 at 14:32</dd><dd class="pp-dl__action"></dd></div>
+</dl>
+</section></div>
+
+<div class="sec"><p class="lbl">Inline edit state<span class="tagx add">Added</span></p>
+<dl class="pp-dl pp-dl--card" style="max-width:760px">
+  <div class="pp-dl__row is-editing"><dt class="pp-dl__label t-body-sm"><label for="dl-name">Name</label></dt><dd class="pp-dl__value"><div class="pp-dl__edit"><div class="pp-field"><div class="pp-control pp-control--sm"><input type="text" id="dl-name" value="Maya's agent" aria-describedby="dl-name-help"></div><div class="pp-field__meta"><span id="dl-name-help" class="pp-field__help"><span>Enter saves, Escape cancels.</span></span></div></div><div class="pp-btn-group pp-btn-group--end"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm">Cancel</button><button type="button" class="pp-btn pp-btn--primary pp-btn--sm">Save</button></div></div></dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Status</dt><dd class="pp-dl__value"><span class="pp-badge pp-badge--success">Active</span></dd><dd class="pp-dl__action"></dd></div>
+</dl>
+<p class="cap">The field takes the value's place, focused with its text selected; the pen button goes. An empty name shows the field's error (“Enter a name for your agent.”). After Save or Cancel, focus returns to the pen button.</p></div>
+
+<div class="sec"><p class="lbl">Mono values with a copy action (Technical details)<span class="tagx add">Added</span></p>
+<dl class="pp-dl pp-dl--card" style="max-width:760px">
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Agent ID</dt><dd class="pp-dl__value"><span class="pp-dl__mono">ag_7Hq2kL9mX4</span></dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm"><svg class="pp-icon pp-icon--sm" data-icon="copy"></svg>Copy<span class="pp-vh"> Agent ID</span></button></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">ASP URI</dt><dd class="pp-dl__value"><span class="pp-dl__mono">asp://pippa-auth.com/ag_7Hq2kL9mX4</span></dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm"><svg class="pp-icon pp-icon--sm" data-icon="copy"></svg>Copy<span class="pp-vh"> ASP URI</span></button></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Signing public key</dt><dd class="pp-dl__value"><span class="pp-dl__mono">Q1n8vRk2Lw0sYp4TzA7mXe3Hc9JbFdU6oGiNt5KqPr0=</span></dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm"><svg class="pp-icon pp-icon--sm" data-icon="check"></svg>Copied<span class="pp-vh"> Signing public key</span></button></dd></div>
+</dl>
+<p class="cap">Sample identifiers only. Use CopyButton for the copy action when it lands; it confirms “Copied” in place.</p></div>
+
+<div class="sec"><p class="lbl">Without a card, without actions; on a phone</p>
+<div class="cols">
+<dl class="pp-dl pp-dl--no-actions">
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Room</dt><dd class="pp-dl__value t-body-md">Design team</dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Where</dt><dd class="pp-dl__value t-body-md">Lisbon</dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Room agent</dt><dd class="pp-dl__value pp-dl__value--empty t-body-md">Not set up</dd></div>
+</dl>
+<div class="phone" style="max-width:360px;padding:16px"><dl class="pp-dl pp-dl--card pp-dl--stacked">
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Name</dt><dd class="pp-dl__value t-body-md">Maya's agent</dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="Rename agent"><svg class="pp-icon pp-icon--sm" data-icon="pen"></svg></button></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Agent ID</dt><dd class="pp-dl__value"><span class="pp-dl__mono">ag_7Hq2kL9mX4</span></dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm"><svg class="pp-icon pp-icon--sm" data-icon="copy"></svg>Copy<span class="pp-vh"> Agent ID</span></button></dd></div>
+</dl>
+</div>
+</div>
+<p class="cap">Under 600px the label takes its own line and the value and action share the next. <code>pp-dl--stacked</code> forces this at any width (a narrow sheet or side panel), as here.</p></div>
+
+<div class="sec"><p class="lbl">Dark theme</p>
+<div class="dark" data-theme="dark">
+<dl class="pp-dl pp-dl--card" style="max-width:760px">
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Name</dt><dd class="pp-dl__value t-body-md">Maya's agent</dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="Rename agent"><svg class="pp-icon pp-icon--sm" data-icon="pen"></svg></button></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Status</dt><dd class="pp-dl__value"><span class="pp-badge pp-badge--success">Active</span></dd><dd class="pp-dl__action"></dd></div>
+  <div class="pp-dl__row"><dt class="pp-dl__label t-body-sm">Agent ID</dt><dd class="pp-dl__value"><span class="pp-dl__mono">ag_7Hq2kL9mX4</span></dd><dd class="pp-dl__action"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm"><svg class="pp-icon pp-icon--sm" data-icon="copy"></svg>Copy<span class="pp-vh"> Agent ID</span></button></dd></div>
+</dl>
+</div></div>
+</div>
+<script src="../../js/core.js"></script>
+<script src="../../js/icons.js"></script>
+<script src="../../js/avatar.js"></script>
+</body>
+</html>

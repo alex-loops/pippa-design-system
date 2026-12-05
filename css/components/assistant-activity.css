@@ -1,0 +1,66 @@
+/* assistant-activity · added Dec 2026 (see docs/audit-2026-12-05.md).
+   What Pippa (or the Room Agent) is doing: one component for every working state. Built on PiponThinking: it reuses
+   the .pp-thinking bubble, the two-path Pipon and its three motions (reading, understanding, writing).
+   Markup:
+     line   .pp-thinking.pp-activity[data-state] > .pp-thinking__mark + .pp-activity__line + .pp-vh[role=status]
+     quiet  .pp-thinking.pp-activity.pp-activity--quiet[data-state] > .pp-thinking__mark + .pp-activity__line
+     steps  .pp-activity.pp-activity--steps(--bare)(--compact) > ul.pp-activity__steps > li.pp-activity__step(.is-done)
+              > lead (.pp-thinking.pp-activity__mark[data-state] | .pp-activity__check | .pp-activity__agent | .pp-activity__lead)
+              + .pp-activity__text ; then .pp-vh[role=status]
+   From PR #17 gap-activity, PR #18 rm-steps and PR #19 rk-act, merged. Tokens only. */
+
+/* ---------- line: Pippa's own status in the thinking bubble ---------- */
+.pp-activity__line{font-family:var(--font-text);font-size:15px;line-height:22px;animation:pp-activity-in var(--duration-base) var(--ease-standard)}
+
+/* ---------- quiet: the same mark, smaller, one secondary line, no bubble (under a question Pippa is waiting on) ---------- */
+.pp-activity--quiet{min-height:0;gap:var(--space-2);padding:0;background:none;border:0;border-radius:0;color:var(--color-text-tertiary)}
+.pp-activity--quiet .pp-thinking__mark,.pp-activity--quiet .pp-thinking__mark svg{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-activity--quiet .pp-activity__line{font-size:13px;line-height:18px}
+
+/* ---------- steps: several things at once, one row each ---------- */
+.pp-activity--steps{position:relative;display:inline-grid;gap:var(--space-2);max-width:100%;box-sizing:border-box;
+  padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border-radius:var(--radius-lg);border-top-left-radius:var(--radius-xs);
+  background:var(--color-surface-raised);border:var(--stroke-hairline) solid var(--color-border-subtle);color:var(--color-text-primary)}
+/* bare: inside a card, a sheet or the room (no bubble of its own) */
+.pp-activity--bare{display:grid;padding:0;background:none;border:0;border-radius:0}
+.pp-activity__steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.pp-activity__step{display:grid;grid-template-columns:var(--size-icon-md) minmax(0,1fr);gap:var(--space-2);align-items:start;
+  color:var(--color-text-primary);animation:pp-activity-in var(--duration-base) var(--ease-standard)}
+.pp-activity__text{font-family:var(--font-text);font-size:15px;line-height:22px;min-width:0;text-wrap:pretty}
+/* compact: 13px rows (sheets, the room, cards) */
+.pp-activity--compact .pp-activity__text{font-size:13px;line-height:18px}
+.pp-activity--compact .pp-activity__step{align-items:center}
+/* finished: quieter, keeps its subject ("Airport transfers · 2 bus options") */
+.pp-activity__step.is-done{color:var(--color-text-tertiary)}
+
+/* the lead cell: the running Pipon, a validated check, the Room Agent's mark, or nothing */
+.pp-activity__lead,.pp-activity__check,.pp-activity__agent,.pp-activity__mark.pp-thinking{flex:none;width:var(--size-icon-md);height:22px;display:grid;place-items:center}
+.pp-activity--compact .pp-activity__lead,.pp-activity--compact .pp-activity__check,.pp-activity--compact .pp-activity__agent,.pp-activity--compact .pp-activity__mark.pp-thinking{height:var(--size-icon-md)}
+/* the per-row Pipon reuses .pp-thinking for its motion, without the bubble */
+.pp-activity__mark.pp-thinking{min-height:0;padding:0;gap:0;background:none;border:0;border-radius:0}
+.pp-activity__mark .pp-thinking__mark,.pp-activity__mark .pp-thinking__mark svg{width:var(--size-icon-md);height:var(--size-icon-md)}
+/* done, validated: a small green disc with a check (green means validated) */
+.pp-activity__check::before{content:"";grid-area:1/1;width:18px;height:18px;border-radius:var(--radius-full);background:var(--color-validated-bg)}
+.pp-activity__check .pp-icon{grid-area:1/1;width:12px;height:12px;color:var(--color-validated-fg)}
+.pp-activity__check{animation:pp-activity-pop var(--duration-slow) var(--ease-spring) both}
+/* the Room Agent: its mark (a dashed rounded square means an agent) breathes while it works */
+.pp-activity__agent::before{content:"";grid-area:1/1;width:var(--size-icon-md);height:var(--size-icon-md);box-sizing:border-box;border-radius:var(--radius-xs);
+  border:var(--stroke-hairline) dashed var(--color-border-strong)}
+.pp-activity__agent .pp-icon{grid-area:1/1;width:14px;height:14px;color:var(--color-text-primary)}
+.pp-activity__step:not(.is-done) .pp-activity__agent{animation:pp-activity-breathe 1.6s ease-in-out infinite}
+
+/* phones: the steps bubble takes the column width so long rows wrap instead of overflowing */
+@media (max-width:600px){
+  .pp-activity--steps{display:grid}
+}
+
+@keyframes pp-activity-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes pp-activity-pop{from{opacity:0;transform:scale(.5)}}
+@keyframes pp-activity-breathe{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* reduced motion: rows appear without the rise, the check without the pop, the agent mark stays still;
+   the Pipon follows PiponThinking (the whole symbol fades gently) */
+@media (prefers-reduced-motion:reduce){
+  .pp-activity__line,.pp-activity__step,.pp-activity__check,.pp-activity__agent{animation:none!important}
+}

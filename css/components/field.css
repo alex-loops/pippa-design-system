@@ -32,3 +32,9 @@
 .pp-control--select select{appearance:none;-webkit-appearance:none;cursor:pointer;height:calc(var(--pp-h) - 3px);padding-right:44px}
 .pp-control--select .pp-select__chev{position:absolute;right:var(--space-4);pointer-events:none;color:var(--color-text-secondary)}
 .pp-control--select select.is-placeholder{color:var(--color-text-tertiary)}
+
+/* ---------- Dec 2026 ---------- */
+/* 16px text on phones: iOS zooms into any field under 16px when it gets focus */
+@media (max-width: 599px){
+  .pp-control input,.pp-control textarea,.pp-control select,.pp-control--sm input,.pp-control--sm select{font-size:16px}
+}

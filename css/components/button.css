@@ -31,3 +31,32 @@
 .pp-spinner{position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:pp-spin .8s linear infinite}
 .pp-btn--sm .pp-spinner{width:14px;height:14px}
 @keyframes pp-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Dec 2026 ---------- */
+/* soft: a 5% ink wash, no edge, no shadow (PR #17 gap-soft). Quiet secondary actions next to a primary, inside cards and passes. */
+.pp-btn--soft{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent);color:var(--color-text-primary);border-color:transparent;box-shadow:none}
+.pp-btn--soft:hover,.pp-btn--soft.is-hover{background:color-mix(in srgb,var(--color-text-primary) 9%,transparent)}
+.pp-btn--soft:active,.pp-btn--soft.is-pressed{background:color-mix(in srgb,var(--color-text-primary) 12%,transparent)}
+/* text: plain words, no fill until hover (PR #18 rm-tbtn). Usually at size xs. */
+.pp-btn--text{background:transparent;color:var(--color-text-secondary);border-color:transparent;box-shadow:none}
+.pp-btn--text:hover,.pp-btn--text.is-hover{background:var(--color-list-hover);color:var(--color-text-primary)}
+.pp-btn--text:active,.pp-btn--text.is-pressed{background:var(--color-list-selected);color:var(--color-text-primary)}
+/* xs: 28px, 8px radius, 13px label, 14px icons. Below 44px, so it keeps a 44px hit area on touch (::after). */
+.pp-btn--xs{--pp-h:calc(var(--space-6) + var(--space-1));--pp-px:var(--space-2);gap:var(--space-1);border-radius:var(--radius-xs);font-size:13px;line-height:16px}
+.pp-btn--xs .pp-icon{width:14px;height:14px}
+.pp-btn--xs.pp-btn--icon{padding:0}
+.pp-btn--xs .pp-spinner{width:12px;height:12px}
+@media (pointer: coarse){.pp-btn--xs::after{content:"";position:absolute;inset:calc((var(--pp-h) - var(--size-target-min)) / 2) 0}}
+/* danger ghost: a destructive action that shouldn't shout (reskin rk-text-danger): red words, red wash on hover */
+.pp-btn--danger-ghost{background:transparent;color:var(--color-feedback-error-fg);border-color:transparent;box-shadow:none}
+.pp-btn--danger-ghost:hover,.pp-btn--danger-ghost.is-hover{background:var(--color-feedback-error-bg)}
+.pp-btn--danger-ghost:active,.pp-btn--danger-ghost.is-pressed{background:var(--color-feedback-error-bg);box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-feedback-error-fg)}
+/* done: the action finished (reskin SubmitButton is-done). Same fill, check + past-tense label ("Saved"). Use aria-disabled so it stays readable;
+   if the app sets disabled, the fill is kept instead of turning grey. */
+.pp-btn.is-done{cursor:default;transform:none}
+.pp-btn.is-done .pp-icon{animation:pp-done-pop var(--duration-base) var(--ease-pop)}
+.pp-btn--primary.is-done:disabled{background:var(--pp-m-primary,var(--color-action-primary));color:var(--color-action-on-primary);border-color:var(--pp-m-edge,transparent)}
+.pp-btn--tonal.is-done:disabled,.pp-btn--outline.is-done:disabled{background:var(--pp-m-tonal,var(--color-action-secondary));color:var(--color-action-on-secondary)}
+.pp-btn--soft.is-done:disabled{background:color-mix(in srgb,var(--color-text-primary) 5%,transparent);color:var(--color-text-primary);border-color:transparent}
+@keyframes pp-done-pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pp-btn.is-done .pp-icon{animation:none}}

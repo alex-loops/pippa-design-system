@@ -14,3 +14,46 @@
 /* Pippa: the Pipon mark (assets/logos/on-pippa-symbol-*.svg), never a letter or a generic icon. */
 .pp-avatar--brand{background:var(--color-surface-sunken)}
 .pp-avatar--brand .pp-brandmark{width:60%;height:60%;object-fit:contain}
+/* ---------- Dec 2026 extensions (see docs/audit-2026-12-05.md) ----------
+   One shape rule for every avatar: people are circles, rooms and places are rounded squares, dashed means an agent
+   (a person's agent: dashed circle with their initials; a room's agent: dashed rounded square with the agent glyph).
+   From PR #18 rm-echo, rm-sp-tile, rm-agentmark; reskin gap-avatar--1..6; Life Ring .r-stack. */
+/* tints: the six category tints with one ink (people without a photo, rooms, Life Ring clusters) */
+.pp-avatar--tint-1,.pp-avatar--tint-2,.pp-avatar--tint-3,.pp-avatar--tint-4,.pp-avatar--tint-5,.pp-avatar--tint-6{color:var(--color-tint-ink)}
+.pp-avatar--tint-1{background:var(--color-tint-1)}
+.pp-avatar--tint-2{background:var(--color-tint-2)}
+.pp-avatar--tint-3{background:var(--color-tint-3)}
+.pp-avatar--tint-4{background:var(--color-tint-4)}
+.pp-avatar--tint-5{background:var(--color-tint-5)}
+.pp-avatar--tint-6{background:var(--color-tint-6)}
+/* room / place: a rounded square (radius ~28% of the side: 10px at 36, 12px at 44), tint-1 unless a tint is set */
+.pp-avatar--room{border-radius:calc(var(--pp-avatar-size) * .28);background:var(--color-tint-1);color:var(--color-tint-ink);font-weight:600;letter-spacing:.02em}
+.pp-avatar--room.pp-avatar--tint-2{background:var(--color-tint-2)}
+.pp-avatar--room.pp-avatar--tint-3{background:var(--color-tint-3)}
+.pp-avatar--room.pp-avatar--tint-4{background:var(--color-tint-4)}
+.pp-avatar--room.pp-avatar--tint-5{background:var(--color-tint-5)}
+.pp-avatar--room.pp-avatar--tint-6{background:var(--color-tint-6)}
+/* agent: hollow, dashed outline, never mistaken for the person or the room. Circle = a person's agent (their initials);
+   with --room = the room's agent (the agent glyph, pp-avatar__glyph) */
+.pp-avatar--agent{background:transparent;border:var(--stroke-control) dashed var(--color-border-strong);color:var(--color-text-secondary);font-weight:600}
+.pp-avatar--xs.pp-avatar--agent{border-width:var(--stroke-hairline)}
+.pp-avatar__glyph{width:55%;height:55%;fill:currentColor}
+/* corner badges: the avatar clips its content, so badges sit on a wrapper (pp-avatar-badged).
+   __badge: top right, ink circle with a light glyph (brain: Memory & inference on; camera: change photo), ringed in the surface colour.
+   __status: bottom right dot (validated = online / available; busy = tertiary ink). Sized to the avatar. */
+.pp-avatar-badged{--pp-avatar-ring:var(--color-surface-raised);position:relative;display:inline-flex;flex:none;vertical-align:middle}
+.pp-avatar__badge{position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:var(--space-4);height:var(--space-4);border-radius:50%;background:var(--color-text-primary);color:var(--color-surface-raised);box-shadow:0 0 0 2px var(--pp-avatar-ring)}
+.pp-avatar__badge>.pp-icon{width:10px;height:10px}
+.pp-avatar-badged:has(>.pp-avatar--lg) .pp-avatar__badge{top:calc(var(--space-1) * -1);right:calc(var(--space-1) * -1);width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-avatar-badged:has(>.pp-avatar--lg) .pp-avatar__badge>.pp-icon{width:var(--space-3);height:var(--space-3)}
+.pp-avatar-badged:has(>.pp-avatar--xl) .pp-avatar__badge{top:0;right:0;width:var(--space-8);height:var(--space-8)}
+.pp-avatar-badged:has(>.pp-avatar--xl) .pp-avatar__badge>.pp-icon{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-avatar__status{position:absolute;right:0;bottom:0;width:28%;height:28%;min-width:var(--space-2);min-height:var(--space-2);border-radius:50%;background:var(--color-validated-solid);box-shadow:0 0 0 2px var(--pp-avatar-ring)}
+.pp-avatar__status--busy{background:var(--color-text-tertiary)}
+.pp-avatar-badged:has(>.pp-avatar--room) .pp-avatar__status{right:-2px;bottom:-2px}
+/* AvatarStack: overlapping avatars (a fifth of the size), each ringed in the surface colour, then "+N" */
+.pp-avatar-stack{--pp-avatar-ring:var(--color-surface-raised);display:inline-flex;align-items:center;flex:none;vertical-align:middle}
+.pp-avatar-stack>.pp-avatar{box-shadow:0 0 0 2px var(--pp-avatar-ring)}
+.pp-avatar-stack>.pp-avatar+.pp-avatar{margin-left:calc(var(--pp-avatar-size) * -.2)}
+.pp-avatar-stack>.pp-avatar--agent{background:var(--pp-avatar-ring)}
+.pp-avatar--more{width:auto;min-width:var(--pp-avatar-size);padding:0 calc(var(--pp-avatar-size) * .2);border-radius:var(--radius-full);background:var(--color-surface-sunken);color:var(--color-text-secondary);font-weight:600;text-transform:none;font-variant-numeric:tabular-nums}

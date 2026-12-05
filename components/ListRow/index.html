@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · ListRow</title>
+<link rel="stylesheet" href="../../css/pippa.css">
+<style>
+/* Demo page layout only (section labels, frames, sample imagery). Not part of the component. */
+body{margin:0;padding:24px;background:var(--color-bg-canvas)}
+.sec{margin:0 0 28px}.sec:last-child{margin-bottom:0}
+.lbl{font:500 12px/16px var(--font-text);color:var(--color-text-tertiary);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tagx{font:600 10px/14px var(--font-text);padding:1px 7px;border-radius:999px;background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.tagx.add{background:var(--color-selection-bg);color:var(--color-selection-fg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.cell{display:grid;gap:6px;justify-items:start;padding:4px}
+.cap{font:12px/16px var(--font-text);color:var(--color-text-tertiary)}
+.dark{background:var(--color-bg-canvas);border-radius:var(--radius-xl);padding:20px;background-image:radial-gradient(rgba(127,127,110,.18) 1px,transparent 1.2px);background-size:8px 8px}
+.img{border-radius:var(--radius-xl);padding:24px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 50% at 82% 18%,rgba(217,202,186,.85),transparent 72%),radial-gradient(38% 34% at 70% 26%,rgba(179,157,132,.28),transparent 70%),radial-gradient(60% 55% at 8% 88%,var(--palette-spectral-mint),transparent 70%),radial-gradient(50% 50% at 85% 80%,var(--palette-spectral-peach),transparent 70%),radial-gradient(60% 50% at 30% 15%,var(--palette-spectral-violet),transparent 70%),var(--palette-mist-100)}
+.img::before{content:"";position:absolute;z-index:-1;width:42%;height:46%;right:6%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(81,75,60,.16),rgba(81,75,60,0));filter:blur(18px)}
+.img.dk{background-color:var(--color-bg-canvas);background-image:radial-gradient(40% 35% at 30% 25%,rgba(243,214,218,.42),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(181,227,176,.30),transparent 70%),radial-gradient(35% 25% at 40% 80%,rgba(180,154,230,.26),transparent 70%)}
+.img.dk::before{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.phone{width:100%;max-width:390px;border-radius:32px;overflow:hidden;border:1px solid var(--color-border-subtle);background:var(--color-bg-canvas);box-shadow:var(--shadow-md);position:relative}
+.frame{position:relative;border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg-canvas)}
+.card{background:var(--color-surface-default);border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);padding:16px}
+.ph{color:var(--color-text-secondary);font-size:14px;line-height:21px}
+body{font-family:var(--font-text);color:var(--color-text-primary)}
+.demo-back{display:inline-block;margin:0 0 16px;font:500 13px/16px var(--font-text);color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+<a class="demo-back" href="../../index.html">&larr; All components</a>
+<div id="root" class="pp-root">
+<div class="sec"><p class="lbl">Settings rows: icon lead, label, sub line, trailing value, chevron<span class="tagx add">Added</span></p>
+<div class="cols">
+<section class="pp-listgroup" aria-labelledby="lg-acc" style="max-width:480px">
+  <div class="pp-listgroup__head"><h2 id="lg-acc" class="pp-listgroup__title t-title-sm">Account</h2><p class="pp-listgroup__desc t-body-sm">How Pippa reaches you and what it remembers.</p></div>
+  <div class="pp-listgroup__card">
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="user"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Personal details</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="bell"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Notifications</span><span class="pp-listrow__sub t-body-sm">Notifications are on</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="brain"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Memory</span></span><span class="pp-listrow__trail"><span class="pp-listrow__value t-body-md">All chats</span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></span></a>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="clock"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Reminders</span></span><span class="pp-listrow__trail"><span class="pp-listrow__value t-body-md">None</span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></span></a>
+  </div>
+</section>
+<div class="pp-listgroup" style="max-width:480px">
+  <div class="pp-listgroup__card">
+    <a href="#" class="pp-listrow is-hover"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="settings"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Hover</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a href="#" class="pp-listrow is-focus"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="settings"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Focus</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a href="#" class="pp-listrow" aria-current="page"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="settings"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Selected (aria-current)</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a class="pp-listrow" aria-disabled="true" role="link"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="key"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">API keys</span><span class="pp-listrow__sub t-body-sm">Issued for you on hosted agents</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+  </div>
+  <p class="cap">Hover <code>--color-list-hover</code>, selected and pressed <code>--color-list-selected</code>. Dividers hide beside a hovered or selected row.</p>
+</div>
+</div></div>
+
+<div class="sec"><p class="lbl">Trailing controls: Switch, Badge, count, menu IconButton<span class="tagx add">Added</span></p>
+<div class="pp-listgroup" style="max-width:480px">
+  <div class="pp-listgroup__card">
+    <div class="pp-listrow pp-listrow--static"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="volume"></svg></span><span class="pp-listrow__main"><span id="lr-sound" class="pp-listrow__text t-label-md">Sound</span><span id="lr-sound-d" class="pp-listrow__sub t-body-sm">Plays when Pippa replies</span></span><span class="pp-listrow__trail"><button type="button" role="switch" aria-checked="true" aria-labelledby="lr-sound" aria-describedby="lr-sound-d" class="pp-switch pp-switch--sm"><span class="pp-switch__track" aria-hidden="true"><span class="pp-switch__knob"><svg class="pp-icon pp-icon--sm" data-icon="check"></svg></span></span></button></span></div>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="user-plus"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Requests</span></span><span class="pp-listrow__trail"><span class="pp-badge pp-badge--count" aria-label="3 waiting">3</span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></span></a>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="calendar"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Pippa Diary</span></span><span class="pp-listrow__trail"><span class="pp-badge pp-badge--success">Connected</span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></span></a>
+  </div>
+</div></div>
+
+<div class="sec"><p class="lbl">Contact and member rows: Avatar lead, badges, menu IconButton<span class="tagx add">Added</span></p>
+<div class="cols">
+<section class="pp-listgroup" aria-labelledby="lg-contacts" style="max-width:480px">
+  <div class="pp-listgroup__head"><h2 id="lg-contacts" class="pp-listgroup__title t-title-sm">All contacts</h2></div>
+  <ul class="pp-listgroup__card">
+    <li><div class="pp-listrow"><button type="button" class="pp-listrow__hit" aria-label="Maya Torres, contact info"></button><span class="pp-avatar pp-avatar--lg" aria-hidden="true">MT<img class="pp-avatar__img" src="../Avatar/sample-photo.svg" alt=""></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Maya Torres</span></span><span class="pp-listrow__trail"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="More actions for Maya Torres" aria-haspopup="menu" aria-expanded="false"><svg class="pp-icon pp-icon--md" data-icon="more"></svg></button></span></div></li>
+    <li><div class="pp-listrow is-selected"><button type="button" class="pp-listrow__hit" aria-label="Sam, contact info" aria-current="true"></button><span class="pp-avatar pp-avatar--lg pp-avatar--tint-5" aria-hidden="true">S</span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Sam</span></span><span class="pp-listrow__trail"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="More actions for Sam" aria-haspopup="menu" aria-expanded="false"><svg class="pp-icon pp-icon--md" data-icon="more"></svg></button></span></div></li>
+    <li><div class="pp-listrow"><button type="button" class="pp-listrow__hit" aria-label="Ines, contact info"></button><span class="pp-avatar pp-avatar--lg pp-avatar--tint-2" aria-hidden="true">I</span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Ines</span></span><span class="pp-listrow__trail"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="More actions for Ines" aria-haspopup="menu" aria-expanded="false"><svg class="pp-icon pp-icon--md" data-icon="more"></svg></button></span></div></li>
+  </ul>
+  <p class="cap">The row opens the contact through a stretched button (<code>pp-listrow__hit</code>); the ⋯ menu sits above it. Selected: the open contact.</p>
+</section>
+<section class="pp-listgroup" aria-labelledby="lg-members" style="max-width:480px">
+  <div class="pp-listgroup__head"><h2 id="lg-members" class="pp-listgroup__title t-label-md">4 members</h2></div>
+  <div class="pp-listgroup__card">
+    <div class="pp-listrow pp-listrow--static"><span class="pp-avatar pp-avatar--tint-4" aria-hidden="true">L</span><span class="pp-listrow__main"><span class="pp-listrow__label"><span class="pp-listrow__text t-label-md">Lena</span><span class="pp-badge pp-badge--neutral pp-badge--sm">You</span><span class="pp-badge pp-badge--brand pp-badge--sm">Admin</span></span></span></div>
+    <div class="pp-listrow pp-listrow--static"><span class="pp-avatar" aria-hidden="true">MT<img class="pp-avatar__img" src="../Avatar/sample-photo.svg" alt=""></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Maya Torres</span></span><span class="pp-listrow__trail"><button type="button" class="pp-btn pp-btn--tonal pp-btn--sm">Make admin</button><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="Maya Torres, member options" aria-haspopup="menu" aria-expanded="false"><svg class="pp-icon pp-icon--md" data-icon="more"></svg></button></span></div>
+    <div class="pp-listrow pp-listrow--static"><span class="pp-avatar pp-avatar--tint-6" aria-hidden="true">S</span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Sam</span><span class="pp-listrow__sub t-body-sm">Sam's agent</span></span><span class="pp-listrow__trail"><button type="button" class="pp-btn pp-btn--icon pp-btn--ghost pp-btn--sm" aria-label="Sam, member options" aria-haspopup="menu" aria-expanded="false"><svg class="pp-icon pp-icon--md" data-icon="more"></svg></button></span></div>
+    <a href="#" class="pp-listrow"><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">View all 4 members</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+  </div>
+</section>
+</div></div>
+
+<div class="sec"><p class="lbl">Expandable row (drill-down in place) and danger rows<span class="tagx add">Added</span></p>
+<div class="cols">
+<div class="pp-listgroup" style="max-width:480px">
+  <div class="pp-listgroup__card" role="group" aria-label="Notifications">
+    <button type="button" class="pp-listrow" id="lr-mute" aria-expanded="true" aria-controls="lr-mutefor"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="bell"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Mute notifications</span><span class="pp-listrow__sub t-body-sm">Notifications are on</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-down"></svg></button>
+    <div class="pp-listrow__panel" id="lr-mutefor" role="group" aria-label="Mute notifications for">
+      <button type="button" class="pp-listrow pp-listrow--option"><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">For 8 hours</span></span></button>
+      <button type="button" class="pp-listrow pp-listrow--option"><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">For 1 week</span></span></button>
+      <button type="button" class="pp-listrow pp-listrow--option"><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Until I unmute</span></span></button>
+    </div>
+  </div>
+  <div class="pp-listgroup__card">
+    <button type="button" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="bell"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Unmute notifications</span><span class="pp-listrow__sub t-body-sm">Muted until 9:30 AM tomorrow</span></span></button>
+  </div>
+  <p class="cap">Picking a duration mutes at once and closes the options; the row then shows the state, so no toast. Escape closes them and focus returns to the row. Click the row to toggle (demo).</p>
+</div>
+<div class="pp-listgroup" style="max-width:480px">
+  <div class="pp-listgroup__card" role="group" aria-label="Manage chat">
+    <button type="button" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="saved"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Archive chat</span></span></button>
+    <button type="button" class="pp-listrow pp-listrow--danger"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="x"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Clear chat history</span></span></button>
+    <button type="button" class="pp-listrow pp-listrow--danger is-hover"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="trash"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Delete chat</span></span></button>
+  </div>
+  <p class="cap">Destructive rows last, in their own group, in the error colour; hover fills with the error background. Each opens a confirmation.</p>
+</div>
+</div></div>
+
+<div class="sec"><p class="lbl">Action rows: icon disc, action, outcome (Home “Where should we start?”)<span class="tagx add">Added</span></p>
+<div style="max-width:560px;display:grid;justify-items:center;gap:var(--space-6)">
+  <h2 class="t-title-md" style="margin:0">Where should we start?</h2>
+  <div class="pp-listgroup pp-listgroup--plain" style="width:100%">
+    <ul class="pp-listgroup__card" aria-label="Where to start">
+      <li><button type="button" class="pp-listrow pp-listrow--action"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="chat"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Get to know each other</span><span class="pp-listrow__sub t-body-sm">A few easy questions</span></span></button></li>
+      <li><button type="button" class="pp-listrow pp-listrow--action is-hover"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="clock"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Set a reminder</span><span class="pp-listrow__sub t-body-sm">Reminds you on time</span></span></button></li>
+      <li><button type="button" class="pp-listrow pp-listrow--action"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="calendar"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Plan something</span><span class="pp-listrow__sub t-body-sm">Step by step</span></span></button></li>
+      <li><button type="button" class="pp-listrow pp-listrow--action"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="compass"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Explore these apps</span><span class="pp-listrow__sub t-body-sm">Web search, your diary and more</span></span></button></li>
+    </ul>
+  </div>
+</div>
+<p class="cap">The second row shows hover. A tap fills the composer with the prompt (or opens Apps); no card, rows 4px apart.</p></div>
+
+<div class="sec"><p class="lbl">Dark theme</p>
+<div class="dark" data-theme="dark"><div class="cols">
+<div class="pp-listgroup">
+  <div class="pp-listgroup__card">
+    <a href="#" class="pp-listrow"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="bell"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Notifications</span><span class="pp-listrow__sub t-body-sm">Notifications are on</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <a href="#" class="pp-listrow is-hover"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="brain"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Memory</span></span><span class="pp-listrow__trail"><span class="pp-listrow__value t-body-md">All chats</span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></span></a>
+    <a href="#" class="pp-listrow" aria-current="page"><span class="pp-avatar pp-avatar--tint-3" aria-hidden="true">I</span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Ines</span></span><svg class="pp-icon pp-icon--md pp-listrow__chevron" data-icon="chevron-right"></svg></a>
+    <button type="button" class="pp-listrow pp-listrow--danger"><span class="pp-listrow__lead"><svg class="pp-icon pp-icon--md" data-icon="trash"></svg></span><span class="pp-listrow__main"><span class="pp-listrow__text t-label-md">Delete chat</span></span></button>
+  </div>
+</div>
+<div class="pp-listgroup pp-listgroup--plain"><ul class="pp-listgroup__card" aria-label="Where to start">
+  <li><button type="button" class="pp-listrow pp-listrow--action"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="chat"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Get to know each other</span><span class="pp-listrow__sub t-body-sm">A few easy questions</span></span></button></li>
+  <li><button type="button" class="pp-listrow pp-listrow--action"><span class="pp-listrow__disc" aria-hidden="true"><svg class="pp-icon pp-icon--md" data-icon="clock"></svg></span><span class="pp-listrow__main"><span class="t-label-lg">Set a reminder</span><span class="pp-listrow__sub t-body-sm">Reminds you on time</span></span></button></li>
+</ul></div>
+</div></div></div>
+</div>
+<script src="../../js/core.js"></script>
+<script src="../../js/icons.js"></script>
+<script src="../../js/avatar.js"></script>
+<script>
+/* Demo only */
+(function () {
+  var row = document.getElementById("lr-mute"), panel = document.getElementById("lr-mutefor");
+  if (!row || !panel) return;
+  function set(open) { row.setAttribute("aria-expanded", String(open)); panel.hidden = !open; }
+  row.addEventListener("click", function () { set(row.getAttribute("aria-expanded") !== "true"); });
+  panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); set(false); row.focus(); } });
+})();
+</script>
+</body>
+</html>

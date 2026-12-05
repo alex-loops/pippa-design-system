@@ -1,0 +1,162 @@
+/* plan-passes · added Dec 2026 (see docs/audit-2026-12-05.md). Status: proposal.
+   A multi-part plan as a headline and a stack of passes, one per part, each checked with "Looks good".
+   Markup:
+     .pp-plan > .pp-plan-head + .pp-plan-stack > section.pp-pass(.is-open .is-ok .is-updated)[style=--i] × n
+       + section.pp-pass.pp-pass--end(.is-all) ; then .pp-vh[role=status]
+     .pp-plan-head > h3.pp-plan-head__title + p.pp-plan-head__change + p.pp-plan-head__take
+       + div.pp-plan-head__facts[role=group] > .pp-chip(.is-guess) + p.pp-plan-head__hint
+     .pp-pass > button.pp-pass__head[aria-expanded][aria-controls] > .pp-pass__eyebrow + .pp-pass__art(--pick|--stat|--route|--timeline)
+              + div.pp-pass__body[role=region] > .pp-pass__clip > .pp-pass__content
+   From PR #17 (v4) gap-head, gap-stack, gap-pass. Glass and the sage aura are left out: one material (raised surface,
+   hairline, 16px radius); green only for checks (validated); changes in ink. Tokens only. */
+
+.pp-plan{position:relative;display:grid;gap:var(--space-6);width:100%;max-width:560px;min-width:0}
+
+/* ---------- PlanHeadline ---------- */
+.pp-plan-head{display:grid;gap:var(--space-2);min-width:0}
+.pp-plan-head > *{margin:0}
+.pp-plan-head__title{color:var(--color-text-primary);text-wrap:pretty}
+.pp-plan-head__take{color:var(--color-text-secondary);text-wrap:pretty}
+/* what changed: an ink "Updated" tag and one line */
+.pp-plan-head__change{color:var(--color-text-primary)}
+.pp-plan-head__change .pp-plan-tag{margin-right:var(--space-2);vertical-align:1px}
+/* the plan's details as chips: tap one to change it; a guess has a dashed edge */
+.pp-plan-head__facts{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)!important}
+.pp-plan-head__facts .pp-chip{box-shadow:none;border-color:var(--color-border-default);background:var(--color-surface-raised)}
+.pp-plan-head__facts .pp-chip:hover{border-color:var(--color-border-strong)}
+.pp-plan-head__facts .pp-chip .pp-icon{color:var(--color-text-tertiary)}
+.pp-plan-head__facts .pp-chip.is-guess{border-style:dashed;border-color:var(--color-border-strong);background:transparent}
+.pp-plan-head__hint{color:var(--color-text-tertiary)}
+
+/* the "Updated" tag: ink, not green (green means validated) */
+.pp-plan-tag{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-full);flex:none;
+  background:var(--color-text-primary);color:var(--color-text-inverse);font-family:var(--font-text);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.02em}
+.pp-plan-tag--sm{height:18px;font-size:11px;line-height:14px}
+
+/* ---------- the stack ---------- */
+.pp-plan-stack{--pp-tuck:10px;display:grid}
+.pp-pass{position:relative;z-index:calc(var(--i,0) + 1);border-radius:var(--radius-md);overflow:hidden;
+  background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-subtle),var(--shadow-sm);
+  transform:translateY(var(--pp-lift,0));
+  transition:transform var(--duration-slow) var(--ease-spring),box-shadow var(--duration-slow) var(--ease-standard),background-color var(--duration-slow) var(--ease-standard);
+  animation:pp-pass-deal .65s var(--ease-spring) backwards;animation-delay:calc(.1s + var(--i,0) * .06s)}
+/* each pass tucks under the next, like cards in a wallet */
+.pp-pass + .pp-pass{margin-top:calc(-1 * var(--pp-tuck))}
+@media (hover:hover) and (pointer:fine){.pp-pass:not(.is-open):hover{--pp-lift:-2px}}
+.pp-pass.is-open{z-index:50;box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-subtle),var(--shadow-md)}
+/* checked passes settle back: no shadow, the quieter surface, their value in secondary text */
+.pp-pass.is-ok:not(.is-open){background:var(--color-surface-default);box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-subtle)}
+
+/* head: always visible; the extra bottom padding is what the next pass tucks over */
+.pp-pass__head{all:unset;box-sizing:border-box;position:relative;display:grid;gap:var(--space-2);width:100%;cursor:pointer;
+  padding:var(--space-4) var(--space-5) calc(var(--space-4) + var(--pp-tuck));transition:padding var(--duration-slow) var(--ease-spring)}
+.pp-pass:last-child .pp-pass__head,.pp-pass.is-open .pp-pass__head{padding-bottom:var(--space-4)}
+.pp-pass__head:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-3px;border-radius:var(--radius-md)}
+.pp-pass__eyebrow{display:flex;align-items:center;gap:var(--space-2);min-width:0;color:var(--color-text-tertiary)}
+/* the index: "01" until checked, then a validated check */
+.pp-pass__num{display:inline-grid;place-items:center;flex:none;min-width:22px;height:22px;border-radius:var(--radius-full);
+  font:500 11px/1 var(--font-text);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--color-text-tertiary)}
+.pp-pass__num .pp-icon{width:14px;height:14px}
+.pp-pass__num.is-ok{background:var(--color-validated-bg);color:var(--color-validated-fg)}
+.pp-pass__num.is-new{animation:pp-pass-check .5s var(--ease-pop) both}
+.pp-pass__over{flex:1;min-width:0;text-transform:uppercase}
+.pp-pass.is-ok:not(.is-open) .pp-pass__over{color:var(--color-text-tertiary)}
+.pp-pass__chev{flex:none;color:var(--color-text-tertiary);transition:transform var(--duration-slow) var(--ease-spring)}
+.pp-pass.is-open .pp-pass__chev{transform:rotate(180deg)}
+
+/* the art: the one thing to know, quiet when closed, large when open */
+.pp-pass__art{display:grid;gap:2px;min-width:0}
+.pp-pass__big{font-family:var(--font-display);font-size:18px;line-height:24px;font-weight:400;letter-spacing:-.005em;color:var(--color-text-primary);text-wrap:pretty;
+  transition:font-size var(--duration-slow) var(--ease-spring),line-height var(--duration-slow) var(--ease-spring),color var(--duration-slow) var(--ease-standard)}
+.pp-pass.is-open .pp-pass__big{font-size:26px;line-height:32px;letter-spacing:-.01em}
+.pp-pass.is-open .pp-pass__art--stat .pp-pass__big{font-size:36px;line-height:40px}
+.pp-pass.is-ok:not(.is-open) .pp-pass__big{color:var(--color-text-secondary)}
+.pp-pass__big,.pp-pass__route{font-variant-numeric:tabular-nums}
+.pp-pass__sub{color:var(--color-text-secondary);max-height:0;overflow:hidden;opacity:0;transition:max-height var(--duration-slow) var(--ease-spring),opacity var(--duration-base) var(--ease-standard)}
+.pp-pass.is-open .pp-pass__sub{max-height:4em;opacity:1}
+/* route: boarding-pass codes either side of a dashed path */
+.pp-pass__route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--space-3);letter-spacing:.03em}
+.pp-pass__path{display:flex;align-items:center;gap:var(--space-1);color:var(--color-text-tertiary)}
+.pp-pass__path i{flex:1;border-top:var(--stroke-hairline) dashed currentColor}
+.pp-pass__path .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+
+/* body: grows from nothing under a hairline; inert and hidden while closed */
+.pp-pass__body{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows var(--duration-slow) var(--ease-spring),visibility 0s linear var(--duration-slow)}
+.pp-pass.is-open .pp-pass__body{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.pp-pass__clip{min-height:0;overflow:hidden}
+.pp-pass__content{display:grid;gap:var(--space-3);margin:0 var(--space-5);padding:var(--space-4) 0 calc(var(--space-5) + var(--pp-tuck));
+  border-top:var(--stroke-hairline) solid var(--color-border-subtle);opacity:0;transform:translateY(-4px);
+  transition:opacity var(--duration-base) var(--ease-standard),transform var(--duration-slow) var(--ease-spring)}
+.pp-pass:last-child .pp-pass__content{padding-bottom:var(--space-5)}
+.pp-pass.is-open .pp-pass__content{opacity:1;transform:none}
+.pp-pass__content > *{margin:0}
+.pp-pass__facts{color:var(--color-text-primary)}
+.pp-pass__meta{color:var(--color-text-secondary)}
+/* findings, each with its sources */
+.pp-pass__list{margin:0;padding-left:var(--space-4);display:grid;gap:var(--space-1);color:var(--color-text-primary)}
+.pp-pass__src{color:var(--color-text-tertiary)}
+.pp-pass__src a{color:var(--color-text-link);text-underline-offset:2px}
+.pp-pass__more{all:unset;box-sizing:border-box;justify-self:start;display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--size-control-sm);
+  color:var(--color-text-secondary);cursor:pointer;border-radius:var(--radius-xs)}
+.pp-pass__more:hover{color:var(--color-text-primary)}
+.pp-pass__more:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+/* hours (weather): hairline columns */
+.pp-pass__hours{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.pp-pass__hours > div{display:grid;justify-items:center;gap:2px;padding:var(--space-1) 0}
+.pp-pass__hours > div + div{border-left:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-pass__hours dt{color:var(--color-text-secondary)}
+.pp-pass__hours dd{margin:0;font-family:var(--font-display);font-size:18px;line-height:24px;color:var(--color-text-primary)}
+/* numbered steps: dots on a thin line */
+.pp-pass__steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3);position:relative}
+.pp-pass__steps::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:var(--color-border-subtle)}
+.pp-pass__steps li{position:relative;display:grid;gap:2px;padding-left:var(--space-5)}
+.pp-pass__steps li::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;box-sizing:border-box;border-radius:var(--radius-full);
+  background:var(--color-surface-raised);border:1.5px solid var(--color-text-tertiary)}
+.pp-pass__when{color:var(--color-text-primary)}
+/* actions: change (soft pen) and Looks good / Checked */
+.pp-pass__actions{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2)}
+.pp-pass__go{flex:1}
+.pp-pass__go:active{transform:scale(.97)}
+/* soft: 5% ink, no border, no shadow (until Button ships its soft variant) */
+.pp-pass__soft.pp-btn{background:color-mix(in oklch,var(--color-text-primary) 6%,transparent);box-shadow:none;border-color:transparent;color:var(--color-text-primary)}
+.pp-pass__soft.pp-btn:hover{background:color-mix(in oklch,var(--color-text-primary) 10%,transparent)}
+@media (min-width:768px){.pp-pass__go{flex:0 0 auto;min-width:168px}}
+
+/* updated: a short warm highlight when the pass arrives changed (the ink tag stays) */
+.pp-pass.is-updated::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--color-highlight);
+  opacity:0;animation:pp-pass-highlight 2.4s var(--ease-standard) .5s both}
+.pp-pass > *{position:relative}
+
+/* ---------- the ending pass: quiet until everything is checked, then a validated wash and a check ---------- */
+.pp-pass__num--end:not(.is-ok)::before{content:"";width:6px;height:6px;border-radius:var(--radius-full);background:var(--color-border-default)}
+.pp-pass--end .pp-pass__content{border-top:0;padding-top:var(--space-1)}
+.pp-pass--end.is-all{background:color-mix(in oklch,var(--color-validated-bg) 45%,var(--color-surface-raised))}
+.pp-pass--end.is-all .pp-pass__over{color:var(--color-validated-fg)}
+.pp-pass__num.is-sealed{position:relative;background:var(--color-validated-solid);color:var(--color-text-inverse);animation:pp-pass-check .5s var(--ease-pop) .1s both}
+.pp-pass__num.is-sealed::after{content:"";position:absolute;inset:-4px;border-radius:var(--radius-full);border:var(--stroke-hairline) solid var(--color-validated-solid);
+  opacity:0;animation:pp-pass-ripple 2.2s var(--ease-spring) .2s 2}
+.pp-pass__end-actions{display:grid;gap:var(--space-2)}
+@media (min-width:768px){.pp-pass__end-actions{grid-template-columns:1fr 1fr}}
+
+/* phones: bigger targets come from the 44px buttons; the details row scrolls sideways instead of wrapping */
+@media (max-width:600px){
+  .pp-pass__head{padding-left:var(--space-4);padding-right:var(--space-4)}
+  .pp-pass__content{margin:0 var(--space-4)}
+  .pp-plan-head__facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--space-4));padding-inline:var(--space-4)}
+  .pp-plan-head__facts::-webkit-scrollbar{display:none}
+  .pp-plan-head__facts .pp-chip{flex:none}
+}
+
+@keyframes pp-pass-deal{from{opacity:0;transform:translateY(12px)}}
+@keyframes pp-pass-check{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pp-pass-ripple{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes pp-pass-highlight{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+
+/* reduced motion: no deal-in, no stamp, no ripple, no lift; open and close are instant */
+@media (prefers-reduced-motion:reduce){
+  .pp-pass,.pp-pass__num.is-new,.pp-pass__num.is-sealed,.pp-pass__num.is-sealed::after,.pp-pass.is-updated::after{animation:none!important}
+  .pp-pass__num.is-sealed::after,.pp-pass.is-updated::after{display:none}
+  .pp-pass,.pp-pass__head,.pp-pass__big,.pp-pass__body,.pp-pass__content,.pp-pass__sub,.pp-pass__chev{transition:none!important}
+  .pp-pass:not(.is-open):hover{--pp-lift:0}
+}

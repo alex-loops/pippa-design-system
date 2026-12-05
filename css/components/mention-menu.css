@@ -1,0 +1,37 @@
+/* mention-menu · added Dec 2026 (see docs/audit-2026-12-05.md). */
+/* Pippa Design System v2 · MentionMenu. Values come from tokens.css custom properties only (no raw hex, no palette-* in components).
+   The @ list above the composer, on the Listbox / Popover look (.pp-popover + .pp-mitem). Each option says what the mention
+   does, since @ means something different for a person, the Room Agent and Pippa. From PR #19 (rk-atmenu) and PR #18 (rm-mention).
+   Focus stays in the textarea (aria-activedescendant); .is-active marks the option the keys are on. */
+.pp-mention-anchor{position:relative}
+.pp-popover.pp-mention{top:auto;bottom:calc(100% + var(--space-2));left:0;right:0;width:auto;min-width:0;max-width:none;max-height:min(320px,50vh);margin:0;padding:var(--space-1);list-style:none;transform-origin:bottom left;animation:pp-mention-rise var(--duration-base) var(--ease-spring)}
+.pp-mention--fixed{right:auto;width:320px;max-width:calc(100vw - 2 * var(--space-4))}
+@keyframes pp-mention-rise{from{opacity:0;transform:translateY(4px)}}
+
+/* Option: lead · name (+ Agent badge) · what the mention does */
+.pp-mitem.pp-mention__opt{min-height:52px;padding:var(--space-2) var(--space-3);gap:var(--space-3);font-size:inherit;line-height:inherit;font-weight:inherit;color:var(--color-text-primary)}
+.pp-mention[hidden],.pp-mention__opt[hidden]{display:none}
+.pp-mention__main{display:flex;flex-direction:column;flex:1;min-width:0}
+.pp-mention__name{display:flex;align-items:center;gap:var(--space-2);color:var(--color-text-primary)}
+.pp-mention__desc{display:flex;align-items:center;gap:var(--space-1);color:var(--color-text-tertiary);min-width:0}
+.pp-mention__desc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-mitem .pp-mention__desc .pp-icon{flex:none;width:var(--size-icon-sm);height:var(--size-icon-sm);color:inherit}
+
+/* Leads, all 32px: a person's Avatar (sm), the Room Agent's mark (dashed = an agent), the Pipon disc (Pippa) */
+.pp-mention__agent{flex:none;display:grid;place-items:center;width:var(--size-icon-xl);height:var(--size-icon-xl);border-radius:9px;border:1.5px dashed var(--color-border-strong);color:var(--color-text-secondary)}
+.pp-mention__agent svg{width:18px;height:18px}
+.pp-mention__pipon{flex:none;display:grid;place-items:center;width:var(--size-icon-xl);height:var(--size-icon-xl);border-radius:var(--radius-full);background:var(--color-assistant-solid)}
+.pp-mention__pipon::before{content:"";width:18px;height:18px;background:var(--color-assistant-on-solid);-webkit-mask:url("../../assets/logos/on-pippa-symbol-black.svg") center/contain no-repeat;mask:url("../../assets/logos/on-pippa-symbol-black.svg") center/contain no-repeat}
+
+/* States */
+.pp-mitem.pp-mention__opt:hover,.pp-mitem.pp-mention__opt.is-active{background:var(--color-list-selected)}
+.pp-mitem.pp-mention__opt.is-active{box-shadow:inset 0 0 0 var(--stroke-focus) var(--color-focus-ring)}
+/* @Pippa: assistant tint; the answer is private */
+.pp-mitem.pp-mention__opt--pippa{background:var(--color-assistant-bg)}
+.pp-mitem.pp-mention__opt--pippa .pp-mention__desc{color:var(--color-assistant-fg)}
+.pp-mitem.pp-mention__opt--pippa:hover,.pp-mitem.pp-mention__opt--pippa.is-active{background:color-mix(in srgb,var(--color-assistant-bg),var(--color-assistant-solid) 14%)}
+.pp-mention__empty{padding:var(--space-3);color:var(--color-text-tertiary)}
+
+/* Phones: the menu spans the composer; options stay 52px (≥ 44px targets) */
+@media (max-width:600px){.pp-mention--fixed{left:0;right:0;width:auto;max-width:none}}
+@media (prefers-reduced-motion:reduce){.pp-popover.pp-mention{animation:none}}

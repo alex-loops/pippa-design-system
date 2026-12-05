@@ -1,0 +1,35 @@
+/* draft-card · added Dec 2026 (see docs/audit-2026-12-05.md).
+   Something Pippa wrote for you to send: who it's for, the text, Edit / Send, then a sent state.
+   Markup: .pp-draft(.is-sent) > p.pp-draft__over + p.pp-draft__text + (.pp-draft__actions > .pp-btn × 2 | p.pp-draft__sent)
+   From PR #18 rm-pass and rm-mvpw__draft / rm-mvpw__sent (16px radius → radius-md). Tokens only. */
+
+.pp-draft{display:flex;flex-direction:column;gap:var(--space-2);max-width:440px;box-sizing:border-box;
+  padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);
+  background:var(--color-surface-default);border:var(--stroke-hairline) solid var(--color-border-subtle);
+  animation:pp-draft-in .6s var(--ease-spring) .08s both}
+.pp-draft p{margin:0}
+.pp-draft__over{color:var(--color-text-secondary)}
+.pp-draft__text{color:var(--color-text-primary);text-wrap:pretty;white-space:pre-line}
+.pp-draft__actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-1)}
+.pp-draft__actions .pp-btn:active{transform:scale(.97)}
+
+/* sent: the text steps back, a validated line replaces the buttons */
+.pp-draft.is-sent{animation:pp-draft-settle .6s var(--ease-spring)}
+.pp-draft.is-sent .pp-draft__text{color:var(--color-text-secondary)}
+.pp-draft__sent{display:inline-flex;align-items:center;gap:var(--space-1);color:var(--color-validated-fg)}
+.pp-draft__sent .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm);animation:pp-draft-stamp .5s var(--ease-pop) both}
+
+/* phones: full width, 44px targets */
+@media (max-width:600px){
+  .pp-draft{max-width:none}
+  .pp-draft__actions .pp-btn{position:relative}
+  .pp-draft__actions .pp-btn::after{content:"";position:absolute;inset:-4px 0}
+}
+
+@keyframes pp-draft-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes pp-draft-settle{0%{transform:scale(1)}35%{transform:scale(.975)}100%{transform:scale(1)}}
+@keyframes pp-draft-stamp{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){
+  .pp-draft,.pp-draft.is-sent,.pp-draft__sent .pp-icon{animation:none!important}
+  .pp-draft__actions .pp-btn:active{transform:none}
+}

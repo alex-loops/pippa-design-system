@@ -10,3 +10,21 @@
 .pp-seg__opt:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
 .pp-seg__opt:disabled{color:var(--color-text-disabled);cursor:not-allowed}
 .pp-seg__opt .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+
+/* ---------- Dec 2026 ---------- */
+/* fix: the thumb sat at z-index -1 and vanished inside white cards (when a parent's stacking won). Thumb at 0, options above it. */
+.pp-seg__thumb{z-index:0}
+.pp-seg__opt{position:relative;z-index:1}
+/* counts next to a label ("Open 3") */
+.pp-seg__count{font-size:12px;line-height:16px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--color-text-tertiary)}
+.pp-seg__opt[aria-checked="true"] .pp-seg__count,.pp-seg__opt[aria-selected="true"] .pp-seg__count{color:inherit;opacity:.72}
+/* quiet: a filter row. No track or thumb; the chosen option gets the list-selected wash. */
+.pp-seg.pp-seg--quiet{padding:0;gap:var(--space-1);background:none;box-shadow:none}
+.pp-seg--quiet .pp-seg__thumb{display:none}
+.pp-seg--quiet .pp-seg__opt{flex:0 0 auto;height:var(--size-control-sm);padding:0 var(--space-3)}
+.pp-seg--quiet .pp-seg__opt:hover{background:var(--color-list-hover)}
+.pp-seg--quiet .pp-seg__opt[aria-checked="true"],.pp-seg--quiet .pp-seg__opt[aria-selected="true"]{background:var(--color-list-selected);color:var(--color-text-primary)}
+/* glass: floats over content or imagery (with counts) */
+.pp-seg.pp-seg--glass{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(120%);backdrop-filter:blur(var(--blur-sm)) saturate(120%);box-shadow:var(--shadow-glass),inset 0 0 0 var(--stroke-hairline) var(--color-border-glass)}
+.pp-seg--glass .pp-seg__opt:not([aria-checked="true"]):not([aria-selected="true"]){color:var(--color-text-primary)}
+@media (prefers-reduced-motion: reduce){.pp-seg__thumb,.pp-seg__opt{transition:none}}

@@ -13,3 +13,14 @@
 .pp-chip:disabled{color:var(--color-text-disabled);border-color:var(--color-border-subtle);background:transparent;cursor:not-allowed}
 .pp-chip__remove{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:-8px;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer}
 .pp-chip__remove:hover{background:var(--color-state-hover)}
+
+/* ---------- Dec 2026 ---------- */
+/* guess: a detail Pippa assumed ("my guess"). Dashed edge, no fill; the accessible name ends with ", my guess" (PR #17 is-guess). */
+.pp-chip.pp-chip--guess{border-style:dashed;border-color:color-mix(in srgb,var(--color-text-primary) 24%,transparent);background:transparent;box-shadow:none}
+.pp-chip.pp-chip--guess:hover,.pp-chip.pp-chip--guess.is-hover{background:var(--color-list-hover);border-color:color-mix(in srgb,var(--color-text-primary) 36%,transparent)}
+/* flat: no shadow, translucent white, ink hairline (PR #17 plan-v3 calm chip). For chips inside chat and on cards. */
+.pp-chip.pp-chip--flat{box-shadow:none;background:color-mix(in srgb,var(--color-surface-raised) 60%,transparent);border-color:color-mix(in srgb,var(--color-text-primary) 10%,transparent)}
+.pp-chip.pp-chip--flat:hover,.pp-chip.pp-chip--flat.is-hover{background:var(--color-surface-raised);border-color:color-mix(in srgb,var(--color-text-primary) 18%,transparent)}
+/* quick replies: a role="group" row of chips under Pippa's newest message only (PR #17 gap-msg__suggest) */
+.pp-chip-group{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-1) 0 0;padding:0}
+@media (prefers-reduced-motion: reduce){.pp-chip{transition:none}}

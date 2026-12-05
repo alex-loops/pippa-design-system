@@ -9,3 +9,11 @@
 .pp-empty--compact .pp-empty__title{font-size:17px;line-height:24px;font-weight:500}
 .pp-empty__text{margin:0;font-size:15px;line-height:22px;color:var(--color-text-secondary)}
 .pp-empty__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2)}
+
+/* ---------- Dec 2026 ---------- */
+/* art slot: an illustration, glow mark or photo in place of the icon circle. No circle, no fill; the art keeps its own shape (images get soft corners). */
+.pp-empty__art--media{width:min(160px,60%);height:auto;border-radius:0;background:none;margin-bottom:var(--space-1)}
+/* no display here, so paired light/dark brandmark images keep their theme switch */
+.pp-empty__art--media>img,.pp-empty__art--media>svg{width:100%;height:auto;max-height:160px;object-fit:contain;border-radius:var(--radius-lg)}
+.pp-empty--compact .pp-empty__art--media{width:72px;height:auto}
+.pp-empty--compact .pp-empty__art--media>img,.pp-empty--compact .pp-empty__art--media>svg{max-height:72px;border-radius:var(--radius-md)}

@@ -1,0 +1,60 @@
+/* pipon-glass · added Dec 2026 (see docs/audit-2026-12-05.md). */
+/* PiponGlass: the brand's 3D glass Pipon (render clean-glass-09, cut out: components/PiponGlass/pipon-glass-sage.png) on the
+   welcome screen, the Whisper header and the launcher. From the reskin welcome (PR #11 "animated glass Pipon") and Home (rk-glasspipon --live).
+   Glass → [light layers, live only: depth (olive shade) · refraction (ivory, champagne, mint cores) · halo (two arcs round the ring)].
+   The glass itself never animates, so it is whole from the first frame. One 7s loop; every motion completes a whole number of
+   cycles in it, so there is no reset. Only transform and opacity animate. The light layers are clipped to the render's own
+   shape (the PNG as a mask) and soft-light blended, which lifts highlights and deepens shade without clouding the glass.
+   The light colours are fixed brand values (palette), not theme tokens: the render looks the same in light and dark. */
+.pp-pipon-glass{
+  --pp-pipon-glass-size:calc(var(--space-24) + var(--space-6));
+  --pp-pipon-glass-ivory:var(--palette-neutral-0);
+  --pp-pipon-glass-champagne:var(--palette-amber-100);
+  --pp-pipon-glass-mint:var(--palette-spectral-mint);
+  --pp-pipon-glass-olive:var(--palette-olive-500);
+  --pp-pipon-glass-shade:var(--palette-green-600);
+  --pp-pipon-glass-loop:7s;
+  position:relative;display:inline-block;flex:none;width:var(--pp-pipon-glass-size);aspect-ratio:1;line-height:0;user-select:none;pointer-events:none}
+/* sizes: launcher / Whisper header 40 · compact header 60 · Home on phones 72 · welcome 120 (default) */
+.pp-pipon-glass--40{--pp-pipon-glass-size:var(--space-10)}
+.pp-pipon-glass--60{--pp-pipon-glass-size:calc(var(--space-12) + var(--space-3))}
+.pp-pipon-glass--72{--pp-pipon-glass-size:calc(var(--space-16) + var(--space-2))}
+.pp-pipon-glass--120{--pp-pipon-glass-size:calc(var(--space-24) + var(--space-6))}
+.pp-pipon-glass__breath{position:relative;width:100%;height:100%;transform-origin:46% 92%}
+.pp-pipon-glass__img{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+/* fade: off where the base meets a plate or a header line (40 and 60 sit on a surface, the floor light would read as a smudge) */
+.pp-pipon-glass--no-fade .pp-pipon-glass__img{-webkit-mask-image:none;mask-image:none}
+
+/* light layers: only in the live variant */
+.pp-pipon-glass__depth,.pp-pipon-glass__refract{position:absolute;inset:0;overflow:hidden;mix-blend-mode:soft-light;
+  -webkit-mask:url("../../components/PiponGlass/pipon-glass-sage.png") center / 100% 100% no-repeat;mask:url("../../components/PiponGlass/pipon-glass-sage.png") center / 100% 100% no-repeat}
+.pp-pipon-glass__refract{opacity:.85}
+.pp-pipon-glass__core{position:absolute;inset:0;transform-origin:var(--ox) var(--oy)}
+.pp-pipon-glass__core>i{position:absolute;left:calc(var(--ox) + var(--r));top:var(--oy);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(closest-side,var(--c),color-mix(in srgb,var(--c) 45%,transparent) 50%,transparent)}
+.pp-pipon-glass__core--a{--ox:34%;--oy:34%;--r:22%;--s:26%;--c:var(--pp-pipon-glass-ivory)}
+.pp-pipon-glass__core--b{--ox:64%;--oy:46%;--r:16%;--s:22%;--c:var(--pp-pipon-glass-champagne)}
+.pp-pipon-glass__core--c{--ox:42%;--oy:70%;--r:12%;--s:20%;--c:var(--pp-pipon-glass-mint)}
+.pp-pipon-glass__core--d{--ox:50%;--oy:40%;--r:24%;--s:40%;--c:var(--pp-pipon-glass-olive)}
+.pp-pipon-glass__core--e{--ox:46%;--oy:62%;--r:18%;--s:30%;--c:var(--pp-pipon-glass-shade)}
+/* halo: two soft arcs circling the ring (centred on the ring in the render, 43% / 40%); a conic sweep clipped to an annulus */
+.pp-pipon-glass__halo{position:absolute;left:43%;top:40%;width:80%;aspect-ratio:1;margin:-40% 0 0 -40%;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,var(--pp-pipon-glass-ivory) 55deg,transparent 120deg,transparent 180deg,var(--pp-pipon-glass-champagne) 235deg,transparent 300deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 42%,#000 56%,#000 78%,transparent 92%);mask:radial-gradient(closest-side,transparent 42%,#000 56%,#000 78%,transparent 92%)}
+/* the static variant has no light layers at all (the markup leaves them out); hide them if present */
+.pp-pipon-glass:not(.pp-pipon-glass--live) :is(.pp-pipon-glass__depth,.pp-pipon-glass__refract){display:none}
+
+/* live: breath 1 → 1.026 → 1 round its base (sine), cores orbiting (two at 7s in opposite directions, one at 3.5s), the light breathing .85 → 1 */
+.pp-pipon-glass--live .pp-pipon-glass__breath{animation:pp-pipon-glass-breathe var(--pp-pipon-glass-loop) cubic-bezier(.37,0,.63,1) infinite}
+.pp-pipon-glass--live .pp-pipon-glass__refract{animation:pp-pipon-glass-light var(--pp-pipon-glass-loop) cubic-bezier(.37,0,.63,1) infinite}
+.pp-pipon-glass--live :is(.pp-pipon-glass__core,.pp-pipon-glass__halo){animation:pp-pipon-glass-orbit var(--pp-pipon-glass-loop) cubic-bezier(.45,.05,.55,.95) infinite}
+.pp-pipon-glass--live .pp-pipon-glass__core--b{animation-direction:reverse;animation-delay:-2.3s}
+.pp-pipon-glass--live .pp-pipon-glass__core--c{animation-duration:calc(var(--pp-pipon-glass-loop) / 2);animation-delay:-1.1s}
+.pp-pipon-glass--live .pp-pipon-glass__core--d{animation-direction:reverse;animation-delay:-4.6s}
+.pp-pipon-glass--live .pp-pipon-glass__core--e{animation-delay:-1.8s}
+@keyframes pp-pipon-glass-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.026)}}
+@keyframes pp-pipon-glass-light{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes pp-pipon-glass-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* reduced motion: the same glass and light, still */
+@media (prefers-reduced-motion: reduce){
+  .pp-pipon-glass--live,.pp-pipon-glass--live *{animation:none!important}
+}

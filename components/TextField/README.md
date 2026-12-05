@@ -2,7 +2,7 @@
 
 Single-line input with label, optional icons, helper or error text and a character count.
 
-**Source.** PDF: labelled 'Name' field with focus border. Added: error, read-only, icons, required/optional marks, count, sizes.
+**Source.** PDF: labelled 'Name' field with focus border. Added: error, read-only, icons, required/optional marks, count, sizes. Dec 2026 fix: 16px text below 600px (it was 15px, which makes iOS zoom into the field).
 
 **Anatomy.** Label (+ Required/Optional) → control [icon start · input · icon end] → helper or error · count.
 
@@ -22,9 +22,13 @@ Single-line input with label, optional icons, helper or error text and a charact
 
 Rest: white fill (`color-surface-raised`), 1px ink border (`color-text-primary`), 8px corners (`radius-xs`). Focus: the ink border stays and a 3px `color-focus-halo` ring appears. Error: terracotta border and a 3px `color-feedback-error-bg` ring on focus, plus icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text.
 
+**Dec 2026.** Below 600px every field input is 16px (TextField, TextArea, Select, SearchField, Listbox, sm included); desktop keeps 15px (sm 13px).
+
 ## Responsive
 
 Fields fill their column. In forms, one column below `bp-md`; two max on desktop. Labels stay above the field at every width.
+
+Phones: 16px text in every field (`field.css`, `@media (max-width: 599px)`).
 
 ## Accessibility
 

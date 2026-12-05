@@ -1,0 +1,133 @@
+/* chat-message · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* ChatMessage: one message in a thread. From the app reskin's gap-msg (main), PR #19's private answer (rk-pvt, rk-at) and PR #17's via footer and sources.
+   Markup: .pp-msg(.pp-msg--out)(.pp-msg--run-first|--run-mid|--run-last)(.pp-msg--avatar)(.pp-msg--private|--private-ask)(.pp-msg--card)
+     > [.pp-msg__name] → .pp-msg__body > ([.pp-avatar.pp-msg__avatar]) .pp-msg__bubble + [.pp-msg__actions] → [.pp-msg__meta > .pp-msg__time + .pp-reactions]
+   Rhythm between messages lives on the thread (.pp-thread in chat-thread.css). */
+
+.pp-msg{
+  --pp-msg-in-bg:var(--color-surface-raised);
+  --pp-msg-out-bg:color-mix(in srgb,var(--color-surface-accent) 35%,var(--color-surface-raised));
+  --pp-msg-lead:calc(var(--size-icon-xl) + var(--space-2));
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-1);justify-items:start;
+  /* leaves 48px beside the widest bubble for the actions button */
+  width:fit-content;max-width:min(560px,calc(100% - var(--space-12)));margin-right:auto;
+  font-family:var(--font-text);color:var(--color-text-primary)
+}
+.pp-msg>*{min-width:0;max-width:100%}
+.pp-msg--out{justify-items:end;margin-right:0;margin-left:auto}
+/* people's conversations: React (smiley) and ⋯ both sit beside the bubble, so the column leaves 80px */
+.pp-msg--reacts{max-width:min(560px,calc(100% - var(--space-16) - var(--space-4)))}
+
+/* sender name: groups only, on the first message of a run */
+.pp-msg__name{display:flex;align-items:center;gap:var(--space-2);margin:0;color:var(--color-text-secondary)}
+
+/* the body holds the bubble and, beside its top edge, the actions; the avatar sits outside it on the left */
+.pp-msg__body{position:relative;max-width:100%}
+.pp-msg--avatar{padding-left:var(--pp-msg-lead)}
+.pp-msg__avatar{position:absolute;top:0;right:calc(100% + var(--space-2))}
+
+/* the bubble: incoming raised with a hairline (as PiponThinking), outgoing a muted sage of the same lightness */
+.pp-msg__bubble{
+  display:grid;gap:var(--space-2);padding:var(--space-2) var(--space-3);
+  border-radius:var(--radius-md);background:var(--pp-msg-in-bg);
+  box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-subtle);
+  color:var(--color-text-primary);overflow-wrap:anywhere
+}
+.pp-msg--out .pp-msg__bubble{background:var(--pp-msg-out-bg);box-shadow:none}
+.pp-msg__text{white-space:pre-wrap}
+
+/* runs: consecutive messages from one sender share the sender-side corners */
+.pp-msg--run-first .pp-msg__bubble{border-bottom-left-radius:var(--radius-xs)}
+.pp-msg--run-mid .pp-msg__bubble{border-top-left-radius:var(--radius-xs);border-bottom-left-radius:var(--radius-xs)}
+.pp-msg--run-last .pp-msg__bubble{border-top-left-radius:var(--radius-xs)}
+.pp-msg--out.pp-msg--run-first .pp-msg__bubble{border-bottom-left-radius:var(--radius-md);border-bottom-right-radius:var(--radius-xs)}
+.pp-msg--out.pp-msg--run-mid .pp-msg__bubble{border-radius:var(--radius-md) var(--radius-xs) var(--radius-xs) var(--radius-md)}
+.pp-msg--out.pp-msg--run-last .pp-msg__bubble{border-top-left-radius:var(--radius-md);border-top-right-radius:var(--radius-xs)}
+
+/* meta row under the bubble: time · reactions, on the bubble's edge */
+.pp-msg__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.pp-msg--out .pp-msg__meta{flex-direction:row-reverse}
+.pp-msg__time{color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
+
+/* attachments live inside the bubble, on a tile; long names truncate instead of widening the column */
+.pp-msg__bubble--files{padding:var(--space-1)}
+.pp-msg__files{display:grid;gap:var(--space-1);min-width:0}
+.pp-msg__file{display:flex;align-items:center;gap:var(--space-2);min-width:0;max-width:100%;min-height:var(--size-control-md);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);background:var(--color-surface-sunken);color:var(--color-text-primary);text-decoration:none}
+.pp-msg--out .pp-msg__file{background:color-mix(in srgb,var(--color-surface-raised) 60%,transparent)}
+.pp-msg__file .pp-icon{flex:none;color:var(--color-text-secondary)}
+.pp-msg__file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-msg__file-size{flex:none;margin-left:auto;color:var(--color-text-tertiary)}
+.pp-msg__file--image{padding:0;overflow:hidden;min-height:0}
+.pp-msg__file--image img{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:4/3;object-fit:cover}
+a.pp-msg__file:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+
+/* voice note: play · Waveform (pp-wave--sm, static bars) · duration */
+.pp-msg__voice{display:flex;align-items:center;gap:var(--space-2);padding-left:var(--space-1)}
+.pp-msg__voice .pp-wave{width:120px;flex:none}
+.pp-msg__voice .pp-wave i{opacity:.7}
+.pp-msg__voice.is-playing .pp-wave i{background:var(--color-text-primary);opacity:1}
+.pp-msg__duration{flex:none;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+
+/* the app a message went through: one quiet line in the bubble, under the text */
+.pp-msg__via{display:flex;align-items:center;gap:var(--space-1);color:var(--color-text-secondary)}
+.pp-msg__via .pp-icon{flex:none;width:var(--size-icon-sm);height:var(--size-icon-sm)}
+/* a multi-step answer: the apps that contributed, a footer row of its own */
+.pp-msg__via--footer{margin-top:var(--space-2)}
+/* sources: short labels on a quiet line of their own under the claim, joined by " · " */
+.pp-msg__sources{display:block;color:var(--color-text-secondary)}
+.pp-msg__bubble>.pp-msg__sources{margin-top:calc(2px - var(--space-2))}
+.pp-msg__sources a{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-thickness:var(--stroke-hairline);text-underline-offset:2px}
+.pp-msg__sources a:hover{color:var(--color-text-primary)}
+.pp-msg__sources a:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px;border-radius:2px}
+.pp-msg__sources--inline{display:inline;margin-left:var(--space-2)}
+
+/* actions: beside the bubble's top edge (right of incoming, left of outgoing), outside the text, no layout shift.
+   Shown on hover or keyboard focus; on touch a long press opens the menu (and the reaction bar): add .is-open to the message. */
+.pp-msg__actions{position:absolute;top:0;left:calc(100% + var(--space-1));display:flex;opacity:0;transition:opacity var(--duration-fast) var(--ease-standard)}
+.pp-msg--out .pp-msg__actions{left:auto;right:calc(100% + var(--space-1));flex-direction:row-reverse}
+.pp-msg:hover .pp-msg__actions,.pp-msg:focus-within .pp-msg__actions,.pp-msg.is-open .pp-msg__actions,.pp-msg__actions:has([aria-expanded="true"]){opacity:1}
+.pp-msg__actions .pp-btn{--pp-h:var(--size-control-sm);background:transparent;box-shadow:none}
+.pp-msg__actions .pp-btn:hover,.pp-msg__actions .pp-btn:focus-visible,.pp-msg__actions .pp-btn[aria-expanded="true"]{background:var(--color-list-hover)}
+.pp-msg__actions .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+/* touch: long press opens the actions, so it shouldn't also start text selection; no smiley (the long press opens the reactions) */
+@media (hover:none){
+  .pp-msg__bubble{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .pp-msg__react{display:none}
+  .pp-msg--reacts{max-width:min(560px,calc(100% - var(--space-12)))}
+}
+
+/* mentions read as names; @Pippa (and My Agent) in the assistant colour, since what she answers only you can see */
+.pp-mention{font-weight:600;color:var(--color-text-primary)}
+.pp-mention--assistant{color:var(--color-assistant-fg)}
+
+/* card-carrying message: wider bubble (to 560px) so a card inside reads at full width */
+.pp-msg--card{width:100%;max-width:min(560px,100%)}
+.pp-msg--card .pp-msg__body,.pp-msg--card .pp-msg__bubble{width:100%}
+.pp-msg--card .pp-msg__bubble{padding:var(--space-3)}
+
+/* private: Pippa's answer only you can see. A raised card with the assistant edge, her own name row and the pill up front. */
+.pp-msg--private{width:100%;max-width:min(560px,100%)}
+.pp-msg--private .pp-msg__body{width:100%}
+.pp-msg--private .pp-msg__bubble{
+  padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,var(--color-assistant-bg) 0,var(--color-surface-raised) 72px);
+  box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-assistant-border),var(--shadow-sm)
+}
+.pp-msg__name--assistant{flex-wrap:wrap;color:var(--color-assistant-fg)}
+.pp-msg__pipon{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--color-assistant-solid);color:var(--color-assistant-on-solid)}
+.pp-msg__pipon::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("../../assets/logos/on-pippa-symbol-black.svg") center/contain no-repeat;mask:url("../../assets/logos/on-pippa-symbol-black.svg") center/contain no-repeat}
+.pp-msg__only{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px var(--space-2) 2px 6px;border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-assistant-border) 40%,var(--color-assistant-bg));color:var(--color-assistant-fg)}
+.pp-msg__only .pp-icon{width:14px;height:14px}
+/* your private question: dashed assistant edge, and a via line in the assistant colour */
+.pp-msg--private-ask .pp-msg__bubble{background:var(--color-surface-default);box-shadow:inset 0 0 0 var(--stroke-control) var(--color-assistant-border);outline:var(--stroke-control) dashed var(--color-assistant-solid);outline-offset:calc(-1 * var(--stroke-control))}
+.pp-msg__via--private{color:var(--color-assistant-fg)}
+
+/* phones: private and card messages take the full width */
+@media (max-width:600px){
+  .pp-msg--card,.pp-msg--private{max-width:100%}
+  .pp-msg__voice .pp-wave{width:96px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pp-msg__actions{transition:none}
+}

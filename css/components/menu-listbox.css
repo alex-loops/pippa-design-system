@@ -30,3 +30,20 @@
 .pp-listbox-btn .pp-listbox-btn__value.is-placeholder{color:var(--color-text-tertiary)}
 .pp-listbox-btn[aria-expanded="true"] .pp-select__chev{transform:rotate(180deg)}
 .pp-listbox-btn .pp-select__chev{position:static;transition:transform .2s cubic-bezier(.2,0,0,1)}
+
+/* ---------- Dec 2026 ---------- */
+/* respect the trigger: a menu is never narrower than the control that opened it (the wrapper is the trigger's width) */
+.pp-popover{min-width:max(220px,100%)}
+/* compact menu for sm triggers (36px rows, 14px text) */
+.pp-popover--sm{min-width:max(180px,100%);padding:var(--space-1)}
+.pp-popover--sm .pp-mitem{min-height:var(--size-control-sm);gap:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-sm);font-size:14px}
+/* open upward when there is no room below. Static markup: pp-menu--up (or data-placement="top" / "top-end").
+   js/core.js does not position menus; the app (or reference/react) measures and sets data-placement, see Menu README. */
+.pp-menu--up,.pp-popover[data-placement^="top"]{top:auto;bottom:calc(100% + 6px);transform-origin:bottom left;animation-name:pp-pop-up}
+.pp-menu--up.pp-popover--end,.pp-popover[data-placement="top-end"]{left:auto;right:0;transform-origin:bottom right}
+.pp-popover[data-placement="bottom-end"]{left:auto;right:0;transform-origin:top right}
+@keyframes pp-pop-up{from{opacity:0;transform:scale(.97) translateY(4px)}}
+/* Listbox fix: the chevron sat 1px from the border (the select control drops its right padding for the native chevron) */
+.pp-listbox-btn.pp-control--select{padding-right:var(--space-4)}
+.pp-control--sm.pp-listbox-btn.pp-control--select{padding-right:var(--space-3)}
+@media (prefers-reduced-motion: reduce){.pp-popover{animation:none}.pp-listbox-btn .pp-select__chev{transition:none}}

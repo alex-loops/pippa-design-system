@@ -119,6 +119,26 @@
   --shadow-glass-expressive: 0 12px 40px rgba(47, 46, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
   --shadow-lg: 0 16px 48px rgba(47, 46, 35, 0.14);
   --shadow-soft: 0 4px 12px rgba(54, 60, 41, 0.08);
+  /* Dec 2026: list states, assistant (Pippa, private), validated (done, checked), search highlight, tints */
+  --color-list-hover: rgba(80, 72, 52, 0.05);
+  --color-list-selected: rgba(80, 72, 52, 0.09);
+  --color-assistant-bg: var(--palette-green-50);
+  --color-assistant-fg: var(--palette-green-700);
+  --color-assistant-solid: var(--palette-green-500);
+  --color-assistant-on-solid: var(--palette-neutral-0);
+  --color-assistant-border: var(--palette-green-300);
+  --color-validated-bg: var(--palette-green-100);
+  --color-validated-fg: var(--palette-green-800);
+  --color-validated-solid: var(--palette-green-500);
+  --color-highlight: var(--palette-amber-100);
+  --color-highlight-current: var(--palette-amber-300);
+  --color-tint-1: #EDE2D8;
+  --color-tint-2: #F2D9DF;
+  --color-tint-3: #EEE8F7;
+  --color-tint-4: #F4E9CD;
+  --color-tint-5: #DCE9DF;
+  --color-tint-6: #DFE9F2;
+  --color-tint-ink: #342F2A;
 }
 [data-theme="dark"] {
   --color-bg-canvas: #121210;
@@ -188,6 +208,26 @@
   --shadow-glass-expressive: 0 12px 40px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.60);
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.40);
+  /* Dec 2026 */
+  --color-list-hover: rgba(255, 255, 255, 0.06);
+  --color-list-selected: rgba(255, 255, 255, 0.10);
+  --color-assistant-bg: rgba(179, 194, 159, 0.14);
+  --color-assistant-fg: var(--palette-green-200);
+  --color-assistant-solid: var(--palette-green-300);
+  --color-assistant-on-solid: var(--palette-neutral-900);
+  --color-assistant-border: var(--palette-green-600);
+  --color-validated-bg: var(--palette-green-800);
+  --color-validated-fg: var(--palette-green-100);
+  --color-validated-solid: var(--palette-green-300);
+  --color-highlight: rgba(226, 180, 110, 0.30);
+  --color-highlight-current: rgba(226, 180, 110, 0.60);
+  --color-tint-1: #4A4038;
+  --color-tint-2: #4D3A40;
+  --color-tint-3: #433D4F;
+  --color-tint-4: #4A4231;
+  --color-tint-5: #36443A;
+  --color-tint-6: #364350;
+  --color-tint-ink: #F4F2EC;
 }
 :root {
   --space-0: 0px;
@@ -249,6 +289,15 @@
   --gradient-bloom-pink: radial-gradient(closest-side, rgba(255, 219, 220, 0.95), rgba(255, 219, 220, 0));
   --gradient-bloom-cream: radial-gradient(closest-side, rgba(255, 245, 223, 0.95), rgba(255, 245, 223, 0));
   --gradient-bloom-mint: radial-gradient(closest-side, rgba(200, 230, 205, 0.85), rgba(200, 230, 205, 0));
+  --gradient-iridescent: conic-gradient(from 0deg, #B6C6AD, #C3C7AC 14%, #F1C5B5 30%, #E4ADD2 40%, #C2B9E1 52%, #ABDBB8 68%, #F2EDD1 84%, #B6C6AD);
+  --gradient-orb-rim: conic-gradient(from 0deg, transparent 0 55%, var(--palette-green-300) 75%, var(--palette-green-600) 100%);
+  /* Motion (Dec 2026): v1 timings, now tokens */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-display: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -258,6 +307,8 @@
 .t-display-xl { font-family: var(--font-display); font-size: 64px; line-height: 64px; font-weight: 300; letter-spacing: -0.02em; }
 .t-display-lg { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 300; letter-spacing: -0.02em; }
 .t-display-statement { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 300; letter-spacing: 0.14em; }
+.t-display-md { font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: -0.01em; }
+.t-display-sm { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; }
 .t-headline { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 400; letter-spacing: -0.015em; }
 .t-title-lg { font-family: var(--font-text); font-size: 28px; line-height: 34px; font-weight: 400; letter-spacing: -0.01em; }
 .t-title-md { font-family: var(--font-text); font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; }

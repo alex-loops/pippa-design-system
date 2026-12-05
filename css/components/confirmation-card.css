@@ -1,0 +1,69 @@
+/* confirmation-card · added Dec 2026 (see docs/audit-2026-12-05.md).
+   The finished result: a booking, a wrapped plan or a sent draft.
+   Markup:
+     .pp-confirm(--plan|--sent)(.is-cancelled|.is-moved) > .pp-confirm__check + .pp-confirm__main
+       > .pp-confirm__over + .pp-confirm__value + .pp-confirm__title (+ .pp-confirm__was) + .pp-confirm__via
+         (+ ol.pp-confirm__receipt > li > .pp-confirm__tick + .pp-confirm__part + .pp-confirm__amount)
+         + .pp-confirm__actions
+   From PR #19 rk-booked + rk-viapippa, PR #17 gap-bundle (PlanWrap) and PR #18 rm-mvpw__sent. Tokens only. */
+
+.pp-confirm{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);align-items:start;max-width:440px;box-sizing:border-box;
+  padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--color-surface-raised);
+  box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--color-validated-solid) 55%,transparent);
+  animation:pp-confirm-in var(--duration-slow) var(--ease-spring) .08s both}
+.pp-confirm p{margin:0}
+
+/* the check disc: validated, pops in */
+.pp-confirm__check{width:28px;height:28px;border-radius:var(--radius-full);display:grid;place-items:center;
+  background:var(--color-validated-solid);color:var(--color-text-inverse);animation:pp-confirm-pop .45s var(--ease-pop) .12s both}
+.pp-confirm__check .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+
+.pp-confirm__main{display:grid;gap:2px;min-width:0}
+.pp-confirm__over{color:var(--color-text-tertiary);text-transform:uppercase}
+.pp-confirm__value{color:var(--color-text-primary);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.pp-confirm__title{color:var(--color-text-secondary)}
+/* provenance: who did it, in Pippa's colour */
+.pp-confirm__via{display:inline-flex;align-items:center;gap:var(--space-1);margin-top:var(--space-1)!important;color:var(--color-assistant-fg)}
+.pp-confirm__pipon{flex:none;width:14px;height:14px;display:grid;place-items:center}
+.pp-confirm__pipon svg{display:block;width:14px;height:14px;overflow:visible}
+.pp-confirm__pipon path{fill:none;stroke:currentColor;stroke-width:28;stroke-linecap:round;stroke-linejoin:round}
+
+/* receipt: what the plan wrapped, one row per part (tick · part · value) */
+.pp-confirm__receipt{list-style:none;margin:var(--space-2) 0 0;padding:0;display:grid}
+.pp-confirm__receipt li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:var(--space-2);padding:var(--space-2) 0;
+  border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-confirm__tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:var(--radius-full);background:var(--color-validated-bg);color:var(--color-validated-fg)}
+.pp-confirm__tick .pp-icon{width:12px;height:12px}
+.pp-confirm__part{min-width:0;color:var(--color-text-tertiary);text-transform:uppercase}
+.pp-confirm__amount{color:var(--color-text-primary);text-align:right;font-variant-numeric:tabular-nums}
+
+/* actions: quiet text buttons; the first one can be primary on the plan receipt */
+.pp-confirm__actions{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0 calc(-1 * var(--space-3))}
+.pp-confirm__actions .pp-btn--ghost{color:var(--color-text-secondary)}
+.pp-confirm__actions .pp-btn--ghost:hover{color:var(--color-text-primary)}
+.pp-confirm--plan .pp-confirm__actions{margin-left:0}
+
+/* sent draft: the words that went, quoted in secondary text */
+.pp-confirm__quote{margin-top:var(--space-1)!important;color:var(--color-text-secondary);text-wrap:pretty}
+
+/* moved (proposal): the new time in ink, the old one struck through */
+.pp-confirm__was{color:var(--color-text-tertiary);text-decoration:line-through}
+.pp-confirm__changed{display:inline-flex;align-items:center;height:18px;padding:0 var(--space-2);margin-left:var(--space-2);border-radius:var(--radius-full);vertical-align:2px;
+  background:var(--color-text-primary);color:var(--color-text-inverse);font:500 11px/14px var(--font-text);letter-spacing:.02em;text-transform:none}
+/* cancelled (proposal): neutral, the value struck through, no Pippa colour */
+.pp-confirm.is-cancelled{box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-default)}
+.pp-confirm.is-cancelled .pp-confirm__check{background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.pp-confirm.is-cancelled .pp-confirm__value{color:var(--color-text-tertiary);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* phones: full width, 44px targets on the text buttons */
+@media (max-width:600px){
+  .pp-confirm{max-width:none}
+  .pp-confirm__actions .pp-btn{position:relative}
+  .pp-confirm__actions .pp-btn::after{content:"";position:absolute;inset:-4px 0}
+}
+
+@keyframes pp-confirm-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes pp-confirm-pop{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){
+  .pp-confirm,.pp-confirm__check{animation:none!important}
+}

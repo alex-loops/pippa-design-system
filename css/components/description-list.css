@@ -1,0 +1,47 @@
+/* description-list · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only. */
+/* DescriptionList: label / value / [action] rows, e.g. Settings › Agent details and Technical details (reskin gap-kv).
+   <dl> → row (dt label · dd value · dd action). A row can switch to an inline edit (field + Cancel / Save) in place of its value.
+   Wide: three columns (label 180px · value · action 88px), hairlines between rows. Phones: the label on its own line, value and action under it. */
+.pp-dl{--pp-dl-label:180px;--pp-dl-act:88px;display:grid;margin:0;min-width:0}
+/* card: the flat outlined card Settings puts it in */
+.pp-dl--card{padding:var(--space-1) var(--space-5);border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-surface-raised)}
+.pp-dl__row{display:grid;grid-template-columns:var(--pp-dl-label) minmax(0,1fr) var(--pp-dl-act);align-items:center;column-gap:var(--space-6);min-height:var(--size-control-lg);padding:var(--space-2) 0}
+.pp-dl__row+.pp-dl__row{border-top:var(--stroke-hairline) solid var(--color-border-subtle)}
+/* no action column anywhere in the list */
+.pp-dl--no-actions .pp-dl__row{grid-template-columns:var(--pp-dl-label) minmax(0,1fr)}
+.pp-dl__label,.pp-dl__value,.pp-dl__action{margin:0;min-width:0}
+.pp-dl__label{color:var(--color-text-secondary)}
+.pp-dl__value{display:flex;align-items:center;gap:var(--space-2);color:var(--color-text-primary);overflow-wrap:anywhere}
+/* identifiers and keys: mono, breaking anywhere so a long key never pushes the action off */
+.pp-dl__mono{min-width:0;word-break:break-all;font-family:var(--font-mono);font-size:12px;line-height:16px}
+.pp-dl__value--empty{color:var(--color-text-tertiary)}
+.pp-dl__action{display:flex;justify-content:flex-end}
+.pp-dl__action .pp-btn--sm{color:var(--color-text-secondary)}
+.pp-dl__action .pp-btn--sm:hover{background:var(--color-list-hover);color:var(--color-text-primary)}
+/* inline edit: the field takes the value's place, Cancel and Save beside it; the action cell empties */
+.pp-dl__row.is-editing{align-items:start}
+.pp-dl__row.is-editing .pp-dl__label{padding-top:var(--space-2)}
+.pp-dl__edit{display:flex;align-items:flex-start;gap:var(--space-3);flex:1;min-width:0}
+.pp-dl__edit>.pp-field{flex:1;min-width:0;max-width:360px}
+.pp-dl__edit>.pp-btn-group{flex:none}
+
+/* stacked: the phone layout at any width (narrow sheets and side panels) */
+.pp-dl--stacked .pp-dl__row{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--space-1);padding:var(--space-3) 0}
+.pp-dl--stacked .pp-dl__label{grid-column:1 / -1}
+.pp-dl--stacked .pp-dl__row.is-editing .pp-dl__label{padding-top:0}
+.pp-dl--stacked .pp-dl__action:empty{display:none}
+.pp-dl--stacked .pp-dl__row.is-editing .pp-dl__value{grid-column:1 / -1}
+.pp-dl--stacked .pp-dl__edit{flex-wrap:wrap}
+.pp-dl--stacked .pp-dl__edit>.pp-field{flex-basis:100%;max-width:none}
+.pp-dl--stacked .pp-dl__edit>.pp-btn-group{margin-left:auto}
+@media (max-width: 600px){
+  .pp-dl--card{padding:var(--space-1) var(--space-4)}
+  .pp-dl__row,.pp-dl--no-actions .pp-dl__row{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--space-1);padding:var(--space-3) 0}
+  .pp-dl__label{grid-column:1 / -1}
+  .pp-dl__row.is-editing .pp-dl__label{padding-top:0}
+  .pp-dl__action:empty{display:none}
+  .pp-dl__row.is-editing .pp-dl__value{grid-column:1 / -1}
+  .pp-dl__edit{flex-wrap:wrap}
+  .pp-dl__edit>.pp-field{flex-basis:100%;max-width:none}
+  .pp-dl__edit>.pp-btn-group{margin-left:auto}
+}

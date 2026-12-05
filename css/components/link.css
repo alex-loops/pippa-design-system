@@ -1,0 +1,33 @@
+/* link · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only. */
+/* Link: inline text link (always underlined), standalone link (underlined on hover), external indicator, BackLink, on-dark.
+   From the reskin's rk-link and the spaces/Whisper wx-link and wx-back. A <button> styled as a link keeps the look. */
+.pp-link{color:var(--color-text-link);text-decoration:underline;text-decoration-thickness:var(--stroke-hairline);text-underline-offset:2px;border-radius:var(--radius-xs);cursor:pointer;transition:color var(--duration-fast) var(--ease-standard)}
+.pp-link:hover,.pp-link.is-hover{text-decoration-thickness:var(--stroke-focus)}
+.pp-link:focus-visible,.pp-link.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+button.pp-link,button.pp-backlink{padding:0;border:0;background:none;font:inherit;text-align:inherit}
+/* external: a small arrow after the text, plus "(opens in a new tab)" for screen readers (pp-vh) */
+.pp-link__ext{display:inline-block;width:0.85em;height:0.85em;margin-left:2px;vertical-align:-0.05em;flex:none}
+
+/* standalone: on a line of its own (Open Weekend crew, Memory settings), 32px tall with a 44px target */
+.pp-link--standalone{position:relative;display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--space-8);font-weight:500;text-decoration:none;text-underline-offset:3px}
+.pp-link--standalone::after{content:"";position:absolute;inset:calc((var(--size-target-min) - var(--space-8)) / -2) 0}
+.pp-link--standalone:hover,.pp-link--standalone.is-hover{text-decoration:underline;text-decoration-thickness:var(--stroke-hairline)}
+.pp-link--standalone>.pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm);flex:none}
+
+/* BackLink: arrow-left + label, quiet until hovered */
+.pp-backlink{position:relative;display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--space-8);padding:0 var(--space-2);margin-left:calc(var(--space-2) * -1);border-radius:var(--radius-sm);color:var(--color-text-secondary);font-family:var(--font-text);font-size:13px;line-height:16px;font-weight:500;text-decoration:none;cursor:pointer;transition:color var(--duration-fast) var(--ease-standard)}
+.pp-backlink::after{content:"";position:absolute;inset:calc((var(--size-target-min) - var(--space-8)) / -2) 0}
+.pp-backlink>.pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm);flex:none}
+.pp-backlink:hover,.pp-backlink.is-hover{color:var(--color-text-primary)}
+.pp-backlink:hover .pp-backlink__text,.pp-backlink.is-hover .pp-backlink__text{text-decoration:underline;text-underline-offset:3px}
+.pp-backlink:focus-visible,.pp-backlink.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:0}
+
+/* on-dark: over imagery or a dark plate that doesn't switch theme (glass, the welcome wash) */
+.pp-link--on-dark,.pp-backlink--on-dark{color:var(--color-text-on-glass)}
+.pp-backlink--on-dark{opacity:.85}
+.pp-backlink--on-dark:hover{color:var(--color-text-on-glass);opacity:1}
+.pp-link--on-dark:focus-visible,.pp-backlink--on-dark:focus-visible{outline-color:var(--color-text-on-glass)}
+
+@media (prefers-reduced-motion: reduce){
+  .pp-link,.pp-backlink{transition:none}
+}

@@ -1,0 +1,37 @@
+/* copy-button · added Dec 2026 (see docs/audit-2026-12-05.md). */
+/* Pippa Design System v2 · CopyButton. Values come from tokens.css custom properties only (no raw hex, no palette-* in components).
+   A ghost IconButton or Button that copies a value. Copying swaps the copy icon for a check (and "Copy" for "Copied"), in the
+   validated colour, says "<what> copied" in a polite live region, and reverts after 2s. Also: the copyable TextField (a
+   read-only field with the CopyButton inside its right edge) and the content actions group (Copy · Save as PDF · Share).
+   From the reskin's Contacts, Profile and Settings (CopyField, CopyButton) and PR #17's plan tools. */
+.pp-copy__idle,.pp-copy__done{display:inline-flex;align-items:center;gap:inherit}
+.pp-copy .pp-copy__done,.pp-copy.is-copied .pp-copy__idle{display:none}
+.pp-copy.is-copied .pp-copy__done{display:inline-flex}
+.pp-btn--ghost.pp-copy{color:var(--color-text-secondary)}
+.pp-btn--ghost.pp-copy:hover:not(:disabled){color:var(--color-text-primary)}
+.pp-btn.pp-copy.is-copied,.pp-btn.pp-copy.is-copied:hover:not(:disabled){color:var(--color-validated-fg)}
+.pp-copy.is-copied .pp-copy__done .pp-icon{animation:pp-copy-pop var(--duration-slow) var(--ease-pop) both}
+@keyframes pp-copy-pop{from{transform:scale(.6);opacity:0}}
+/* the "Copied" tooltip shown above an icon-only CopyButton */
+.pp-tipwrap>.pp-tooltip.pp-copy__tip{animation:pp-fade var(--duration-fast) var(--ease-standard)}
+
+/* Copyable TextField: the CopyButton sits inside the read-only control, at its right edge */
+.pp-control.pp-copyfield{padding-right:var(--space-1)}
+.pp-copyfield input{text-overflow:ellipsis}
+.pp-copyfield .pp-tipwrap,.pp-copyfield>.pp-btn{flex:none}
+.pp-copyfield .pp-btn{border-radius:var(--radius-xs)}
+.pp-control.is-readonly.pp-copyfield{border-color:var(--color-border-default)}
+.pp-control.is-readonly.pp-copyfield:hover{border-color:var(--color-border-strong)}
+.pp-copyfield--mono input{font-family:var(--font-mono);font-size:13px}
+
+/* Content actions: quiet ghost IconButtons, each with a Tooltip */
+.pp-content-actions{display:inline-flex;align-items:center;gap:2px}
+.pp-content-actions .pp-btn{color:var(--color-text-tertiary)}
+.pp-content-actions .pp-btn:hover:not(:disabled),.pp-content-actions .pp-btn:focus-visible{color:var(--color-text-primary)}
+.pp-content-actions .pp-btn.pp-copy.is-copied{color:var(--color-validated-fg)}
+
+/* Touch: small (36px) buttons get a 44px target */
+@media (pointer:coarse){
+  :is(.pp-copyfield,.pp-content-actions) .pp-btn--sm::after,.pp-btn--sm.pp-copy::after{content:"";position:absolute;inset:calc((var(--size-target-min) - var(--size-control-sm)) / -2)}
+}
+@media (prefers-reduced-motion:reduce){.pp-copy.is-copied .pp-copy__done .pp-icon,.pp-tipwrap>.pp-tooltip.pp-copy__tip{animation:none}}

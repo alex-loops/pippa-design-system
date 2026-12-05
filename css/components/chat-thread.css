@@ -1,0 +1,56 @@
+/* chat-thread · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* ChatThread parts: the thread column and its rhythm, date separator, system event, unread divider, "jump to latest" and the folded message.
+   From the app reskin's rk-thread, gap-date, gap-system, rk-latest (main) and PR #17's gap-trip__fold (plan-v3 styling). */
+
+/* the thread: a column of messages. Rhythm: 16px when the sender changes, 4px inside a run (8px after a shown time or a 5+ minute pause),
+   24px around date separators, system events and the unread divider. */
+.pp-thread-wrap{position:relative;min-height:0}
+.pp-thread{display:flex;flex-direction:column;align-items:stretch;padding:var(--space-4);overflow-y:auto;overscroll-behavior:contain;font-family:var(--font-text)}
+.pp-thread>*{margin-top:0;margin-bottom:0}
+.pp-thread>*+*{margin-top:var(--space-4)}
+.pp-thread>.pp-msg--run-mid,.pp-thread>.pp-msg--run-last{margin-top:var(--space-1)}
+.pp-thread>.pp-msg.is-after-pause{margin-top:var(--space-2)}
+.pp-thread>:is(.pp-thread-date,.pp-thread-system,.pp-thread-unread),.pp-thread>:is(.pp-thread-date,.pp-thread-system,.pp-thread-unread)+*{margin-top:var(--space-6)}
+.pp-thread>.pp-thread-system+.pp-thread-system{margin-top:var(--space-2)}
+.pp-thread>:first-child{margin-top:0}
+
+/* date separator: label between two hairlines */
+.pp-thread-date{display:flex;align-items:center;gap:var(--space-3);align-self:stretch;color:var(--color-text-tertiary);text-align:center}
+.pp-thread-date::before,.pp-thread-date::after{content:"";flex:1;height:var(--stroke-hairline);background:var(--color-border-subtle)}
+
+/* unread divider: same shape, stronger, so the line reads before the label */
+.pp-thread-unread{display:flex;align-items:center;gap:var(--space-3);align-self:stretch;color:var(--color-text-primary)}
+.pp-thread-unread::before,.pp-thread-unread::after{content:"";flex:1;height:var(--stroke-hairline);background:var(--color-border-strong)}
+
+/* system event: a quiet centred line in a hairline pill ("Maya added Sam", "Chat history cleared") */
+.pp-thread-system{align-self:center;max-width:min(60ch,100%);padding:var(--space-1) var(--space-3);border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-md);color:var(--color-text-tertiary);text-align:center}
+.pp-thread-system .pp-mention{font-weight:500;color:var(--color-text-secondary)}
+
+/* jump to latest: a tonal IconButton centred over the bottom of the thread, only while scrolled up */
+.pp-thread-latest{position:absolute;left:50%;bottom:var(--space-3);z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-1);transform:translateX(-50%);animation:pp-thread-rise var(--duration-base) var(--ease-spring)}
+.pp-thread-latest>.pp-btn{box-shadow:var(--shadow-sm)}
+.pp-thread-latest[hidden]{display:none}
+/* with new messages: the count rides on the button */
+.pp-thread-latest__count{position:absolute;top:calc(-1 * var(--space-1));right:calc(-1 * var(--space-1));min-width:var(--space-5);height:var(--space-5);padding:0 6px;border-radius:var(--radius-full);background:var(--color-action-primary);color:var(--color-action-on-primary);font-size:11px;line-height:var(--space-5);font-weight:600;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+@keyframes pp-thread-rise{from{opacity:0;transform:translate(-50%,var(--space-2))}to{opacity:1;transform:translate(-50%,0)}}
+
+/* folded message: an earlier result folded to one row once a newer one is ready ("Previous plan · From Cluj-Napoca").
+   A thin raised row like a closed pass, not a bubble; aria-expanded opens the panel under it. */
+.pp-thread-fold{display:grid;gap:var(--space-2);width:100%;max-width:560px}
+.pp-thread-fold__btn{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);width:100%;min-height:var(--space-12);padding:0 var(--space-4) 0 var(--space-5);border:0;border-radius:var(--radius-md);background:color-mix(in srgb,var(--color-surface-raised) 60%,transparent);box-shadow:inset 0 0 0 var(--stroke-hairline) var(--color-border-subtle);color:var(--color-text-secondary);font:inherit;text-align:left;cursor:pointer;transition:background-color var(--duration-slow) var(--ease-standard)}
+.pp-thread-fold__btn:hover{background:var(--color-surface-raised);color:var(--color-text-primary)}
+.pp-thread-fold__btn:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-thread-fold__label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-thread-fold__btn .pp-icon{flex:none;transition:transform var(--duration-base) var(--ease-standard)}
+.pp-thread-fold__btn[aria-expanded="true"] .pp-icon{transform:rotate(180deg)}
+.pp-thread-fold__panel[hidden]{display:none}
+
+@media (max-width:600px){
+  .pp-thread{padding:var(--space-3)}
+  .pp-thread-fold{max-width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pp-thread-latest{animation:none}
+  .pp-thread-fold__btn,.pp-thread-fold__btn .pp-icon{transition:none}
+}

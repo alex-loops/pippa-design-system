@@ -29,14 +29,49 @@
   .pp-topbar--desktop .pp-topbar__menu{display:inline-flex}
   .pp-topbar--desktop .pp-topbar__row{padding:var(--space-2) var(--space-4);justify-content:space-between}
 }
-/* TopBar large: title and actions share the first row (no empty bar above the title) */
-.pp-topbar--large{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
-.pp-topbar--large .pp-topbar__row{grid-column:2;grid-row:1;min-height:0;padding:var(--space-3) var(--space-3) 0 0}
+/* TopBar large: title and actions share the first row (no empty bar above the title).
+   Dec 2026 fix: the row's children join the bar's grid, so a back button stays top-left (it used to land with the actions on the right)
+   and pushes the large title to a second row. An empty lead (spacer) is dropped. */
+.pp-topbar--large{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start}
+.pp-topbar--large .pp-topbar__row{display:contents}
 .pp-topbar--large .pp-topbar__title{display:none}
-.pp-topbar--large .pp-topbar__large{grid-column:1;grid-row:1;min-width:0;padding:var(--space-4) var(--space-2) var(--space-4) var(--space-5)}
+.pp-topbar--large .pp-topbar__lead{grid-column:1;grid-row:1;padding:var(--space-3) 0 0 var(--space-2)}
+.pp-topbar--large .pp-topbar__lead:not(:has(button,a)){display:none}
+.pp-topbar--large .pp-topbar__actions{grid-column:3;grid-row:1;padding:var(--space-3) var(--space-3) 0 0}
+.pp-topbar--large .pp-topbar__large{grid-column:1/3;grid-row:1;min-width:0;padding:var(--space-4) var(--space-2) var(--space-4) var(--space-5)}
+.pp-topbar--large:has(.pp-topbar__lead :is(button,a)) .pp-topbar__large{grid-column:1/-1;grid-row:2;padding-top:var(--space-1)}
 
 /* icon buttons in the bar draw lg icons (Icon sizes: top bar = lg); the 44px button is unchanged */
 .pp-topbar .pp-btn--icon.pp-btn--md .pp-icon{width:var(--size-icon-lg);height:var(--size-icon-lg)}
 
 /* start-aligned title: title and subtitle sit next to the lead (back button or avatar) instead of centred */
 .pp-topbar--start .pp-topbar__title{text-align:left}
+
+/* ---------- Dec 2026 ---------- */
+/* height fix: 44px buttons + 8px padding made the bar 60px; the spec is 56 (6px padding around the 44px controls) */
+.pp-topbar__row{padding-block:calc((56px - var(--size-control-md)) / 2)}
+.pp-topbar--desktop .pp-topbar__row{padding-block:var(--space-2)}
+.pp-topbar--floating .pp-topbar__row{padding-block:6px}
+/* rich subtitle: the line under the title can hold a button (presence) or a quiet line with an icon (sharing level, encryption).
+   Replaces <small>; 20px tall so the bar stays 56. */
+.pp-topbar__sub{display:flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:0;font-size:12px;line-height:16px;font-weight:400;letter-spacing:0;color:var(--color-text-tertiary)}
+.pp-topbar--start .pp-topbar__sub{justify-content:flex-start}
+.pp-topbar__meta{display:inline-flex;align-items:center;gap:var(--space-1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-topbar__meta>.pp-icon{flex:none;width:14px;height:14px}
+/* presence: faces + "4 people and the Room Agent"; opens the members list (PR #18 rm-presence) */
+.pp-topbar__presence{position:relative;display:inline-flex;align-items:center;gap:var(--space-2);height:var(--space-5);min-width:0;margin-left:-2px;padding:0 var(--space-2) 0 2px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-text-secondary);font:inherit;cursor:pointer;transition:background-color var(--duration-base) var(--ease-standard),color var(--duration-base) var(--ease-standard)}
+.pp-topbar__presence:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
+.pp-topbar__presence:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:1px}
+.pp-topbar__presence>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (pointer: coarse){.pp-topbar__presence::after{content:"";position:absolute;inset:calc((var(--space-5) - var(--size-target-min)) / 2) 0}}
+.pp-topbar__faces{display:inline-flex;align-items:center;flex:none}
+.pp-topbar__faces>*{width:var(--space-5);height:var(--space-5);font-size:8px;box-shadow:0 0 0 1.5px var(--color-surface-default)}
+.pp-topbar__faces>*+*{margin-left:-5px}
+/* the Room Agent's mark among the faces: dashed rounded square (dashed means an agent) */
+.pp-topbar__agent{display:inline-grid;place-items:center;margin-left:3px!important;border-radius:6px;border:var(--stroke-hairline) dashed var(--color-border-strong);background:var(--color-surface-default);color:var(--color-text-secondary);box-shadow:none}
+.pp-topbar__agent .pp-icon{width:12px;height:12px}
+/* actions with tooltips and menus: tooltips open below the bar, the last one is kept inside the edge; menus align to the end */
+.pp-topbar__actions .pp-tipwrap,.pp-topbar__actions .pp-menuwrap{display:inline-flex}
+.pp-topbar .pp-tooltip{bottom:auto;top:calc(100% + var(--space-2))}
+.pp-topbar__actions>:last-child .pp-tooltip{left:auto;right:0;transform:none}
+.pp-topbar__actions .pp-popover{left:auto;right:0;transform-origin:top right}

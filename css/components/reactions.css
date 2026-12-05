@@ -1,0 +1,64 @@
+/* reactions · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* Reactions: chips under a bubble (emoji + count, yours pressed), the add-reaction button, and the quick bar of 6 emoji over the bubble.
+   From the app reskin main ("reactions under the bubble", gap-react). The chips replace the old badges and the restyled filter Chip.
+   Markup: .pp-reactions[role=group] > button.pp-reaction[aria-pressed] (> .pp-reaction__emoji + .pp-reaction__count) … + button.pp-reaction-add
+           .pp-reactbar[role=toolbar] > button.pp-reactbar__btn[aria-pressed] × 6 + .pp-btn--icon (More reactions) */
+
+.pp-reactions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);min-width:0}
+
+/* a reaction chip: 24px (32px on phones), sunken fill, no check mark */
+.pp-reaction{
+  position:relative;display:inline-flex;align-items:center;gap:var(--space-1);height:var(--space-6);padding:0 var(--space-2);
+  border:var(--stroke-hairline) solid transparent;border-radius:var(--radius-full);
+  background:var(--color-surface-sunken);color:var(--color-text-secondary);
+  font-family:var(--font-text);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;
+  transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)
+}
+.pp-reaction__emoji{font-size:14px;line-height:1}
+.pp-reaction:hover{background:var(--color-list-selected)}
+.pp-reaction:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+/* yours: the selected fill with a strong hairline, primary text */
+.pp-reaction[aria-pressed="true"]{background:var(--color-list-selected);border-color:var(--color-border-strong);color:var(--color-text-primary);font-weight:500}
+/* read-only (Pippa chats, or someone else's view): no button behaviour */
+span.pp-reaction{cursor:default}
+span.pp-reaction:hover{background:var(--color-surface-sunken)}
+
+/* add a reaction: same size, an outline smiley; quiet until the message is hovered or focused */
+.pp-reaction-add{position:relative;display:inline-grid;place-items:center;width:var(--space-8);height:var(--space-6);padding:0;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-full);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard)}
+.pp-reaction-add .pp-icon{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.pp-reaction-add:hover,.pp-reaction-add[aria-expanded="true"]{background:var(--color-list-hover);color:var(--color-text-primary)}
+.pp-reaction-add:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+
+/* quick bar: one row of six 36px emoji and +, 4px inset, in the emoji picker's panel material.
+   Sits over the bubble (.pp-reactbar--above) or under it when there's no room (--below); position it from the message body. */
+.pp-reactbar{
+  display:inline-flex;align-items:center;gap:var(--space-1);width:max-content;padding:var(--space-1);
+  border-radius:var(--radius-md);background:var(--color-surface-raised);
+  border:var(--stroke-hairline) solid var(--color-border-subtle);box-shadow:var(--shadow-md);
+  animation:pp-reactbar-in var(--duration-base) var(--ease-spring)
+}
+.pp-reactbar--above{position:absolute;left:0;bottom:calc(100% + var(--space-2));z-index:var(--z-dropdown)}
+.pp-reactbar--below{position:absolute;left:0;top:calc(100% + var(--space-2));z-index:var(--z-dropdown)}
+.pp-msg--out .pp-reactbar--above,.pp-msg--out .pp-reactbar--below{left:auto;right:0}
+.pp-reactbar__btn{display:grid;place-items:center;width:var(--size-control-sm);height:var(--size-control-sm);padding:0;border:0;border-radius:var(--radius-xs);background:none;font-size:20px;line-height:1;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),transform var(--duration-fast) var(--ease-pop)}
+.pp-reactbar__btn:hover{background:var(--color-list-hover);transform:scale(1.12)}
+.pp-reactbar__btn:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
+.pp-reactbar__btn[aria-pressed="true"]{background:var(--color-list-selected)}
+.pp-reactbar>.pp-btn{--pp-h:var(--size-control-sm)}
+@keyframes pp-reactbar-in{from{opacity:0;transform:translateY(var(--space-1)) scale(.96)}to{opacity:1;transform:none}}
+
+/* phones: 32px chips with a 44px tap area; the quick bar gets 44px emoji */
+@media (hover:none),(max-width:600px){
+  .pp-reaction{height:var(--space-8);padding:0 var(--space-3);font-size:13px}
+  .pp-reaction::after{content:"";position:absolute;inset:calc((var(--space-8) - var(--size-target-min)) / 2) -2px}
+  .pp-reaction-add{height:var(--space-8);width:var(--space-10)}
+  .pp-reaction-add::after{content:"";position:absolute;inset:calc((var(--space-8) - var(--size-target-min)) / 2) -2px}
+  .pp-reactbar__btn{width:var(--size-target-min);height:var(--size-target-min);font-size:22px}
+  .pp-reactbar>.pp-btn{--pp-h:var(--size-target-min)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pp-reactbar{animation:none}
+  .pp-reaction,.pp-reaction-add,.pp-reactbar__btn{transition:none}
+  .pp-reactbar__btn:hover{transform:none}
+}

@@ -1,0 +1,84 @@
+/* list-row · added Dec 2026 (see docs/audit-2026-12-05.md). Values come from tokens.css custom properties only. */
+/* ListRow: one settings / contact / action row. ListGroup: a rounded flat card of rows with hairline dividers, and an optional heading and description above it.
+   [lead: icon in a 32px slot · Avatar · icon disc] → main (label · [sub]) → [trail: value · Switch · Badge · chevron · menu IconButton].
+   From the reskin's Profile, Details, Contacts and Settings rows (gap-row inside rk-profile__nav / gap-appcard) and the Home "Where should we start?" list (gap-do, PR #16). */
+
+/* ---------- ListGroup ---------- */
+.pp-listgroup{display:grid;align-content:start;gap:var(--space-3);min-width:0}
+.pp-listgroup__head{display:grid;gap:var(--space-1)}
+.pp-listgroup__title{margin:0;color:var(--color-text-primary)}
+.pp-listgroup__desc{margin:0;color:var(--color-text-secondary)}
+.pp-listgroup__card{display:grid;align-content:start;margin:0;padding:var(--space-1);list-style:none;border:var(--stroke-hairline) solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-surface-raised);min-width:0}
+.pp-listgroup__card>li{position:relative;display:grid}
+/* plain: no card, rows 4px apart and no dividers (the action list; lists inside a sheet) */
+.pp-listgroup--plain .pp-listgroup__card{gap:var(--space-1);padding:0;border:0;background:none}
+
+/* ---------- ListRow ---------- */
+.pp-listrow{position:relative;display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--size-control-lg);padding:0 var(--space-4);border:0;border-radius:var(--radius-sm);background:none;color:var(--color-text-primary);font-family:var(--font-text);text-align:left;text-decoration:none;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard)}
+.pp-listrow:has(.pp-listrow__sub){padding-top:var(--space-2);padding-bottom:var(--space-2)}
+
+/* dividers: inset to the text, drawn apart from the rounded hover fill, hidden beside a hovered or selected row */
+.pp-listgroup__card>.pp-listrow:not(:first-child)::before,
+.pp-listgroup__card>li:not(:first-child)>.pp-listrow::before,
+.pp-listgroup__card>.pp-listrow__panel::before{content:"";position:absolute;top:0;left:var(--space-4);right:var(--space-4);border-top:var(--stroke-hairline) solid var(--color-border-subtle);pointer-events:none;transition:opacity var(--duration-fast) var(--ease-standard)}
+.pp-listgroup--plain .pp-listgroup__card .pp-listrow::before{display:none}
+.pp-listrow:is(.is-hover,.is-selected,[aria-current="page"],[aria-current="true"])::before,.pp-listrow:is(.is-hover,.is-selected,[aria-current="page"],[aria-current="true"])+.pp-listrow::before,li:has(>.pp-listrow:is(.is-hover,.is-selected,[aria-current="page"],[aria-current="true"]))+li>.pp-listrow::before,
+.pp-listrow:not(.pp-listrow--static):hover::before,.pp-listrow:not(.pp-listrow--static):hover+.pp-listrow::before,li:has(>.pp-listrow:not(.pp-listrow--static):hover)+li>.pp-listrow::before{opacity:0}
+
+.pp-listrow:hover,.pp-listrow.is-hover{background:var(--color-list-hover)}
+.pp-listrow:active,.pp-listrow.is-pressed,.pp-listrow.is-selected,.pp-listrow[aria-current="page"],.pp-listrow[aria-current="true"],.pp-listrow[aria-selected="true"]{background:var(--color-list-selected)}
+/* focus ring inside the row, so it never runs over the next row or past the card's edge */
+.pp-listrow:focus-visible,.pp-listrow.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:calc(var(--stroke-focus) * -2)}
+/* static rows (members, rows holding a Switch): no hover of their own */
+.pp-listrow--static{cursor:default}
+.pp-listrow--static:hover{background:none}
+
+.pp-listrow__lead{flex:none;display:grid;place-items:center;width:var(--size-icon-xl);height:var(--size-icon-xl);color:var(--color-text-secondary)}
+.pp-listrow__lead>.pp-icon{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-listrow__disc{flex:none;display:grid;place-items:center;width:var(--size-control-sm);height:var(--size-control-sm);border-radius:var(--radius-full);background:var(--color-list-selected);color:var(--color-text-primary)}
+.pp-listrow__disc>.pp-icon{width:var(--size-icon-md);height:var(--size-icon-md)}
+.pp-listrow>.pp-avatar,.pp-listrow>.pp-avatar-badged{flex:none}
+.pp-listrow__main{flex:1;min-width:0;display:grid;gap:2px}
+.pp-listrow__label{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.pp-listrow__label>.pp-badge{flex:none}
+.pp-listrow__text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-listrow__sub{color:var(--color-text-secondary);overflow-wrap:anywhere}
+.pp-listrow__trail{flex:none;display:flex;align-items:center;gap:var(--space-2);color:var(--color-text-secondary)}
+.pp-listrow__value{color:var(--color-text-secondary);white-space:nowrap}
+.pp-listrow__chevron{flex:none;width:var(--size-icon-md);height:var(--size-icon-md);color:var(--color-text-tertiary);transition:transform var(--duration-base) var(--ease-standard)}
+
+/* a row holding its own controls (contacts: open on the row, ⋯ menu on the right): the row's link or button is
+   stretched over it (pp-listrow__hit, with the accessible name) and the trailing controls sit above it */
+.pp-listrow__hit{position:absolute;inset:0;z-index:0;padding:0;border:0;border-radius:inherit;background:none;color:inherit;cursor:pointer}
+.pp-listrow__hit:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:calc(var(--stroke-focus) * -2)}
+.pp-listrow:has(>.pp-listrow__hit){cursor:pointer}
+.pp-listrow:has(>.pp-listrow__hit:hover){background:var(--color-list-hover)}
+.pp-listrow:has(>.pp-listrow__hit)>.pp-listrow__trail{position:relative;z-index:1}
+
+/* danger: destructive rows in the error colour, the error fill on hover */
+.pp-listrow--danger,.pp-listrow--danger .pp-listrow__lead,.pp-listrow--danger .pp-listrow__chevron{color:var(--color-feedback-error-fg)}
+.pp-listrow--danger:hover,.pp-listrow--danger.is-hover{background:var(--color-feedback-error-bg)}
+
+/* disabled: stays in place, explains why in the sub line */
+.pp-listrow[aria-disabled="true"],.pp-listrow:disabled{cursor:not-allowed;background:none;color:var(--color-text-disabled)}
+.pp-listrow:is([aria-disabled="true"],:disabled) :is(.pp-listrow__lead,.pp-listrow__sub,.pp-listrow__value,.pp-listrow__chevron){color:var(--color-text-disabled)}
+
+/* expandable: the row's options open right under it, in the same card (Mute notifications → durations) */
+.pp-listrow[aria-expanded="true"] .pp-listrow__chevron{transform:rotate(180deg)}
+.pp-listrow__panel{position:relative;display:grid;gap:var(--stroke-hairline)}
+.pp-listrow__panel[hidden]{display:none}
+.pp-listrow--option{min-height:calc(var(--size-control-md) + var(--space-1));padding-left:calc(var(--space-4) + var(--size-icon-xl) + var(--space-3))}
+
+/* action: an icon disc, the action and what it leads to (Home "Where should we start?") */
+.pp-listrow--action{min-height:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md)}
+.pp-listrow--action .pp-listrow__disc{width:var(--size-control-md);height:var(--size-control-md)}
+
+@media (max-width: 600px){
+  .pp-listrow{padding-left:var(--space-3);padding-right:var(--space-3)}
+  .pp-listgroup__card>.pp-listrow:not(:first-child)::before,.pp-listgroup__card>li:not(:first-child)>.pp-listrow::before,.pp-listgroup__card>.pp-listrow__panel::before{left:var(--space-3);right:var(--space-3)}
+  .pp-listrow--option{padding-left:calc(var(--space-3) + var(--size-icon-xl) + var(--space-3))}
+  .pp-listrow__value{max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion: reduce){
+  .pp-listrow,.pp-listrow::before,.pp-listrow__chevron{transition:none}
+}

@@ -35,8 +35,8 @@
 @media (max-width: 599px){
   .pp-scrim:not(.pp-sheet-scrim){align-items:flex-end;padding:0}
   .pp-scrim:not(.pp-sheet-scrim) .pp-modal{max-width:none;border-radius:var(--radius-xl) var(--radius-xl) 0 0;animation-name:pp-up}
-  .pp-modal__foot{flex-direction:column-reverse}
-  .pp-modal__foot .pp-btn{width:100%}
+  .pp-modal__foot{flex-wrap:wrap-reverse}
+  .pp-modal__foot .pp-btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion: reduce){
   .pp-skel{animation:none}
@@ -49,6 +49,32 @@
   .pp-modal__icon{grid-column:1;grid-row:1}
   .pp-modal__close{grid-column:2;grid-row:1}
   .pp-modal__titles{grid-column:1/-1;grid-row:2;padding-top:0}
-  .pp-modal__foot{flex-direction:column-reverse}
-  .pp-modal__foot .pp-btn{width:100%}
+  /* Dec 2026 fix: without an icon the close button no longer takes a row of its own above the title */
+  .pp-modal__head:not(:has(.pp-modal__icon)) .pp-modal__titles{grid-column:1;grid-row:1;padding-top:2px}
+  /* Dec 2026 fix: actions share a row, each filling half, and only wrap (primary on top) when the labels don't fit */
+  .pp-modal__foot{flex-wrap:wrap-reverse}
+  .pp-modal__foot .pp-btn{flex:1 1 auto}
 }
+
+/* ---------- Dec 2026 ---------- */
+/* confirm: one question, one consequence, two choices. No icon or close; Cancel first in the DOM and focused on open; the two buttons share the row */
+.pp-modal--confirm{max-width:400px}
+.pp-modal--confirm .pp-modal__head{padding:var(--space-6) var(--space-6) 0}
+.pp-modal--confirm .pp-modal__foot{padding:var(--space-5) var(--space-6) var(--space-6);flex-wrap:wrap-reverse}
+.pp-modal--confirm .pp-modal__foot .pp-btn{flex:1 1 auto}
+/* Sheet right, partial: 78% of the screen so the room still shows at the left edge (PR #19 "Right, partial") */
+.pp-sheet--right.pp-sheet--partial{width:min(78%,420px)}
+/* Sheet half: non-modal drawer from below at 56dvh (the Whisper drawer). No scrim, no focus trap: the room above stays live and scrollable.
+   Use it without a pp-scrim; pp-sheet--contained keeps it inside a frame (demos, embedded previews). */
+.pp-sheet--half{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-overlay);width:100%;max-width:640px;height:56dvh;margin:0 auto;border-radius:var(--radius-xl) var(--radius-xl) 0 0;box-shadow:var(--shadow-lg),inset 0 var(--stroke-hairline) 0 var(--color-border-subtle);padding-bottom:env(safe-area-inset-bottom,0px);animation:pp-up var(--duration-slow) var(--ease-standard)}
+.pp-sheet--contained{position:absolute}
+.pp-sheet--half.pp-sheet--contained{height:56%}
+.pp-sheet--half .pp-sheet__grab{cursor:grab;touch-action:none}
+/* sub-view: a second level inside a sheet. Back + title, then a search that stays at the top while the list scrolls */
+.pp-sheet__subhead{position:sticky;top:0;z-index:1;flex:none;display:grid;gap:var(--space-2);padding:var(--space-2) var(--space-4) var(--space-3) var(--space-2);background:inherit;border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-sheet__subnav{display:flex;align-items:center;gap:var(--space-1);min-height:var(--size-control-md)}
+.pp-sheet__subtitle{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:24px;font-weight:500}
+.pp-sheet__subhead>.pp-field,.pp-sheet__subhead>.pp-control{margin-left:var(--space-2)}
+/* keyboard: bottom sheets lift above the on-screen keyboard where the browser reports it (VirtualKeyboard API) */
+.pp-sheet--bottom,.pp-sheet--half{padding-bottom:max(env(safe-area-inset-bottom,0px),env(keyboard-inset-height,0px))}
+@media (prefers-reduced-motion: reduce){.pp-scrim,.pp-modal,.pp-sheet,.pp-sheet--half{animation:none}}

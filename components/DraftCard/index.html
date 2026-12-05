@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippa Design System v2 · DraftCard</title>
+<link rel="stylesheet" href="../../css/pippa.css">
+<style>
+/* Demo page layout only (section labels, frames, sample imagery). Not part of the component. */
+body{margin:0;padding:24px;background:var(--color-bg-canvas)}
+.sec{margin:0 0 28px}.sec:last-child{margin-bottom:0}
+.lbl{font:500 12px/16px var(--font-text);color:var(--color-text-tertiary);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.tagx{font:600 10px/14px var(--font-text);padding:1px 7px;border-radius:999px;background:var(--color-surface-sunken);color:var(--color-text-secondary)}
+.tagx.add{background:var(--color-selection-bg);color:var(--color-selection-fg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.cell{display:grid;gap:6px;justify-items:start;padding:4px}
+.cap{font:12px/16px var(--font-text);color:var(--color-text-tertiary)}
+.dark{background:var(--color-bg-canvas);border-radius:var(--radius-xl);padding:20px;background-image:radial-gradient(rgba(127,127,110,.18) 1px,transparent 1.2px);background-size:8px 8px}
+.img{border-radius:var(--radius-xl);padding:24px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 50% at 82% 18%,rgba(217,202,186,.85),transparent 72%),radial-gradient(38% 34% at 70% 26%,rgba(179,157,132,.28),transparent 70%),radial-gradient(60% 55% at 8% 88%,var(--palette-spectral-mint),transparent 70%),radial-gradient(50% 50% at 85% 80%,var(--palette-spectral-peach),transparent 70%),radial-gradient(60% 50% at 30% 15%,var(--palette-spectral-violet),transparent 70%),var(--palette-mist-100)}
+.img::before{content:"";position:absolute;z-index:-1;width:42%;height:46%;right:6%;top:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(81,75,60,.16),rgba(81,75,60,0));filter:blur(18px)}
+.img.dk{background-color:var(--color-bg-canvas);background-image:radial-gradient(40% 35% at 30% 25%,rgba(243,214,218,.42),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(181,227,176,.30),transparent 70%),radial-gradient(35% 25% at 40% 80%,rgba(180,154,230,.26),transparent 70%)}
+.img.dk::before{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.phone{width:100%;max-width:390px;border-radius:32px;overflow:hidden;border:1px solid var(--color-border-subtle);background:var(--color-bg-canvas);box-shadow:var(--shadow-md);position:relative}
+.frame{position:relative;border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-bg-canvas)}
+.card{background:var(--color-surface-default);border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);padding:16px}
+.ph{color:var(--color-text-secondary);font-size:14px;line-height:21px}
+body{font-family:var(--font-text);color:var(--color-text-primary)}
+.demo-back{display:inline-block;margin:0 0 16px;font:500 13px/16px var(--font-text);color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+<a class="demo-back" href="../../index.html">&larr; All components</a>
+<div id="root" class="pp-root"><p class="lbl">Examples use sample data.</p><div class="sec"><p class="lbl">In Pippa's private chat<span class="tagx add">Added</span></p><div class="frame" style="max-width:440px;padding:16px;display:grid;gap:12px"><div style="justify-self:end;max-width:80%;padding:10px 14px;border-radius:var(--radius-lg);border-top-right-radius:var(--radius-xs);background:var(--color-action-primary);color:var(--color-action-on-primary);font-size:15px;line-height:22px">Can I make it on Friday?</div><div style="max-width:85%;padding:10px 14px;border-radius:var(--radius-lg);border-top-left-radius:var(--radius-xs);background:var(--color-surface-raised);border:1px solid var(--color-border-subtle);font-size:15px;line-height:22px">Yes, your Friday evening is free. Want me to tell the room?</div><div class="pp-draft" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><div class="pp-draft__actions"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm">Edit</button><button type="button" class="pp-btn pp-btn--primary pp-btn--sm">Send to the room</button></div></div></div></div><div class="sec"><p class="lbl">Variants<span class="tagx add">Added</span></p><div class="cols" style="align-items:start"><div class="cell"><div class="pp-draft" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><div class="pp-draft__actions"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm">Edit</button><button type="button" class="pp-btn pp-btn--primary pp-btn--sm">Send</button></div></div><span class="cap">Send (inside the room’s Whisper)</span></div><div class="cell"><div class="pp-draft" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><div class="pp-draft__actions"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm">Edit</button><button type="button" class="pp-btn pp-btn--primary pp-btn--sm">Send to the room</button></div></div><span class="cap">Send to the room (from a private chat)</span></div></div></div><div class="sec"><p class="lbl">Sent<span class="tagx add">Added</span></p><div class="cols"><div class="cell"><div class="pp-draft is-sent" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><p class="pp-draft__sent t-label-sm" tabindex="-1"><svg class="pp-icon pp-icon--sm" data-icon="check"></svg><span>Sent to the room</span></p></div><span class="cap">The text steps back; a validated line replaces the buttons. Focus moves to it.</span></div></div></div><div class="sec dark" data-theme="dark"><p class="lbl">Dark theme<span class="tagx add">Added</span></p><div class="cols" style="align-items:start"><div class="pp-draft" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><div class="pp-draft__actions"><button type="button" class="pp-btn pp-btn--ghost pp-btn--sm">Edit</button><button type="button" class="pp-btn pp-btn--primary pp-btn--sm">Send to the room</button></div></div><div class="pp-draft is-sent" role="group" aria-label="Draft for Design team"><p class="pp-draft__over t-label-sm">Draft for Design team</p><p class="pp-draft__text t-body-md">Hi all, I can make Friday. Could we start at 19:30 instead of 19:00? Happy to book the table.</p><p class="pp-draft__sent t-label-sm" tabindex="-1"><svg class="pp-icon pp-icon--sm" data-icon="check"></svg><span>Sent to the room</span></p></div></div></div></div>
+<script src="../../js/core.js"></script>
+<script src="../../js/icons.js"></script>
+</body>
+</html>

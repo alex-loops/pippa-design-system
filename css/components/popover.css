@@ -6,3 +6,17 @@
 .pp-popover__title{flex:1;font-size:15px;line-height:22px;font-weight:500;padding-top:6px}
 .pp-popover__body{font-size:14px;line-height:21px;color:var(--color-text-secondary)}
 .pp-popover__foot{display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-4)}
+
+/* ---------- Dec 2026 ---------- */
+.pp-popover--top{animation-name:pp-pop-up}
+.pp-popover--top.pp-popover--end{transform-origin:bottom right}
+/* anchored panel above the composer (reskin rk-emoji / rk-atmenu, PR #19): opens top-start from its anchor (the composer),
+   at most 360px or half the screen tall, the head stays put while the list scrolls. Put it inside a positioned anchor (pp-popover-anchor or the Composer). */
+.pp-popover-anchor{position:relative}
+.pp-popover--anchored{top:auto;bottom:calc(100% + var(--space-2));left:0;right:auto;width:min(360px,100%);min-width:0;max-width:100%;max-height:min(360px,50dvh);padding:0 0 var(--space-1);overflow-y:auto;overscroll-behavior:contain;border-radius:var(--radius-md);transform-origin:bottom left;animation-name:pp-pop-up}
+.pp-popover--anchored.pp-popover--block{width:auto;right:0}
+.pp-popover--anchored .pp-popover__head{position:sticky;top:0;z-index:1;margin:0;padding:var(--space-3) var(--space-3) var(--space-2);background:inherit;border-bottom:var(--stroke-hairline) solid var(--color-border-subtle)}
+.pp-popover--anchored .pp-popover__title{padding-top:0;font-size:13px;line-height:16px;color:var(--color-text-tertiary)}
+.pp-popover--anchored .pp-mitem{margin:0 var(--space-1);width:calc(100% - 2 * var(--space-1))}
+.pp-popover--anchored .pp-mitem:first-of-type{margin-top:var(--space-1)}
+@media (prefers-reduced-motion: reduce){.pp-popover--top,.pp-popover--anchored{animation:none}}

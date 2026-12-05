@@ -70,19 +70,120 @@
       "screenshot": "visual-reference/screenshots/ApprovalCard.png"
     },
     {
+      "name": "AssistantActivity",
+      "group": "Pippa",
+      "export": "AssistantActivity",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "What Pippa (or the Room Agent) is doing while you wait: a free-text status line, parallel steps (running / done), a quiet inline variant and a room-agent actor. Built on PiponThinking.",
+      "source": "Added Dec 2026. Merges PR #17 gap-activity, PR #18 rm-steps and PR #19 rk-act (planning and rooms prototypes).",
+      "anatomy": "Line: PiponThinking bubble → Pipon → free text → hidden status. Steps: bubble (or bare) → rows (20px lead: running Pipon, validated check, agent mark or empty → text), last row can be the composing line. Quiet: 20px Pipon → one 13/18 tertiary line, no bubble.",
+      "properties": [
+        {
+          "name": "layout",
+          "figmaType": "Variant",
+          "values": "line (default) · steps · quiet"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "reading · understanding · writing"
+        },
+        {
+          "name": "text",
+          "figmaType": "Text",
+          "values": "Pippa's status in her words"
+        },
+        {
+          "name": "slow",
+          "figmaType": "Boolean",
+          "values": "adds \", still working…\""
+        },
+        {
+          "name": "rows",
+          "figmaType": "Instance swap",
+          "values": "running · done · done + check · agent"
+        },
+        {
+          "name": "actor",
+          "figmaType": "Variant",
+          "values": "pippa (default) · room-agent"
+        },
+        {
+          "name": "bare",
+          "figmaType": "Boolean",
+          "values": "steps without a bubble"
+        },
+        {
+          "name": "compact",
+          "figmaType": "Boolean",
+          "values": "13/18 rows"
+        }
+      ],
+      "states": "Running rows: primary text, Pipon, ellipsis. Finished rows: tertiary, keep their subject (\"Airport transfers · 2 bus options\"), optional validated check. Composing row last with the writing motion. Past ~4s: \", still working…\". Room Agent: dashed agent mark that breathes.",
+      "responsive": "Line hugs its text; steps hug the longest row and take the column width at 600px and below.",
+      "accessibility": [
+        "One role=status aria-live=polite region (.pp-vh) holding only the latest change; the quiet variant has none (the question keeps the attention).",
+        "Marks, checks and the agent mark are aria-hidden; the words carry the state.",
+        "Reduced motion: no row rise, check pop or agent breathing; the Pipon fades gently."
+      ],
+      "tokens": {
+        "bubble": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "stroke-hairline",
+          "radius-lg",
+          "radius-xs"
+        ],
+        "rows": [
+          "color-text-primary",
+          "color-text-tertiary",
+          "size-icon-md",
+          "font-text"
+        ],
+        "check": [
+          "color-validated-bg",
+          "color-validated-fg"
+        ],
+        "agent": [
+          "color-border-strong",
+          "radius-xs"
+        ],
+        "motion": [
+          "duration-base",
+          "duration-slow",
+          "ease-standard",
+          "ease-spring"
+        ]
+      },
+      "dependsOn": [
+        "PiponThinking",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Running rows in the present with the ellipsis (\"Checking flights from Bucharest…\"); finished rows subject first (\"Airport transfers · 2 bus options\"); \"Putting your trip together…\"; \", still working…\"."
+      },
+      "figma": "Component set `AssistantActivity`: Layout × State × Actor, with a `Step` sub-component (running / done / done + check / agent).",
+      "documentation": "components/docs/AssistantActivity.md",
+      "preview": "components/previews/AssistantActivity.html",
+      "screenshot": "visual-reference/screenshots/AssistantActivity.png"
+    },
+    {
       "name": "Badge",
       "group": "Feedback",
       "export": "Badge",
       "kind": "component",
       "origin": "PDF",
       "summary": "Small status or category label, plus count and pip indicators on icons.",
-      "source": "PDF: count dot on navigation and 'New' style labels. Added: full tone set, outline, sizes, pip.",
+      "source": "PDF: count dot on navigation and 'New' style labels. Added: full tone set, outline, sizes, pip. Dec 2026: solid (inverse) tone for changes (PR #17 `gap-tag`: 'Updated'), xs size for tags after a name (PR #18 `rm-tag`: 'Agent', 'Proposal'), `ai` tone (life-ring `.r-ai`), validated tone and validated count (life-ring `.rh-n`). Count fixed so one digit stays a circle.",
       "anatomy": "Pill → [dot or icon] → label. Count: number in a terracotta pill anchored to an icon's top-right. Pip: 10px dot.",
       "properties": [
         {
           "name": "tone",
           "figmaType": "Variant",
-          "values": "neutral · brand · info · success · warning · error"
+          "values": "neutral · brand · info · success · warning · error · solid · validated · ai"
         },
         {
           "name": "variant",
@@ -92,7 +193,7 @@
         {
           "name": "size",
           "figmaType": "Variant",
-          "values": "sm 20 · md 24"
+          "values": "xs 16 · sm 20 · md 24"
         },
         {
           "name": "dot / icon",
@@ -105,11 +206,12 @@
           "values": "Count shows 99+ above max"
         }
       ],
-      "states": "Static. Badges are never interactive; wrap them in a Button or Chip if they need to be.",
-      "responsive": "Never truncates; keep labels to 1–2 words.",
+      "states": "Static. Badges are never interactive; wrap them in a Button or Chip if they need to be. Dec 2026. Green means validated (done, checked, booked: `pp-badge--validated`), so a change is shown in ink: `pp-badge--solid` ('Updated') uses `color-surface-inverse` and flips to cream in dark. `pp-badge--ai` is `color-assistant-solid`. On a count, validated is solid (`color-validated-fg` fill). Counts are 20 × 20 with 4px side padding, so 1–9 stay round and 10+ grow into a pill.",
+      "responsive": "Never truncates; keep labels to 1–2 words. xs (16px, 10px semibold, 4px corners) sits inline after 13–15px text; don't use it as a standalone status.",
       "accessibility": [
         "Tone is always paired with words (and optionally an icon), never colour alone.",
-        "Counts and pips carry an accessible label ('3 new', 'Unread messages')."
+        "Counts and pips carry an accessible label ('3 new', 'Unread messages').",
+        "Solid and ai badges carry words ('Updated', 'AI'), never colour alone."
       ],
       "tokens": {
         "tones": [
@@ -130,13 +232,30 @@
         ],
         "shape": [
           "radius-full"
+        ],
+        "solid": [
+          "color-surface-inverse",
+          "color-text-inverse"
+        ],
+        "validated": [
+          "color-validated-bg",
+          "color-validated-fg"
+        ],
+        "ai": [
+          "color-assistant-solid",
+          "color-assistant-on-solid"
+        ],
+        "xs": [
+          "space-4",
+          "space-1",
+          "radius-xs (half)"
         ]
       },
       "dependsOn": [],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§4, §7",
-        "rule": "One or two words stating a status: 'Saved', 'Not saved', 'Updating', 'Only you'. Never 'Failed' or 'Sync'."
+        "rule": "One or two words stating a status: 'Saved', 'Not saved', 'Updating', 'Only you'. Never 'Failed' or 'Sync'. Dec 2026: Tags are one word in sentence case: 'Agent', 'Proposal', 'Updated', 'AI'."
       },
       "figma": "Component set `Badge`: Tone × Variant × Size, booleans Dot / Icon. Auto Layout horizontal, Hug × Fixed 20/24, padding H 8/10, gap 4, radius full. `Badge/Count` and `Badge/Pip` as separate components for anchoring to icons (absolute position −4, −4).",
       "documentation": "components/docs/Badge.md",
@@ -359,23 +478,23 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Pill-shaped action with one label and optional leading or trailing icon; the main way people act in Pippa.",
-      "source": "PDF: primary ('Explore →'), tonal, outline, accent ('Speak'), disabled ('Unavailable'). The PDF's generic 'Create new +' and 'Learn more' labels are shown as 'New plan +' and 'How it works', following Voice and tone (labels name the outcome). Added: ghost (low-emphasis dismiss), danger (destructive), loading state, sizes sm and lg.",
+      "source": "PDF: primary ('Explore →'), tonal, outline, accent ('Speak'), disabled ('Unavailable'). The PDF's generic 'Create new +' and 'Learn more' labels are shown as 'New plan +' and 'How it works', following Voice and tone (labels name the outcome). Added: ghost (low-emphasis dismiss), danger (destructive), loading state, sizes sm and lg. Dec 2026 (audit 2026-12-05): soft (PR #17 `gap-soft`), text at size xs (PR #18 `rm-tbtn`), danger ghost (reskin `rk-text-danger` on `rk-flat`) and the done state (reskin `SubmitButton`) replace those one-off buttons. Use primary `fullWidth` instead of `rk-primary`.",
       "anatomy": "Container (pill) → [icon start] → label → [icon end] → [spinner, loading only].",
       "properties": [
         {
           "name": "variant",
           "figmaType": "Variant",
-          "values": "primary · tonal · outline · accent · ghost · danger"
+          "values": "primary · tonal · outline · accent · ghost · danger · soft · text · danger-ghost"
         },
         {
           "name": "size",
           "figmaType": "Variant",
-          "values": "sm 36 · md 44 · lg 56"
+          "values": "xs 28 · sm 36 · md 44 · lg 56"
         },
         {
           "name": "state",
           "figmaType": "Variant",
-          "values": "default · hover · focus · pressed · disabled · loading (Figma only; code derives it)"
+          "values": "default · hover · focus · pressed · disabled · loading · done (Figma only; code derives it)"
         },
         {
           "name": "iconStart / iconEnd",
@@ -393,13 +512,15 @@
           "values": "Fill container"
         }
       ],
-      "states": "Hover darkens or tints one step. Pressed scales to 98% and steps darker. Focus adds the 2px ring at 2px offset. Disabled uses `color-action-disabled` and ignores input. Loading hides content, keeps width, shows a spinner and sets `aria-busy`.",
-      "responsive": "One primary per view. Below `bp-md`, primary actions in forms and sheets go full width (`fullWidth` or `ButtonGroup stackOnMobile`). Labels never wrap; shorten instead.",
+      "states": "Hover darkens or tints one step. Pressed scales to 98% and steps darker. Focus adds the 2px ring at 2px offset. Disabled uses `color-action-disabled` and ignores input. Loading hides content, keeps width, shows a spinner and sets `aria-busy`. Dec 2026. Soft (`pp-btn--soft`): 5% ink fill (`color-mix` of `color-text-primary`), 9% on hover, 12% pressed, no edge or shadow. Text (`pp-btn--text`, usually with `pp-btn--xs`): no fill, secondary text; hover `color-list-hover` with primary text, pressed `color-list-selected`. Danger ghost (`pp-btn--danger-ghost`): error text, `color-feedback-error-bg` wash on hover. Done (`is-done`): keeps the variant's fill and shows a check + past tense ('Saved'); set `aria-disabled=\"true\"`. If the app sets `disabled` (sign-in submit), the fill is kept instead of greyed. The check pops in with `ease-pop`, off with reduced motion.",
+      "responsive": "One primary per view. Below `bp-md`, primary actions in forms and sheets go full width (`fullWidth` or `ButtonGroup stackOnMobile`). Labels never wrap; shorten instead. xs (28px, 8px corners, 13px label) is for dense rows and toolbars; on touch screens it keeps a 44px hit area with an invisible `::after`.",
       "accessibility": [
         "Native `<button>`; links that navigate use `<a>` with the same classes.",
         "Minimum target 44×44 on touch; `sm` needs surrounding padding to meet it.",
         "Label states the outcome ('Save to calendar', not 'Submit').",
-        "Accent is reserved for voice and positive intent; don't use it as a second primary."
+        "Accent is reserved for voice and positive intent; don't use it as a second primary.",
+        "Done: announce the change ('Saved') in a polite live region and keep focus on the button; `aria-disabled` rather than `disabled` keeps it readable.",
+        "Text xs icon-only buttons need an `aria-label` and usually a Tooltip."
       ],
       "tokens": {
         "primary": [
@@ -449,13 +570,30 @@
           "label-md",
           "label-sm",
           "label-lg"
+        ],
+        "soft": [
+          "color-text-primary (color-mix 5 / 9 / 12%)"
+        ],
+        "text": [
+          "color-text-secondary",
+          "color-list-hover",
+          "color-list-selected",
+          "radius-xs"
+        ],
+        "danger-ghost": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ],
+        "done": [
+          "ease-pop",
+          "duration-base"
         ]
       },
       "dependsOn": [],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§5",
-        "rule": "Verb + object naming the outcome, 1–3 words: 'Save to calendar', 'Keep plan', 'Delete plan'. Brand verbs 'Explore' and 'Speak' may stand alone. Never OK, Submit or Learn more."
+        "rule": "Verb + object naming the outcome, 1–3 words: 'Save to calendar', 'Keep plan', 'Delete plan'. Brand verbs 'Explore' and 'Speak' may stand alone. Never OK, Submit or Learn more. Dec 2026: Done labels are the past tense of the action: Save → Saved, Copy → Copied, Sign in → Signed in."
       },
       "figma": "Component set `Button`: Variant × Size × State (6 × 3 × 6 = 108 variants), booleans Icon start / Icon end, instance swaps for both icons, text property Label. Auto Layout horizontal, Hug × Fixed height (36/44/56), padding H 16/22/28, gap 6/8/8, align center, radius full. Text style `label-md` (`label-sm` at sm). Bind fills and text to semantic variables; the focus ring is a 2px stroke outside with a 2px gap (use an outer frame, since Figma strokes have no offset).",
       "documentation": "components/docs/Button.md",
@@ -514,6 +652,226 @@
       "documentation": "components/docs/ButtonGroup.md",
       "preview": "components/previews/ButtonGroup.html",
       "screenshot": "visual-reference/screenshots/ButtonGroup.png"
+    },
+    {
+      "name": "ChatMessage",
+      "group": "Conversation",
+      "export": "ChatMessage",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "One message in a conversation: incoming or outgoing bubble, runs, time, attachments, voice note, via and sources, ⋯ actions, mentions, and Pippa's private answer.",
+      "source": "Added Dec 2026. App reskin main gap-msg, PR #19 rk-pvt / rk-at, PR #17 gap-msg__via--footer and gap-msg__sources. Replaces gap-msg, .r-bubble, rk-pvt.",
+      "anatomy": "[Name + avatar, first of a run] → body: bubble (text, quote, files, card, via, sources) + actions beside its top edge → meta (time · Reactions). Private: Pipon row with “Only you can see this”.",
+      "properties": [
+        {
+          "name": "direction",
+          "figmaType": "Variant",
+          "values": "incoming · outgoing"
+        },
+        {
+          "name": "run",
+          "figmaType": "Variant",
+          "values": "single · first · mid · last"
+        },
+        {
+          "name": "content",
+          "figmaType": "Variant",
+          "values": "text · files · voice · card"
+        },
+        {
+          "name": "private",
+          "figmaType": "Variant",
+          "values": "none · answer · question"
+        },
+        {
+          "name": "showName",
+          "figmaType": "Boolean",
+          "values": "groups, first of a run"
+        },
+        {
+          "name": "avatar",
+          "figmaType": "Boolean",
+          "values": "first of a run (column reserved)"
+        },
+        {
+          "name": "showTime",
+          "figmaType": "Boolean",
+          "values": "last of a run or after a 5+ min pause"
+        },
+        {
+          "name": "via",
+          "figmaType": "Text",
+          "values": "Asked {app} · via {app} · picked by you/Pippa · via A, B and C"
+        },
+        {
+          "name": "sources",
+          "figmaType": "Instance swap",
+          "values": "short links joined by “ · ”"
+        },
+        {
+          "name": "reactions",
+          "figmaType": "Instance swap",
+          "values": "Reactions"
+        },
+        {
+          "name": "reacts",
+          "figmaType": "Boolean",
+          "values": "adds React beside ⋯"
+        }
+      ],
+      "states": "Actions hidden at rest, shown on hover, focus within or .is-open (long press on touch). Voice .is-playing. Hidden times stay in a .pp-vh span and the actions button's name.",
+      "responsive": "Column min(560px, 100% − 48px), 80px with React. Private and card messages up to 560px, full width on phones. Touch: no smiley, long press opens actions.",
+      "accessibility": [
+        "Thread is role=log; when the name isn't shown, the bubble starts with a hidden sender name.",
+        "Actions are icon buttons named with the time, aria-haspopup / aria-expanded; focusable while hidden, shown on focus.",
+        "Private pill is visible text; mentions use weight, not colour alone.",
+        "Reduced motion: no fade on the actions slot."
+      ],
+      "tokens": {
+        "bubble": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "stroke-hairline",
+          "radius-md",
+          "radius-xs"
+        ],
+        "outgoing": [
+          "color-surface-accent",
+          "color-surface-raised"
+        ],
+        "meta": [
+          "color-text-secondary",
+          "color-text-tertiary",
+          "space-1",
+          "space-2"
+        ],
+        "actions": [
+          "size-control-sm",
+          "color-list-hover",
+          "duration-fast",
+          "ease-standard"
+        ],
+        "private": [
+          "color-assistant-bg",
+          "color-assistant-border",
+          "color-assistant-solid",
+          "color-assistant-on-solid",
+          "color-assistant-fg",
+          "shadow-sm",
+          "radius-lg",
+          "stroke-control"
+        ],
+        "mention": [
+          "color-text-primary",
+          "color-assistant-fg"
+        ]
+      },
+      "dependsOn": [
+        "Avatar",
+        "IconButton",
+        "Waveform",
+        "ReplyQuote",
+        "Reactions"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "As written: Only you can see this · Asked {app} · via {app} · picked by Pippa · via A, B and C. Source labels short, joined by “ · ”. 24-hour times."
+      },
+      "figma": "Component set `ChatMessage`: Direction × Run × Content × Private; slots for quote, card, attachments, Reactions.",
+      "documentation": "components/docs/ChatMessage.md",
+      "preview": "components/previews/ChatMessage.html",
+      "screenshot": "visual-reference/screenshots/ChatMessage.png"
+    },
+    {
+      "name": "ChatThread",
+      "group": "Conversation",
+      "export": "ChatThread",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "The thread column and its rhythm, plus the parts that aren't messages: date separator, system event, unread divider, jump to latest and the folded message.",
+      "source": "Added Dec 2026. App reskin main rk-thread, gap-date, gap-system, rk-latest; PR #17 gap-trip__fold (plan-v3). Unread divider new.",
+      "anatomy": "pp-thread-wrap → pp-thread (role=log) with messages, date / system / unread lines and folds → pp-thread-latest floating at the bottom.",
+      "properties": [
+        {
+          "name": "part",
+          "figmaType": "Variant",
+          "values": "date · system · unread · latest · fold"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Today · Maya added Sam · 2 unread messages · Previous plan · From Cluj-Napoca"
+        },
+        {
+          "name": "count",
+          "figmaType": "Text",
+          "values": "new messages (latest)"
+        },
+        {
+          "name": "expanded",
+          "figmaType": "Boolean",
+          "values": "fold: false · true"
+        }
+      ],
+      "states": "Latest: appears when scrolled up (rise), count with new messages. Fold: closed, hover, open (chevron turned), focus.",
+      "responsive": "Padding 16px, 12px on phones; fold up to 560px, full width on phones; latest stays centred.",
+      "accessibility": [
+        "pp-thread is role=log, aria-label Messages.",
+        "Date and unread lines are role=separator with aria-label.",
+        "Jump to latest is an icon button named “Jump to latest messages” (+ count).",
+        "Fold is a button with aria-expanded and aria-controls.",
+        "Reduced motion: no rise, no chevron animation."
+      ],
+      "tokens": {
+        "rhythm": [
+          "space-1",
+          "space-2",
+          "space-4",
+          "space-6"
+        ],
+        "lines": [
+          "color-border-subtle",
+          "color-border-strong",
+          "color-text-tertiary",
+          "color-text-primary",
+          "stroke-hairline"
+        ],
+        "system": [
+          "color-border-subtle",
+          "radius-md"
+        ],
+        "latest": [
+          "shadow-sm",
+          "z-sticky",
+          "color-action-primary",
+          "color-action-on-primary",
+          "duration-base",
+          "ease-spring"
+        ],
+        "fold": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "radius-md",
+          "space-12",
+          "color-text-secondary",
+          "color-focus-ring",
+          "duration-slow"
+        ]
+      },
+      "dependsOn": [
+        "ChatMessage",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Today / Yesterday / Mon 7 Dec. System events past tense, names first. “2 unread messages”. Fold: “Previous plan · {difference}”."
+      },
+      "figma": "Components `ChatThread/Date`, `/System`, `/Unread`, `/Latest` (count), `/Fold` (expanded).",
+      "documentation": "components/docs/ChatThread.md",
+      "preview": "components/previews/ChatThread.html",
+      "screenshot": "visual-reference/screenshots/ChatThread.png"
     },
     {
       "name": "Checkbox",
@@ -586,13 +944,13 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Compact pill for filtering, quick suggestions or removable entries.",
-      "source": "PDF: suggestion chips (Reflect, Plan, Explore) and selectable pills (Students, Builders, Creators; filters such as Nearby, Open now). Added: removable input chip, sizes.",
+      "source": "PDF: suggestion chips (Reflect, Plan, Explore) and selectable pills (Students, Builders, Creators; filters such as Nearby, Open now). Added: removable input chip, sizes. Dec 2026: `guess` (PR #17 `is-guess`: a detail Pippa assumed), `flat` (PR #17 plan-v3 calm chip) and the quick-reply group (PR #17 `gap-msg__suggest`).",
       "anatomy": "Pill → [check, filter selected only] → [icon] → label → [remove button].",
       "properties": [
         {
           "name": "kind",
           "figmaType": "Variant",
-          "values": "filter · suggestion"
+          "values": "filter · suggestion · guess · flat (modifier on any kind)"
         },
         {
           "name": "selected",
@@ -618,13 +976,20 @@
           "name": "state",
           "figmaType": "Variant",
           "values": "default · hover · focus · disabled"
+        },
+        {
+          "name": "group",
+          "figmaType": "Pattern",
+          "values": "Quick replies: `pp-chip-group`, `role=\"group\"`, under Pippa's newest message only"
         }
       ],
-      "states": "Filter selected = lilac fill, check mark, medium weight, `aria-pressed=true`. Suggestion chips perform an action and are never selected.",
-      "responsive": "Chip rows wrap; on narrow screens a single row may scroll horizontally with edge fade (pattern in stage 3b).",
+      "states": "Filter selected = lilac fill, check mark, medium weight, `aria-pressed=true`. Suggestion chips perform an action and are never selected. Dec 2026. Guess (`pp-chip--guess`): dashed 24% ink edge, no fill or shadow; hover `color-list-hover`. Flat (`pp-chip--flat`): no shadow, 60% white fill, 10% ink hairline; hover full white and 18% edge. Quick replies: a wrapping row (8px gap); when a newer message arrives the old group is removed, not disabled.",
+      "responsive": "Chip rows wrap; on narrow screens a single row may scroll horizontally with edge fade (pattern in stage 3b). Quick replies wrap on phones; keep 2–4 chips of 1–3 words.",
       "accessibility": [
         "Selection never relies on lilac alone: the check mark and weight change.",
-        "Remove control has its own label ('Remove Lunch') and is keyboard reachable."
+        "Remove control has its own label ('Remove Lunch') and is keyboard reachable.",
+        "Guess chips add ', my guess' to the accessible name (`aria-label=\"2 people, my guess\"`), so the dash is never the only signal.",
+        "Quick replies: `role=\"group\"` with `aria-label=\"Quick replies\"`; a tap sends the chip's words as your reply."
       ],
       "tokens": {
         "filter": [
@@ -647,6 +1012,18 @@
         "type": [
           "body-compact",
           "body-md"
+        ],
+        "guess": [
+          "color-text-primary (color-mix 24 / 36%)",
+          "color-list-hover"
+        ],
+        "flat": [
+          "color-surface-raised (color-mix 60%)",
+          "color-text-primary (color-mix 10 / 18%)"
+        ],
+        "group": [
+          "space-2",
+          "space-1"
         ]
       },
       "dependsOn": [
@@ -655,12 +1032,100 @@
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§5, §6",
-        "rule": "Filter chips are short filters ('Nearby', 'Open now'). Suggestion chips are short prompts ('Reflect', 'Plan'). Remove buttons say what they remove: 'Remove Lunch'."
+        "rule": "Filter chips are short filters ('Nearby', 'Open now'). Suggestion chips are short prompts ('Reflect', 'Plan'). Remove buttons say what they remove: 'Remove Lunch'. Dec 2026: Guess chips show the assumed value only ('2 people'); 'my guess' lives in the accessible name. Quick replies are what you'd say: 'This weekend', 'Pick dates'."
       },
       "figma": "Component set `Chip`: Kind × Selected × Size × State, booleans Icon / Removable. Auto Layout horizontal, Hug × Fixed 36/44, padding H 14 (10 when selected, to fit the check), gap 6, radius full.",
       "documentation": "components/docs/Chip.md",
       "preview": "components/previews/Chip.html",
       "screenshot": "visual-reference/screenshots/Chip.png"
+    },
+    {
+      "name": "CodeInput",
+      "group": "Forms",
+      "export": "CodeInput",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "The 6-digit sign-in code: one real input (one-time-code, numeric) drawn as six cells, with error, disabled and verified states and a resend link.",
+      "source": "Added Dec 2026. App reskin main, #/verify (Verify, rk-code). Replaces six inputs with focus jumping by one input for screen readers, autofill and native editing.",
+      "anatomy": "Label → box: one transparent <input> over six aria-hidden cells that mirror it → message line (role=status) → resend line.",
+      "properties": [
+        {
+          "name": "value",
+          "figmaType": "Text",
+          "values": "0–6 digits"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "default · error · verified"
+        },
+        {
+          "name": "disabled",
+          "figmaType": "Boolean",
+          "values": "checking or locked"
+        },
+        {
+          "name": "message",
+          "figmaType": "Text",
+          "values": "error or note, 1–2 lines"
+        },
+        {
+          "name": "resend",
+          "figmaType": "Variant",
+          "values": "ready · countdown · hidden"
+        }
+      ],
+      "states": "Focus: the next cell gets the halo and a caret. Error: error borders, aria-invalid, message. Disabled: disabled fill. Verified: validated border and ring. Typing clears an error.",
+      "responsive": "Cells share the width up to 52px (gap 8, 6 on phones); the input is 16px so iOS doesn't zoom.",
+      "accessibility": [
+        "One input: type=text inputmode=numeric autocomplete=one-time-code pattern=[0-9]* maxlength=6; label 'Verification code, 6 digits'.",
+        "Message line role=status (polite), referenced by aria-describedby; focus returns to the field on error and after resend.",
+        "Cells aria-hidden and pointer-events none; caret kept at the end.",
+        "Resend is a button, disabled during the countdown. Reduced motion: no caret blink."
+      ],
+      "tokens": {
+        "cells": [
+          "color-surface-raised",
+          "color-text-primary",
+          "stroke-hairline",
+          "radius-xs",
+          "space-2",
+          "font-text"
+        ],
+        "focus": [
+          "color-focus-halo"
+        ],
+        "error": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
+        ],
+        "verified": [
+          "color-validated-solid",
+          "color-validated-bg"
+        ],
+        "disabled": [
+          "color-action-disabled",
+          "color-action-on-disabled"
+        ],
+        "resend": [
+          "t-body-sm",
+          "color-text-link",
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "TextField",
+        "Button"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "'Verification code'; 'Incorrect code. Try again.'; 'This code has expired.' / 'Request a new one below.'; 'Didn’t receive the code? Resend code' → 'Resend code in 30s'; 'We’ve sent a new code to {email}.'"
+      },
+      "figma": "Component `CodeInput`: State (default · focus · error · disabled · verified) × Filled (0–6); six 52px cells, gap 8.",
+      "documentation": "components/docs/CodeInput.md",
+      "preview": "components/previews/CodeInput.html",
+      "screenshot": "visual-reference/screenshots/CodeInput.png"
     },
     {
       "name": "Composer",
@@ -669,8 +1134,8 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Text input for talking to Pip, in one compact row: attach, emoji, text, voice and send; suggestion chips fill it. Used in Pippa conversations and Messages.",
-      "source": "PDF: 'What's on your mind?' composer with mic and send, and Reflect / Plan / Explore chips.",
-      "anatomy": "Sunken rounded box, one row: [attach · emoji] → auto-growing textarea → [voice] · send → suggestion chips.",
+      "source": "PDF: 'What's on your mind?' composer with mic and send, and Reflect / Plan / Explore chips. Dec 2026, building on Iulia's compact Composer (PR #2): lead slot with a plus / attach menu, attachment tiles, recording state with Waveform (reskin `rk-recorder`), one voice ↔ send button and the trailing Pippa button (PR #19 `rm-mc`, round 5), private tone (PR #19 `rk-mc__pvt`, `is-private`), context label above the box (spaces `wx-glabel`). Where PR #19 swaps voice → send on focus, the DS swaps on text so voice stays reachable; add `is-typing` for the focus behaviour.",
+      "anatomy": "Sunken rounded box, one row: [attach · emoji] → auto-growing textarea → [voice] · send → suggestion chips. Dec 2026: [context label] → [private pill] → row: box ([attachments row] · [lead: plus + menu] · textarea · [bar: voice ↔ send, or Pippa]) · [Pippa button].",
       "properties": [
         {
           "name": "placeholder",
@@ -696,13 +1161,47 @@
           "name": "lead / voice / layout / sending",
           "figmaType": "Slot / Boolean / Variant / Boolean",
           "values": "attach, emoji · on/off · compact, stacked · send loading"
+        },
+        {
+          "name": "attachments",
+          "figmaType": "Slot",
+          "values": "Tiles across the top of the box (`pp-composer__attachments`, image 64px or file), each with a remove button"
+        },
+        {
+          "name": "recording",
+          "figmaType": "Boolean",
+          "values": "`pp-composer--recording`: dot, `role=\"timer\"` time, Waveform sm live, Cancel, Finish"
+        },
+        {
+          "name": "action",
+          "figmaType": "Variant",
+          "values": "separate (default) · swap (`pp-composer--swap`: one place, Speak when empty, Send with text)"
+        },
+        {
+          "name": "pippa",
+          "figmaType": "Variant",
+          "values": "none · split (`pp-composer__row`, beside the box) · inside (in the bar, 36px)"
+        },
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "default · private (`pp-composer--private` + `pp-composer__private` pill)"
+        },
+        {
+          "name": "context",
+          "figmaType": "Text",
+          "values": "Label above the box, e.g. \"Draft for Design team\"; assistant green or `--quiet`"
         }
       ],
-      "states": "Focus raises the box with the focus ring. Send: enabled, hover, focus, disabled until there's text, loading. Enter sends, Shift + Enter adds a line.",
-      "responsive": "One row, about 58px; grows to 8 lines then scrolls. Up to 720px wide, centred; full width on phones.",
+      "states": "Focus raises the box with the focus ring. Send: enabled, hover, focus, disabled until there's text, loading. Enter sends, Shift + Enter adds a line. Dec 2026. Swap: `[data-composer-voice]` shows while the textarea is empty (`:placeholder-shown`, so it needs a placeholder), `[data-composer-send]` once there is text; each pops in (120ms, off with reduced motion). Pippa button: assistant-solid pill with the Pipon and 'Pippa'; while there is text (or `is-typing`) the name collapses to the mark (200ms). Private: assistant-bg fill, assistant ring and assistant send; the pill reads 'Only you will see Pippa's answer. The room won't see your question'. Recording: assistant-bg box, pulsing dot (off with reduced motion). Attachments: the box wraps and the tiles scroll sideways.",
+      "responsive": "One row, about 58px; grows to 8 lines then scrolls. Up to 720px wide, centred; full width on phones. Text is 16px on phones too (iOS zooms below 16px). On phones use the split Pippa button (PR #19): the box keeps plus and one voice/send button. 36px buttons in the box keep a 44px hit area on touch.",
       "accessibility": [
         "Visually hidden label; keyboard hint linked with `aria-describedby`.",
-        "Chips fill the box rather than sending, so people stay in control."
+        "Chips fill the box rather than sending, so people stay in control.",
+        "Pippa button: `aria-label=\"Ask Pippa privately\"`; the visible name may collapse, the label stays.",
+        "Private pill is `role=\"status\"`, announced once when the tone switches on.",
+        "Remove buttons name the file ('Remove Venice itinerary.pdf'); the attachment row has `aria-label=\"Attachments\"`.",
+        "Recording is a `role=\"group\"` ('Voice recording'): Esc cancels, focus moves to Finish, the time is `role=\"timer\"`."
       ],
       "tokens": {
         "box": [
@@ -714,22 +1213,484 @@
         "text": [
           "body-lg",
           "color-text-tertiary"
+        ],
+        "pippa / private": [
+          "color-assistant-solid",
+          "color-assistant-on-solid",
+          "color-assistant-bg",
+          "color-assistant-fg",
+          "color-assistant-border",
+          "color-focus-halo"
+        ],
+        "attachments": [
+          "radius-sm",
+          "space-16",
+          "color-surface-raised",
+          "color-surface-inverse"
+        ],
+        "motion": [
+          "duration-fast",
+          "duration-base",
+          "ease-standard"
+        ],
+        "lead": [
+          "color-list-hover"
         ]
       },
       "dependsOn": [
         "Chip",
         "IconButton",
-        "Icon"
+        "Icon",
+        "Waveform",
+        "Menu"
       ],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§12",
-        "rule": "Placeholder 'What's on your mind?'. Suggestions fill the box; they never send on their own."
+        "rule": "Placeholder 'What's on your mind?'. Suggestions fill the box; they never send on their own. Dec 2026: Private pill: 'Only you will see Pippa's answer. The room won't see your question'. Context label: 'Draft for Design team'. Pippa button: 'Pippa' (label 'Ask Pippa privately'). Recording buttons: 'Cancel recording', 'Finish recording'."
       },
       "figma": "Component `Composer`: Layout × State × Lead × Voice × Suggestions. Compact box padding 8, gap 4, radius lg.",
       "documentation": "components/docs/Composer.md",
       "preview": "components/previews/Composer.html",
       "screenshot": "visual-reference/screenshots/Composer.png"
+    },
+    {
+      "name": "ConfirmationCard",
+      "group": "Pippa",
+      "export": "ConfirmationCard",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "The finished result: check, overline (\"Booked · Mon 7 Dec\"), big value, title, provenance (\"Booked with your Pippa\"), optional receipt and Undo / Add to calendar. One card for a booking, a wrapped plan and a sent draft.",
+      "source": "Added Dec 2026. Merges PR #19 rk-booked + rk-viapippa, PR #17 gap-bundle (PlanWrap) and PR #18 rm-mvpw__sent.",
+      "anatomy": "Check disc (validated, pops in) → overline → big value (t-display-sm) → title → provenance (Pipon, assistant colour) → optional receipt (tick · part · value) → actions.",
+      "properties": [
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "booking (default) · plan · sent"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "done · moved · cancelled (proposal)"
+        },
+        {
+          "name": "overline",
+          "figmaType": "Text",
+          "values": "Booked · Mon 7 Dec / Planned / Sent to the room"
+        },
+        {
+          "name": "value",
+          "figmaType": "Text",
+          "values": "11:00 / You’re all set"
+        },
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": "Design walkthrough · 30 min"
+        },
+        {
+          "name": "via",
+          "figmaType": "Text",
+          "values": "Booked with your Pippa"
+        },
+        {
+          "name": "receipt",
+          "figmaType": "Instance swap",
+          "values": "rows: part · value"
+        },
+        {
+          "name": "actions",
+          "figmaType": "Instance swap",
+          "values": "Undo · Add to calendar · Show details"
+        }
+      ],
+      "states": "Done: validated ring and check, rises in, check pops. Moved (proposal): ink Updated tag, old value struck through. Cancelled (proposal): neutral ring, × disc, value struck through, no green.",
+      "responsive": "Max 440px; full width at 600px and below with 44px hit areas on the text buttons.",
+      "accessibility": [
+        "A section with an aria-label that reads the result (\"Booked, Mon 7 Dec. 11:00. Design walkthrough, 30 min\"); check, ticks and Pipon are aria-hidden.",
+        "Focus moves to the card when it replaces Book / Send; Undo is a real button.",
+        "Reduced motion: no rise, no pop."
+      ],
+      "tokens": {
+        "card": [
+          "color-surface-raised",
+          "color-validated-solid",
+          "radius-md"
+        ],
+        "check": [
+          "color-validated-solid",
+          "color-text-inverse"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary",
+          "color-text-tertiary"
+        ],
+        "provenance": [
+          "color-assistant-fg"
+        ],
+        "receipt": [
+          "color-validated-bg",
+          "color-validated-fg",
+          "color-border-subtle",
+          "stroke-hairline"
+        ],
+        "states": [
+          "color-border-default",
+          "color-surface-sunken"
+        ],
+        "motion": [
+          "duration-slow",
+          "ease-spring",
+          "ease-pop"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "\"<What> · <day>\" overline; provenance names who did it (\"Booked with your Pippa\"); actions are verbs (Undo, Add to calendar, Show details)."
+      },
+      "figma": "Component set `ConfirmationCard`: Variant × State; receipt row as a sub-component.",
+      "documentation": "components/docs/ConfirmationCard.md",
+      "preview": "components/previews/ConfirmationCard.html",
+      "screenshot": "visual-reference/screenshots/ConfirmationCard.png"
+    },
+    {
+      "name": "CopyButton",
+      "group": "Actions",
+      "export": "CopyButton",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "A ghost IconButton or Button that copies a value, shows 'Copied' with a check for 2s and announces it; also the copyable TextField and the content actions group.",
+      "source": "Added Dec 2026. App reskin main (CopyField in Contacts and Profile, CopyButton in Settings) and PR #17 plan tools (Copy plan · Save as PDF · Share).",
+      "anatomy": "Ghost button (sm) → copy icon / check icon → optional 'Copy' / 'Copied' label → hidden live region; icon only: 'Copied' Tooltip while copied.",
+      "properties": [
+        {
+          "name": "value",
+          "figmaType": "Text",
+          "values": "full value to copy"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "what it is: 'Agent ID', 'Plan'"
+        },
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "icon · labelled"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm · md"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "idle · copied"
+        },
+        {
+          "name": "inField",
+          "figmaType": "Boolean",
+          "values": "inside a read-only TextField"
+        }
+      ],
+      "states": "Copied: check pops in, 'Copied', color-validated-fg, reverts after 2s (another click restarts it). Content actions are tertiary until hover or focus.",
+      "responsive": "Same everywhere; 36px buttons get a 44px touch area on coarse pointers.",
+      "accessibility": [
+        "aria-label names what is copied ('Copy Agent ID') and stays the same when copied.",
+        "Polite live region says '{What} copied' once; the 'Copied' Tooltip is aria-hidden.",
+        "Content actions: role=group named for the content ('Copy, save or share the plan'); Share only where navigator.share exists.",
+        "Reduced motion: no pop."
+      ],
+      "tokens": {
+        "button": [
+          "color-text-secondary",
+          "color-text-tertiary",
+          "size-control-sm",
+          "size-target-min"
+        ],
+        "copied": [
+          "color-validated-fg",
+          "ease-pop",
+          "duration-slow",
+          "color-surface-inverse"
+        ],
+        "field": [
+          "color-surface-sunken",
+          "color-border-default",
+          "color-border-strong",
+          "font-mono"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "IconButton",
+        "TextField",
+        "Tooltip"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "Content actions (Copy · Save as PDF · Share) documented in the README.",
+        "rule": "'Copy' / 'Copied' (no exclamation mark); names 'Copy {what}'; announcement '{What} copied'; content actions 'Copy plan', 'Save as PDF', 'Share'."
+      },
+      "figma": "Component `CopyButton`: Variant (icon · labelled) × State (idle · copied) × Size; `CopyField`; `ContentActions` (gap 2, three ghost sm IconButtons).",
+      "documentation": "components/docs/CopyButton.md",
+      "preview": "components/previews/CopyButton.html",
+      "screenshot": "visual-reference/screenshots/CopyButton.png"
+    },
+    {
+      "name": "DescriptionList",
+      "group": "Data",
+      "export": "DescriptionList",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Label / value / action rows (Settings key-value facts) with an inline edit state; stacks on phones.",
+      "source": "Added Dec 2026. Reskin Settings gap-kv / gap-kvcard (Agent details, Technical details).",
+      "anatomy": "<dl> → rows: label (dt) · value (dd: text, mono, Badge) · action (dd: IconButton, CopyButton). Three columns (180px · value · 88px) with hairlines; optional flat card.",
+      "properties": [
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "Short noun"
+        },
+        {
+          "name": "value",
+          "figmaType": "Instance swap",
+          "values": "text · mono · Badge · empty"
+        },
+        {
+          "name": "action",
+          "figmaType": "Instance swap",
+          "values": "none · IconButton · CopyButton · Button"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "read · editing"
+        },
+        {
+          "name": "card",
+          "figmaType": "Boolean",
+          "values": "Flat outlined card"
+        },
+        {
+          "name": "layout",
+          "figmaType": "Variant",
+          "values": "columns · stacked"
+        },
+        {
+          "name": "actions",
+          "figmaType": "Boolean",
+          "values": "Action column on / off"
+        }
+      ],
+      "states": "Read: quiet action on the right. Editing: a small TextField replaces the value with Cancel / Save; Enter saves, Escape cancels, empty shows the field error; focus returns to the action. Copy confirms Copied in place.",
+      "responsive": "Under 600px (or pp-dl--stacked at any width) the label takes its own line, value and action share the next; empty action cells disappear.",
+      "accessibility": [
+        "Real dl / dt / dd, each pair in a div row.",
+        "Icon actions name their row (Rename agent); copy buttons carry the row in hidden text.",
+        "In edit the dt holds a label for the field."
+      ],
+      "tokens": {
+        "row": [
+          "size-control-lg",
+          "space-2",
+          "space-3",
+          "space-6",
+          "stroke-hairline",
+          "color-border-subtle"
+        ],
+        "card": [
+          "color-surface-raised",
+          "radius-md",
+          "space-1",
+          "space-4",
+          "space-5"
+        ],
+        "text": [
+          "color-text-secondary",
+          "color-text-primary",
+          "color-text-tertiary",
+          "font-mono"
+        ],
+        "action": [
+          "color-list-hover"
+        ]
+      },
+      "dependsOn": [
+        "TextField",
+        "ButtonGroup",
+        "Button",
+        "Badge",
+        "CopyButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Labels are short nouns, no colon. Dates as Wednesday 19/08/2026 at 14:32; combined facts with a middle dot. Error: Enter a name for your agent. Toast: Agent renamed."
+      },
+      "figma": "Component `DescriptionList / Row`: State × Layout, Value and Action instance swaps; Card boolean on the list.",
+      "documentation": "components/docs/DescriptionList.md",
+      "preview": "components/previews/DescriptionList.html",
+      "screenshot": "visual-reference/screenshots/DescriptionList.png"
+    },
+    {
+      "name": "DraftCard",
+      "group": "Conversation",
+      "export": "DraftCard",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Something Pippa wrote for you to send: \"Draft for Design team\", the text, Edit / Send (or \"Send to the room\"), then a sent state.",
+      "source": "Added Dec 2026. Rooms prototype PR #18: rm-pass and rm-mvpw__draft / rm-mvpw__sent (16px radius → radius-md).",
+      "anatomy": "Card → overline (t-label-sm, secondary) → draft text (t-body-md) → actions right-aligned (Edit ghost · Send primary); sent: validated \"Sent to the room\" line replaces the actions.",
+      "properties": [
+        {
+          "name": "recipient",
+          "figmaType": "Text",
+          "values": "Design team"
+        },
+        {
+          "name": "text",
+          "figmaType": "Text",
+          "values": "the draft"
+        },
+        {
+          "name": "sendLabel",
+          "figmaType": "Variant",
+          "values": "Send · Send to the room"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "draft (default) · sent"
+        }
+      ],
+      "states": "Draft: surface-default, hairline, rises in. Sent: text in secondary, \"Sent to the room\" in validated-fg with a check that stamps in.",
+      "responsive": "Max 440px; full width at 600px and below with 44px hit areas.",
+      "accessibility": [
+        "role=group labelled \"Draft for Design team\".",
+        "Send moves focus to the sent line (tabindex=-1); the check is decorative.",
+        "Reduced motion: no rise, settle or stamp."
+      ],
+      "tokens": {
+        "card": [
+          "color-surface-default",
+          "color-border-subtle",
+          "stroke-hairline",
+          "radius-md"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary"
+        ],
+        "sent": [
+          "color-validated-fg",
+          "size-icon-sm"
+        ],
+        "motion": [
+          "ease-spring",
+          "ease-pop"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "\"Draft for <recipient>\"; \"Edit\", \"Send\" / \"Send to the room\"; \"Sent to the room\"."
+      },
+      "figma": "Component set `DraftCard`: SendLabel × State.",
+      "documentation": "components/docs/DraftCard.md",
+      "preview": "components/previews/DraftCard.html",
+      "screenshot": "visual-reference/screenshots/DraftCard.png"
+    },
+    {
+      "name": "EmojiPicker",
+      "group": "Conversation",
+      "export": "EmojiPicker",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "A popover grid of emoji for the composer and for reactions, keyboard navigable (roving tabindex), with optional search.",
+      "source": "Added Dec 2026. App reskin main rk-emoji (24 Frequently used). 6 columns instead of 8 so cells are ≥ 44px; keyboard grid and search added.",
+      "anatomy": "Panel → [search] → title → grid (rows of 6 buttons) → [no results line].",
+      "properties": [
+        {
+          "name": "search",
+          "figmaType": "Boolean",
+          "values": "false · true"
+        },
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "above · below · inline"
+        },
+        {
+          "name": "selected",
+          "figmaType": "Text",
+          "values": "your emoji (from a reaction)"
+        },
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": "Frequently used"
+        }
+      ],
+      "states": "Cell: rest, hover, focus, yours. Panel: open (fade and rise), no results status.",
+      "responsive": "320px; the composer's width at 600px and below (still 6 per row).",
+      "accessibility": [
+        "Panel is role=dialog; Escape closes and returns focus to the trigger.",
+        "Grid is role=grid with rows and gridcells; one tab stop, arrow keys, Home / End, Ctrl + Home / End.",
+        "Each emoji has a name; no results announced in a status line.",
+        "Reduced motion: no rise."
+      ],
+      "tokens": {
+        "panel": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "stroke-hairline",
+          "shadow-md",
+          "radius-md",
+          "space-3",
+          "z-dropdown"
+        ],
+        "title": [
+          "color-text-tertiary"
+        ],
+        "cell": [
+          "radius-xs",
+          "size-target-min",
+          "color-list-hover",
+          "color-list-selected",
+          "color-focus-ring",
+          "stroke-focus"
+        ],
+        "motion": [
+          "duration-base",
+          "duration-fast",
+          "ease-standard"
+        ]
+      },
+      "dependsOn": [
+        "SearchField"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "“Frequently used”, “Search emoji”, “No emoji match “{query}””. Emoji names as in the prototype."
+      },
+      "figma": "Component `EmojiPicker`: Search boolean, Placement; cell sub-component Rest / Hover / Focus / Yours.",
+      "documentation": "components/docs/EmojiPicker.md",
+      "preview": "components/previews/EmojiPicker.html",
+      "screenshot": "visual-reference/screenshots/EmojiPicker.png"
     },
     {
       "name": "EmptyState",
@@ -738,13 +1699,13 @@
       "kind": "component",
       "origin": "Added",
       "summary": "Explains why a space is empty and what to do next.",
-      "source": "Added; uses the calm voice from the PDF ('Less noise. Better choices.').",
+      "source": "Added; uses the calm voice from the PDF ('Less noise. Better choices.'). Dec 2026: art slot (`pp-empty__art--media`) instead of the icon circle, for illustrations, glow marks or photos (the audit: EmptyState always drew an icon circle).",
       "anatomy": "Icon in a sage circle → title → description → actions.",
       "properties": [
         {
           "name": "icon",
           "figmaType": "Instance swap",
-          "values": "Brand icons preferred"
+          "values": "Instance swap (circle) or art (`pp-empty__art--media`: image or SVG, no circle)"
         },
         {
           "name": "title / description",
@@ -762,16 +1723,20 @@
           "values": "page · compact"
         }
       ],
-      "states": "Static.",
+      "states": "Static. Dec 2026. Art: no circle or fill, 160px wide (72px compact), images get soft corners (`radius-lg`, `radius-md` compact). Paired light / dark images (`pp-brandmark--on-light` / `--on-dark`) switch with the theme.",
       "responsive": "Centred, max 440px. Compact size inside cards and lists.",
       "accessibility": [
         "Title is a real heading (`headingLevel`).",
-        "Primary action is the most useful next step, not a dead end."
+        "Primary action is the most useful next step, not a dead end.",
+        "Art is decorative (`aria-hidden`, empty alt); the title carries the meaning."
       ],
       "tokens": {
         "art": [
           "color-surface-accent",
-          "color-text-primary"
+          "color-text-primary",
+          "radius-lg",
+          "radius-md",
+          "space-1"
         ],
         "text": [
           "title-md",
@@ -791,6 +1756,85 @@
       "documentation": "components/docs/EmptyState.md",
       "preview": "components/previews/EmptyState.html",
       "screenshot": "visual-reference/screenshots/EmptyState.png"
+    },
+    {
+      "name": "FindBar",
+      "group": "Conversation",
+      "export": "FindBar",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Search in a chat: the SearchField, a counter ('2 of 7'), up / down and close; inline in the header or compact on phones, with highlighted matches.",
+      "source": "Added Dec 2026. App reskin main, in-chat search (PR #12: FindField, FindNav, useChatFind, gap-find*).",
+      "anatomy": "Group → SearchField → counter → up / down ghost IconButtons → close (inline) or Cancel (compact). Matches: mark.pp-hit, current .is-current, its message flashes once (.pp-found).",
+      "properties": [
+        {
+          "name": "layout",
+          "figmaType": "Variant",
+          "values": "inline · compact"
+        },
+        {
+          "name": "query",
+          "figmaType": "Text",
+          "values": "what's typed"
+        },
+        {
+          "name": "count",
+          "figmaType": "Number",
+          "values": "matches"
+        },
+        {
+          "name": "current",
+          "figmaType": "Number",
+          "values": "1 = newest"
+        }
+      ],
+      "states": "Counter: empty (slot kept) · '2 of 7' · '1 match' · 'No matches'. Arrows disable at each end (glyph only, faded).",
+      "responsive": "Inline while the chat panel is 40em or wider (field ≥ 200px, fixed counter slot). Compact: header row field + Cancel; results bar replaces the composer (draft kept), above the on-screen keyboard.",
+      "accessibility": [
+        "role=group 'Search this chat'; input type=search with aria-keyshortcuts.",
+        "Visible counter aria-hidden; hidden role=status says '2 of 7 matching messages'.",
+        "Up older, Down newer, Enter / Shift+Enter, Escape closes; focus moves to the other arrow when one disables; closing returns focus to the search icon.",
+        "Reduced motion: no flash."
+      ],
+      "tokens": {
+        "bar": [
+          "space-1",
+          "space-4",
+          "size-control-md",
+          "size-target-min"
+        ],
+        "counter": [
+          "t-label-md",
+          "color-text-secondary"
+        ],
+        "arrows": [
+          "color-text-disabled"
+        ],
+        "resultsBar": [
+          "color-surface-default",
+          "color-border-subtle"
+        ],
+        "highlight": [
+          "color-highlight",
+          "color-highlight-current",
+          "color-surface-raised"
+        ]
+      },
+      "dependsOn": [
+        "SearchField",
+        "IconButton",
+        "Button",
+        "Tooltip"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "'Search this chat'; '2 of 7', '1 match', 'No matches'; 'Previous match (older)', 'Next match (newer)', 'Close search', 'Cancel'."
+      },
+      "figma": "Component `FindBar`: Layout (inline · compact) × Result (empty · several · one · none); `FindResultsBar`; text styles Highlight / Highlight current.",
+      "documentation": "components/docs/FindBar.md",
+      "preview": "components/previews/FindBar.html",
+      "screenshot": "visual-reference/screenshots/FindBar.png"
     },
     {
       "name": "Icon",
@@ -855,7 +1899,7 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "A circular button with one icon and a required accessible label, for compact or repeated actions.",
-      "source": "PDF: round arrow and play/pause/stop/record controls. Added: ghost and outline variants, label requirement, toggle (`pressed`) support.",
+      "source": "PDF: round arrow and play/pause/stop/record controls. Added: ghost and outline variants, label requirement, toggle (`pressed`) support. Dec 2026: soft, text (xs 28px) and danger ghost variants and the done state, as Button (PR #17 `gap-soft`, PR #18 `rm-tbtn is-icon`, reskin `rk-text-danger`).",
       "anatomy": "Circle container → icon → [spinner].",
       "properties": [
         {
@@ -871,12 +1915,12 @@
         {
           "name": "variant",
           "figmaType": "Variant",
-          "values": "primary · tonal · outline · accent · ghost"
+          "values": "primary · tonal · outline · accent · ghost · soft · text · danger-ghost"
         },
         {
           "name": "size",
           "figmaType": "Variant",
-          "values": "sm 36 · md 44 · lg 56"
+          "values": "xs 28 · sm 36 · md 44 · lg 56"
         },
         {
           "name": "pressed",
@@ -889,12 +1933,13 @@
           "values": "as Button"
         }
       ],
-      "states": "Same as Button. Toggle icon buttons also expose `aria-pressed` and change icon (mic ↔ mic-off).",
-      "responsive": "Fixed size; keep at least `space-2` between neighbours.",
+      "states": "Same as Button. Toggle icon buttons also expose `aria-pressed` and change icon (mic ↔ mic-off). Dec 2026. Soft, text and danger ghost behave as in Button. xs is 28 × 28 with 14px icons (row tools: copy, reply, more). Done swaps the icon for a check and the label for the past tense ('Copied').",
+      "responsive": "Fixed size; keep at least `space-2` between neighbours. xs keeps a 44px hit area on touch (`::after`).",
       "accessibility": [
         "Always provide `label`.",
         "Use `pressed` only for true toggles; for voice record use the Voice components (stage 3d).",
-        "Group related controls with `ButtonGroup` and a group label."
+        "Group related controls with `ButtonGroup` and a group label.",
+        "xs icon buttons sit close together; give each a Tooltip and keep at least 4px between them."
       ],
       "tokens": {
         "same as Button": [
@@ -902,6 +1947,18 @@
           "radius-full",
           "size-control-*",
           "size-icon-*"
+        ],
+        "soft": [
+          "color-text-primary (color-mix 5 / 9%)"
+        ],
+        "text": [
+          "color-list-hover",
+          "color-list-selected",
+          "radius-xs"
+        ],
+        "danger-ghost": [
+          "color-feedback-error-fg",
+          "color-feedback-error-bg"
         ]
       },
       "dependsOn": [
@@ -918,13 +1975,159 @@
       "screenshot": "visual-reference/screenshots/IconButton.png"
     },
     {
+      "name": "InlineNote",
+      "group": "Feedback",
+      "export": "InlineNote",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "An icon and one line inside content: warning, info, neutral or agent-down (\"No times from Ines: Ines’s calendar isn’t shared with this room.\").",
+      "source": "Added Dec 2026. Merges PR #17 gap-deck__warn, PR #19 rk-card__note, PR #18 rm-agentdown and the reskin's inline notes.",
+      "anatomy": "Icon (16px, 20px at md) → text (13/18 secondary, 15/22 at md). Agent-down adds a dashed box.",
+      "properties": [
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "warning · info · neutral · agent-down"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "sm (default) · md"
+        },
+        {
+          "name": "icon",
+          "figmaType": "Instance swap",
+          "values": "alert · info · any · clock"
+        },
+        {
+          "name": "text",
+          "figmaType": "Text",
+          "values": "one sentence"
+        }
+      ],
+      "states": "Static. Only the icon carries colour (warning amber, info mist, neutral tertiary); agent-down has a dashed box.",
+      "responsive": "Fills its container; text wraps under itself. Agent-down is full width on phones.",
+      "accessibility": [
+        "Plain text; the icon is aria-hidden, the words carry the meaning.",
+        "Announce a note that appears later through the surrounding live region."
+      ],
+      "tokens": {
+        "text": [
+          "font-text",
+          "color-text-secondary"
+        ],
+        "icon": [
+          "size-icon-sm",
+          "size-icon-md",
+          "color-feedback-warning-fg",
+          "color-feedback-info-fg",
+          "color-text-tertiary"
+        ],
+        "agent-down": [
+          "color-border-strong",
+          "stroke-hairline",
+          "radius-sm"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "One plain sentence saying what isn't certain or why something is missing: \"Flight times and fares for these dates aren’t confirmed yet.\""
+      },
+      "figma": "Component set `InlineNote`: Tone × Size.",
+      "documentation": "components/docs/InlineNote.md",
+      "preview": "components/previews/InlineNote.html",
+      "screenshot": "visual-reference/screenshots/InlineNote.png"
+    },
+    {
+      "name": "Link",
+      "group": "Navigation",
+      "export": "Link",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Inline text link (always underlined), standalone link, external indicator with hidden (opens in a new tab), and BackLink; on-dark variant.",
+      "source": "Added Dec 2026. Reskin rk-link; spaces / Whisper wx-link and wx-back.",
+      "anatomy": "Inline: underlined text. Standalone: medium text [· icon]. External: text · external icon · hidden text. BackLink: arrow-left · label.",
+      "properties": [
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "inline · standalone · back"
+        },
+        {
+          "name": "external",
+          "figmaType": "Boolean",
+          "values": "Icon + hidden (opens in a new tab)"
+        },
+        {
+          "name": "surface",
+          "figmaType": "Variant",
+          "values": "default · on-dark"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "rest · hover · focus"
+        }
+      ],
+      "states": "Inline: color-text-link, underline thickens on hover. Standalone: underline on hover. BackLink: secondary, primary + underline on hover. Focus: 2px ring, offset 2px.",
+      "responsive": "Inline wraps with its sentence; standalone and BackLink are 32px with a 44px target.",
+      "accessibility": [
+        "Never colour alone: inline links are underlined.",
+        "External: decorative icon plus pp-vh (opens in a new tab); rel=noopener noreferrer.",
+        "Link text names the destination; a button styled as a link keeps button semantics."
+      ],
+      "tokens": {
+        "text": [
+          "color-text-link",
+          "color-text-secondary",
+          "color-text-primary",
+          "color-text-on-glass"
+        ],
+        "shape": [
+          "radius-xs",
+          "radius-sm",
+          "space-1",
+          "space-2",
+          "space-8",
+          "size-target-min"
+        ],
+        "line": [
+          "stroke-hairline",
+          "stroke-focus"
+        ],
+        "focus": [
+          "color-focus-ring"
+        ],
+        "motion": [
+          "duration-fast",
+          "ease-standard"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Destination or action in sentence case, no full stop, never click here; hidden text exactly (opens in a new tab)."
+      },
+      "figma": "Component `Link`: Variant × State × Surface, External boolean.",
+      "documentation": "components/docs/Link.md",
+      "preview": "components/previews/Link.html",
+      "screenshot": "visual-reference/screenshots/Link.png"
+    },
+    {
       "name": "Listbox",
       "group": "Navigation",
       "export": "Listbox",
       "kind": "component",
       "origin": "Added",
       "summary": "Custom dropdown select for choosing one or several values with icons and descriptions.",
-      "source": "Added; completes the form Select with a styled popup. Use native Select when options are plain text.",
+      "source": "Added; completes the form Select with a styled popup. Use native Select when options are plain text. Dec 2026 fix: the chevron sat 1px from the border (the select control drops its right padding for the native chevron); the Listbox trigger now has 16px (sm 12px) right padding, matching Select.",
       "anatomy": "Label → field-styled trigger (icon · value · chevron) → popover listbox → options (icon · label · description · check).",
       "properties": [
         {
@@ -953,7 +2156,7 @@
           "values": "sm · md · lg (as TextField)"
         }
       ],
-      "states": "Selected options use the selection signal: lilac fill, check, medium weight. Keyboard-active option gets an outline (ring inside the lilac when also selected).",
+      "states": "Selected options use the selection signal: lilac fill, check, medium weight. Keyboard-active option gets an outline (ring inside the lilac when also selected). Dec 2026. Chevron inset: 16px at md and lg, 12px at sm, same as the native Select. The open list is never narrower than the trigger (see Menu).",
       "responsive": "Popup matches trigger width. On phones with many options, prefer a bottom sheet (stage 3c).",
       "accessibility": [
         "Button with `aria-haspopup=listbox`; `role=listbox`, `option`, `aria-selected`, `aria-activedescendant`.",
@@ -962,7 +2165,9 @@
       ],
       "tokens": {
         "trigger": [
-          "(as TextField)"
+          "(as TextField)",
+          "space-4",
+          "space-3"
         ],
         "popover": [
           "color-surface-raised",
@@ -987,6 +2192,120 @@
       "documentation": "components/docs/Listbox.md",
       "preview": "components/previews/Listbox.html",
       "screenshot": "visual-reference/screenshots/Listbox.png"
+    },
+    {
+      "name": "ListRow",
+      "group": "Data",
+      "export": "ListRow",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Settings, contact and action rows (lead, label, sub line, trailing value / Switch / Badge / chevron / menu), grouped by ListGroup in a flat card with hairline dividers.",
+      "source": "Added Dec 2026. Reskin gap-row in rk-profile__nav / gap-appcard (Profile, Details, Contacts, Settings), Mute durations, member rows; Home gap-do (PR #16). Replaces their hex hover / selected fills.",
+      "anatomy": "ListGroup: [heading · description] → card → rows. ListRow: [lead: icon in 32px slot · Avatar · icon disc] → label · [sub] → [trail: value · Badge · Switch · menu · chevron]; expandable rows open a panel of option rows below.",
+      "properties": [
+        {
+          "name": "lead",
+          "figmaType": "Instance swap",
+          "values": "none · icon · Avatar · icon disc"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "One line"
+        },
+        {
+          "name": "sub",
+          "figmaType": "Text",
+          "values": "Optional second line"
+        },
+        {
+          "name": "trail",
+          "figmaType": "Instance swap",
+          "values": "none · value · Badge · Switch · Button · menu IconButton · chevron"
+        },
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "default · danger"
+        },
+        {
+          "name": "kind",
+          "figmaType": "Variant",
+          "values": "link · button · expandable · option · static · action"
+        },
+        {
+          "name": "state",
+          "figmaType": "Variant",
+          "values": "rest · hover · pressed · focus · selected · disabled"
+        },
+        {
+          "name": "ListGroup variant",
+          "figmaType": "Variant",
+          "values": "card · plain"
+        }
+      ],
+      "states": "Hover color-list-hover; pressed and selected color-list-selected, dividers hide beside them. Focus ring inside the row. Disabled: text-disabled. Danger: error text, error-bg hover. Expandable: aria-expanded, chevron turns, options act at once and close; Escape closes and refocuses the row.",
+      "responsive": "56px rows (more with a sub line), every row ≥44px. Under 600px side padding 12px and long values truncate.",
+      "accessibility": [
+        "Drill-in rows are links, in-place rows buttons; rows with their own controls use a stretched pp-listrow__hit with the accessible name.",
+        "Switch rows: aria-labelledby the label, aria-describedby the sub line. Menu buttons name their row.",
+        "Cards without a heading get role=group and a label; the action list is a labelled ul of buttons.",
+        "Reduced motion: no fill or chevron transitions."
+      ],
+      "tokens": {
+        "row": [
+          "size-control-lg",
+          "size-control-md",
+          "space-2",
+          "space-3",
+          "space-4",
+          "radius-sm",
+          "radius-md"
+        ],
+        "fill": [
+          "color-list-hover",
+          "color-list-selected",
+          "color-feedback-error-bg"
+        ],
+        "card": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "stroke-hairline",
+          "space-1"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary",
+          "color-text-tertiary",
+          "color-text-disabled",
+          "color-feedback-error-fg"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ],
+        "motion": [
+          "duration-fast",
+          "duration-base",
+          "ease-standard"
+        ]
+      },
+      "dependsOn": [
+        "Avatar",
+        "Badge",
+        "Switch",
+        "Button",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Sentence-case labels, no full stop; the sub line states the current state (Notifications are on). Durations: For 8 hours, For 1 week, Until I unmute. Actions with outcomes: Set a reminder · Reminds you on time."
+      },
+      "figma": "Component `ListRow`: Kind × Tone × State, Lead and Trail instance swaps, Sub boolean. `ListGroup`: card frame with Heading / Description booleans and a Plain variant.",
+      "documentation": "components/docs/ListRow.md",
+      "preview": "components/previews/ListRow.html",
+      "screenshot": "visual-reference/screenshots/ListRow.png"
     },
     {
       "name": "MediaCard",
@@ -1051,13 +2370,101 @@
       "screenshot": "visual-reference/screenshots/MediaCard.png"
     },
     {
+      "name": "MentionMenu",
+      "group": "Conversation",
+      "export": "MentionMenu",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "The @ list above the composer; each option says what the mention does (notifies a person, the Room Agent answers in the room, Pippa answers only you).",
+      "source": "Added Dec 2026. PR #19 MENTIONS + rk-atmenu (most recent, kept) and PR #18 rm-mention, rebuilt on the Listbox / Popover look with keyboard support.",
+      "anatomy": "Popover above the composer → listbox → options: lead (Avatar sm · Room Agent dashed mark · Pipon disc) · '@Name' (+ Agent badge) · description.",
+      "properties": [
+        {
+          "name": "options",
+          "figmaType": "List",
+          "values": "key, kind (person · agent · pippa), person, description"
+        },
+        {
+          "name": "query",
+          "figmaType": "Text",
+          "values": "text after @, filters by name start"
+        },
+        {
+          "name": "activeIndex",
+          "figmaType": "Number",
+          "values": "first option on open"
+        },
+        {
+          "name": "width",
+          "figmaType": "Variant",
+          "values": "composer (default, phones) · fixed 320px"
+        }
+      ],
+      "states": "Active option: list-selected fill + 2px inset focus ring. @Pippa: assistant tint, 'Only you can see the answer'. No match: menu closes. Escape: closed until the text changes.",
+      "responsive": "Spans the composer on phones and in rooms; fixed 320px option for wide desktop composers. 52px options; max 320px tall, then scrolls.",
+      "accessibility": [
+        "Focus stays in the textarea: aria-autocomplete=list, aria-controls, aria-activedescendant on the active option (removed when closed).",
+        "role=listbox (aria-label 'Mention'), options role=option, aria-selected on the active one.",
+        "Down/Up move (wrap), Enter or Tab picks, Escape closes; a polite status announces the count and the added mention.",
+        "Leads decorative; reduced motion: no rise."
+      ],
+      "tokens": {
+        "popover": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "shadow-md",
+          "radius-lg"
+        ],
+        "option": [
+          "radius-md",
+          "color-list-selected",
+          "color-focus-ring"
+        ],
+        "text": [
+          "t-label-md",
+          "t-body-sm",
+          "color-text-tertiary"
+        ],
+        "leads": [
+          "size-icon-xl",
+          "color-border-strong",
+          "color-assistant-solid",
+          "color-assistant-on-solid"
+        ],
+        "pippa": [
+          "color-assistant-bg",
+          "color-assistant-fg"
+        ],
+        "motion": [
+          "duration-base",
+          "ease-spring"
+        ]
+      },
+      "dependsOn": [
+        "Popover",
+        "Listbox",
+        "Avatar",
+        "Badge",
+        "Composer"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "@Pippa: 'Only you can see the answer'. @Design team: 'Room Agent · answers in the room' + Agent badge. People: 'Notifies Maya'. Order: Pippa, the room's agent, people."
+      },
+      "figma": "Component `MentionMenu` with `MentionOption`: Kind (person · agent · pippa) × State (rest · active); option min height 52, padding 8/12, gap 12.",
+      "documentation": "components/docs/MentionMenu.md",
+      "preview": "components/previews/MentionMenu.html",
+      "screenshot": "visual-reference/screenshots/MentionMenu.png"
+    },
+    {
       "name": "Menu",
       "group": "Navigation",
       "export": "Menu",
       "kind": "component",
       "origin": "Added",
       "summary": "A short list of actions that opens from a button: options, sorting, view settings.",
-      "source": "Added (the PDF has a 'more' affordance but no menu design).",
+      "source": "Added (the PDF has a 'more' affordance but no menu design). Dec 2026 (audit bug list): opens upward when there's no room below, never narrower than its trigger, compact size for sm triggers.",
       "anatomy": "Trigger (Button or IconButton) → popover → items (icon · label · description · shortcut), groups, separators, checkable items.",
       "properties": [
         {
@@ -1084,14 +2491,25 @@
           "name": "treatment",
           "figmaType": "Variant",
           "values": "solid (default) · glass (over imagery only)"
+        },
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "bottom (default) · top (`pp-menu--up` or `data-placement=\"top\"` / `\"top-end\"`)"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "md (44px rows) · sm (`pp-popover--sm`, 36px rows)"
         }
       ],
-      "states": "Active item = sunken fill (focus ring when moved by keyboard). Danger = terracotta text, error fill when active. Checked items use the selection signal: lilac fill + check.",
-      "responsive": "Popover 220–320px, max 320px tall then scrolls. On phones, long or complex menus should open as a bottom sheet (stage 3c).",
+      "states": "Active item = sunken fill (focus ring when moved by keyboard). Danger = terracotta text, error fill when active. Checked items use the selection signal: lilac fill + check. Dec 2026. Up: anchored to the trigger's top edge (6px gap), grows from the bottom (`pp-pop-up`, off with reduced motion). Width: `min-width: max(220px, 100%)` of the trigger's wrapper, so a wide trigger gets a menu at least as wide.",
+      "responsive": "Popover 220–320px, max 320px tall then scrolls. On phones, long or complex menus should open as a bottom sheet (stage 3c). Placement needs a script change (not made here). `js/core.js` does not position menus; the app (and `reference/react`) should measure on open: if `trigger.bottom + menu.offsetHeight + 8 > innerHeight` and there is more room above, set `data-placement=\"top\"` (or `top-end` with align end) on the menu, and clear it on close. Re-check on resize and scroll while open.",
       "accessibility": [
         "`aria-haspopup=menu`, `aria-expanded`; `role=menu`, `menuitem`, `menuitemcheckbox`, `menuitemradio`.",
         "Arrow keys, Home, End, type-ahead; Enter or Space selects; Esc closes and returns focus to the trigger; click outside closes.",
-        "Destructive items are never first and say what they delete."
+        "Destructive items are never first and say what they delete.",
+        "Opening upward doesn't change keyboard order: ArrowDown still moves to the next item, Home / End to first / last."
       ],
       "tokens": {
         "popover": [
@@ -1121,6 +2539,11 @@
         "danger": [
           "color-feedback-error-fg",
           "color-feedback-error-bg"
+        ],
+        "placement": [
+          "space-2",
+          "radius-sm (sm rows)",
+          "size-control-sm"
         ]
       },
       "dependsOn": [
@@ -1145,7 +2568,7 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Focused dialog that blocks the page until the person decides; also destructive confirmations.",
-      "source": "PDF: 'Save your day' approval card (Save to calendar / Edit). Added: sizes, destructive alertdialog, glass option, mobile bottom presentation.",
+      "source": "PDF: 'Save your day' approval card (Save to calendar / Edit). Added: sizes, destructive alertdialog, glass option, mobile bottom presentation. Dec 2026: confirm-dialog layout (`pp-modal--confirm`) and two fixes at 420px and below: the close button no longer takes a row of its own when there's no icon, and actions share a row instead of always stacking.",
       "anatomy": "Scrim → dialog (icon · title · description · close → body → footer ButtonGroup).",
       "properties": [
         {
@@ -1161,7 +2584,7 @@
         {
           "name": "tone",
           "figmaType": "Variant",
-          "values": "default · danger (alertdialog)"
+          "values": "default · danger (alertdialog) · confirm (`pp-modal--confirm`)"
         },
         {
           "name": "icon",
@@ -1179,12 +2602,13 @@
           "values": "Scrim click closes (never for danger)"
         }
       ],
-      "states": "Enters with a 240ms rise and scale. Danger: terracotta icon, safe action focused first, scrim click does nothing.",
-      "responsive": "Below 600px it docks to the bottom as a sheet with stacked full-width buttons (primary on top).",
+      "states": "Enters with a 240ms rise and scale. Danger: terracotta icon, safe action focused first, scrim click does nothing. Dec 2026. Confirm: 400px, no icon and no close button, title + one-line consequence, Cancel then the action, both filling the row; `role=\"alertdialog\"`, no scrim dismiss. Focus starts on Cancel (mark it `data-autofocus`; the app focuses it on open), so Enter never confirms by accident; Esc cancels. At ≤ 420px (container) and on phones (≤ 599px) actions share the row (`flex: 1 1 auto`) and wrap with the primary on top only when the labels don't fit.",
+      "responsive": "Below 600px it docks to the bottom as a sheet with stacked full-width buttons (primary on top). Narrow fix: with no icon, title and close share the first row; with an icon, icon and close share it and the title moves below.",
       "accessibility": [
         "`role=dialog`/`alertdialog`, `aria-modal`, labelled and described.",
         "Focus moves in (`data-autofocus` or first control), Tab is trapped, Esc closes, focus returns to the trigger, page scroll locks.",
-        "One modal at a time."
+        "One modal at a time.",
+        "Confirm: `alertdialog` with `aria-describedby` on the consequence; initial focus on Cancel (the safe action); focus returns to the trigger on close."
       ],
       "tokens": {
         "scrim": [
@@ -1211,6 +2635,10 @@
         "type": [
           "title-md",
           "body-md"
+        ],
+        "confirm": [
+          "space-5",
+          "space-6"
         ]
       },
       "dependsOn": [
@@ -1220,7 +2648,7 @@
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§5, §8, §11",
-        "rule": "Title is the decision; description states the consequence and who can see it. Destructive: question title, consequence, 'Keep …' before 'Delete …'."
+        "rule": "Title is the decision; description states the consequence and who can see it. Destructive: question title, consequence, 'Keep …' before 'Delete …'. Dec 2026: Confirm: the title asks the question ('Leave Design team?'), the description states the consequence, the action repeats the verb ('Leave room'), the other button is 'Cancel'."
       },
       "figma": "Component set `Modal`: Size × Tone × Treatment, booleans Icon / Body / Footer. Auto Layout vertical, Fill (max per size) × Hug, padding 24, gap 20, radius xl, effect shadow-lg. Scrim is a separate `Overlay` frame; use Figma 'Open overlay' with background dim.",
       "documentation": "components/docs/Modal.md",
@@ -1416,6 +2844,93 @@
       "screenshot": "visual-reference/screenshots/OverviewCard.png"
     },
     {
+      "name": "Pager",
+      "group": "Navigation",
+      "export": "Pager",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Page dots with the current one a short pill, or a vertical rail; indicator, buttons (aria-current) or tabs; on-glass. The Home smile ArcSelector becomes its arc form later.",
+      "source": "Added Dec 2026. Life Ring ring-dots / ring-rail and Home rk-deck__dots. Sizes from Life Ring (6 / 18 / 6).",
+      "anatomy": "[previous] → dots (current elongated) → [next]; hidden 3 of 12 when not interactive.",
+      "properties": [
+        {
+          "name": "count",
+          "figmaType": "Number",
+          "values": "Dots shown (≤7)"
+        },
+        {
+          "name": "current",
+          "figmaType": "Number",
+          "values": "Page in front"
+        },
+        {
+          "name": "variant",
+          "figmaType": "Variant",
+          "values": "dots · line · rail"
+        },
+        {
+          "name": "mode",
+          "figmaType": "Variant",
+          "values": "indicator · buttons · tabs"
+        },
+        {
+          "name": "steps",
+          "figmaType": "Boolean",
+          "values": "Previous / next buttons"
+        },
+        {
+          "name": "surface",
+          "figmaType": "Variant",
+          "values": "default · on-glass"
+        }
+      ],
+      "states": "Rest color-border-strong; current an 18px pill in color-text-primary, easing over duration-slow. Interactive: hover tertiary, focus ring.",
+      "responsive": "Fixed size; interactive dots get 44px-tall targets; swiping and previous / next are primary on touch. The rail hides while listening or with a panel open.",
+      "accessibility": [
+        "Indicator: dots aria-hidden, pp-vh 3 of 12.",
+        "Buttons: named Card 2 of 4, current aria-current=true, inside a labelled nav.",
+        "Tabs: role=tablist / tab, aria-selected, roving tabindex, Left / Right / Home / End.",
+        "Reduced motion: no width animation."
+      ],
+      "tokens": {
+        "dots": [
+          "color-border-strong",
+          "color-text-primary",
+          "color-text-tertiary",
+          "radius-full",
+          "space-1",
+          "space-2"
+        ],
+        "on-glass": [
+          "color-text-on-glass"
+        ],
+        "target": [
+          "size-target-min"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ],
+        "motion": [
+          "duration-slow",
+          "ease-standard"
+        ]
+      },
+      "dependsOn": [
+        "Button",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Hidden position 3 of 12; dots Card 2 of 4 (or the page's name in tabs); steps Previous card, Next card."
+      },
+      "figma": "Component `Pager`: Variant × Mode × Surface with Count and Current; `Pager / Dot` states.",
+      "documentation": "components/docs/Pager.md",
+      "preview": "components/previews/Pager.html",
+      "screenshot": "visual-reference/screenshots/Pager.png"
+    },
+    {
       "name": "PermissionRequest",
       "group": "Pippa",
       "export": "PermissionRequest",
@@ -1482,6 +2997,68 @@
       "documentation": "components/docs/PermissionRequest.md",
       "preview": "components/previews/PermissionRequest.html",
       "screenshot": "visual-reference/screenshots/PermissionRequest.png"
+    },
+    {
+      "name": "PiponGlass",
+      "group": "Pippa",
+      "export": "PiponGlass",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "The brand's 3D glass Pipon, breathing with light drifting inside it (welcome screen, Whisper header, launcher); sizes 40 / 60 / 72 / 120.",
+      "source": "Added Dec 2026. Reskin welcome (PR #11 animated glass Pipon, rk-glasspipon / rk-refract) and Home (rk-glasspipon--live). Render clean-glass-09 cut out, copied to components/PiponGlass/.",
+      "anatomy": "Glass PNG (floor light faded) → live only: depth (olive cores) · refraction (ivory, champagne, mint cores) · halo arcs, all clipped to the render and soft-light blended.",
+      "properties": [
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "40 · 60 · 72 · 120"
+        },
+        {
+          "name": "live",
+          "figmaType": "Boolean",
+          "values": "Breath and moving light"
+        },
+        {
+          "name": "fade",
+          "figmaType": "Boolean",
+          "values": "Floor-light fade (off on plates)"
+        }
+      ],
+      "states": "Static: the glass alone. Live: one seamless 7s loop; breath 1 → 1.026 round its base; cores orbit (7s both ways, 3.5s); light breathes .85 → 1. The glass itself never animates.",
+      "responsive": "Fixed sizes from space tokens; Home uses 120 wide and 72 on phones; 40 without fade in plates.",
+      "accessibility": [
+        "Decorative: aria-hidden, alt empty.",
+        "Reduced motion: all animation off.",
+        "Never the only sign Pippa is working."
+      ],
+      "tokens": {
+        "size": [
+          "space-10",
+          "space-12",
+          "space-3",
+          "space-16",
+          "space-2",
+          "space-24",
+          "space-6"
+        ],
+        "light": [
+          "palette-neutral-0",
+          "palette-amber-100",
+          "palette-spectral-mint",
+          "palette-olive-500",
+          "palette-green-600"
+        ]
+      },
+      "dependsOn": [],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "No copy of its own; on the welcome screen it sits above Where should we start?"
+      },
+      "figma": "Component `PiponGlass`: Size × Live; motion documented in the README (CSS or Lottie). Status: proposal for dark mode (render cut for light surfaces).",
+      "documentation": "components/docs/PiponGlass.md",
+      "preview": "components/previews/PiponGlass.html",
+      "screenshot": "visual-reference/screenshots/PiponGlass.png"
     },
     {
       "name": "PiponThinking",
@@ -1599,13 +3176,129 @@
       "screenshot": "visual-reference/screenshots/PlanFlow.png"
     },
     {
+      "name": "PlanPasses",
+      "group": "Pippa",
+      "export": "PlanPasses",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Status: proposal. A multi-part plan as a headline (title, takeaway, \"my guess\" detail chips) and a stack of passes, each with a big art value and a body, checked with \"Looks good\".",
+      "source": "Added Dec 2026, proposal. Planning prototype PR #17 v4: gap-head, gap-stack, gap-pass (app.js 387–567, app.css ~1463–1840). Differs from PlanFlow (a timeline you edit) and ApprovalCard (one yes).",
+      "anatomy": "PlanHeadline: title (t-display-md) → Updated tag + change line → takeaway → Plan details chips (guess dashed) → hint. PlanPass: head button (index 01 / validated check · overline · Updated · chevron) → art (pick · stat · route · timeline) → body region (facts · hours dl · steps ol · findings + sources + \"+N more\" · warning · actions). Ending pass. Hidden status.",
+      "properties": [
+        {
+          "name": "title",
+          "figmaType": "Text",
+          "values": "Dinner in Lisbon"
+        },
+        {
+          "name": "changed",
+          "figmaType": "Text",
+          "values": "optional change line with Updated tag"
+        },
+        {
+          "name": "facts",
+          "figmaType": "Instance swap",
+          "values": "chips, guess Boolean per chip"
+        },
+        {
+          "name": "pass.art",
+          "figmaType": "Variant",
+          "values": "pick · stat · route · timeline"
+        },
+        {
+          "name": "pass.state",
+          "figmaType": "Variant",
+          "values": "closed · open · checked · checked + open"
+        },
+        {
+          "name": "pass.updated",
+          "figmaType": "Boolean",
+          "values": "ink Updated tag + highlight"
+        },
+        {
+          "name": "pass.body",
+          "figmaType": "Slot",
+          "values": "facts · hours · steps · findings · warning · actions"
+        },
+        {
+          "name": "end",
+          "figmaType": "Variant",
+          "values": "waiting (\"2 of 4 checked…\") · all checked (\"You’re all set\")"
+        }
+      ],
+      "states": "Closed: head only, tucked 10px under the next. Open: one at a time, lifted, art 26/32 (stat 36/40). Checked: index becomes a validated check, the pass settles back. Updated: ink tag + one warm highlight. All checked: ending turns validated, \"You’re all set\". Deal-in and settle with ease-spring; off under reduced motion.",
+      "responsive": "Max 560px. Wide: Looks good at its own width, ending actions side by side. Phones (≤600px): 16px padding, full-width Looks good, chips scroll in one row.",
+      "accessibility": [
+        "Each pass is a section labelled \"Where to eat, 1 of 4\" (+ checked / updated); the head is a button with aria-expanded and aria-controls; the closed body is inert.",
+        "Route art reads \"OTP to TSF\" (hidden \" to \", path aria-hidden). Checked index has hidden \"Checked: \".",
+        "Detail chips in role=group \"Plan details\"; guesses named \"…, my guess\", never dashes alone.",
+        "Hidden role=status: \"Flights checked. 2 of 4.\". Reduced motion: no deal-in, stamp, ripple, highlight or lift."
+      ],
+      "tokens": {
+        "headline": [
+          "color-text-primary",
+          "color-text-secondary",
+          "color-text-tertiary",
+          "color-border-default",
+          "color-border-strong"
+        ],
+        "pass": [
+          "color-surface-raised",
+          "color-surface-default",
+          "color-border-subtle",
+          "stroke-hairline",
+          "radius-md",
+          "shadow-sm",
+          "shadow-md"
+        ],
+        "check": [
+          "color-validated-bg",
+          "color-validated-fg",
+          "color-validated-solid",
+          "color-text-inverse"
+        ],
+        "updated": [
+          "color-text-primary",
+          "color-text-inverse",
+          "color-highlight"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ],
+        "motion": [
+          "duration-base",
+          "duration-slow",
+          "ease-standard",
+          "ease-spring",
+          "ease-pop"
+        ]
+      },
+      "dependsOn": [
+        "Chip",
+        "Button",
+        "IconButton",
+        "InlineNote",
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "\"Looks good\" / \"Checked\"; \"Dashed ones are my guesses. Tap to change.\"; \"<What> changed to <value>.\"; \"2 of 4 checked. Check each pass, or send the plan as it is.\"; \"You’re all set\"."
+      },
+      "figma": "Component set `PlanPass`: Art × State × Updated, plus `PlanHeadline` and `PlanPass / End`.",
+      "documentation": "components/docs/PlanPasses.md",
+      "preview": "components/previews/PlanPasses.html",
+      "screenshot": "visual-reference/screenshots/PlanPasses.png"
+    },
+    {
       "name": "Popover",
       "group": "Overlays",
       "export": "Popover",
       "kind": "component",
       "origin": "Added",
       "summary": "Non-modal floating panel anchored to a trigger, for explanations or small quick edits.",
-      "source": "Added (PDF 'Why this?' explanation pattern in the planner).",
+      "source": "Added (PDF 'Why this?' explanation pattern in the planner). Dec 2026: anchored panel above the composer (reskin `rk-emoji` / `rk-atmenu`, PR #19), and `data-placement` for opening upward (shared with Menu).",
       "anatomy": "Trigger → panel (title · close → body → footer actions).",
       "properties": [
         {
@@ -1626,7 +3319,7 @@
         {
           "name": "placement",
           "figmaType": "Variant",
-          "values": "bottom · top"
+          "values": "bottom · top (`pp-popover--top` or `data-placement=\"top\"`) · anchored (`pp-popover--anchored`, top-start above the composer)"
         },
         {
           "name": "align",
@@ -1639,11 +3332,12 @@
           "values": "solid · glass (over imagery)"
         }
       ],
-      "states": "Opens on click, focus moves inside; Esc or outside click closes and returns focus.",
-      "responsive": "260–340px wide. On phones, longer content should use a Sheet.",
+      "states": "Opens on click, focus moves inside; Esc or outside click closes and returns focus. Dec 2026. Anchored: opens top-start from its positioned anchor (inside the Composer, or `pp-popover-anchor`), 8px above, as wide as the anchor up to 360px, at most 360px or half the screen tall; the head (`pp-popover__head`) is sticky while the list scrolls, with a hairline under it. Grows from the bottom (off with reduced motion).",
+      "responsive": "260–340px wide. On phones, longer content should use a Sheet. On phones the anchored panel is the composer's width; `overscroll-behavior: contain` keeps the page from scrolling behind it. Flip logic: see Menu README (`js/core.js` does not position popovers).",
       "accessibility": [
         "`role=dialog` (non-modal), labelled by its title; trigger has `aria-expanded` and `aria-haspopup=dialog`.",
-        "Inputs inside stay solid even when the panel is glass."
+        "Inputs inside stay solid even when the panel is glass.",
+        "Anchored panel: focus moves to the first item; Esc closes and returns focus to the trigger (the plus); the composer keeps its value."
       ],
       "tokens": {
         "surface": [
@@ -1657,6 +3351,12 @@
           "color-border-glass",
           "blur-md",
           "shadow-glass"
+        ],
+        "anchored": [
+          "radius-md",
+          "space-2",
+          "space-3",
+          "color-border-subtle"
         ]
       },
       "dependsOn": [
@@ -1862,6 +3562,178 @@
       "screenshot": "visual-reference/screenshots/RadioGroup.png"
     },
     {
+      "name": "Reactions",
+      "group": "Conversation",
+      "export": "Reactions",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Emoji reactions on a message: chips under the bubble (emoji + count, yours pressed), add-reaction button, and the quick bar of six emoji.",
+      "source": "Added Dec 2026. App reskin main “reactions under the bubble” and gap-react. Replaces the restyled filter Chip and reaction badges.",
+      "anatomy": "Group → chip × n (emoji · count) → add button. Quick bar: 6 emoji (👍 ❤️ 😂 😮 😢 🙏) → More reactions (+).",
+      "properties": [
+        {
+          "name": "emoji",
+          "figmaType": "Text",
+          "values": "any emoji"
+        },
+        {
+          "name": "count",
+          "figmaType": "Text",
+          "values": "1–99"
+        },
+        {
+          "name": "yours",
+          "figmaType": "Boolean",
+          "values": "aria-pressed"
+        },
+        {
+          "name": "interactive",
+          "figmaType": "Boolean",
+          "values": "button · read-only"
+        },
+        {
+          "name": "bar placement",
+          "figmaType": "Variant",
+          "values": "above · below"
+        }
+      ],
+      "states": "Chip: rest, hover, yours (selected fill, strong hairline), focus. One reaction per person; tapping toggles yours. Bar: hover lift, yours, focus.",
+      "responsive": "Chips 24px, 32px on phones / touch with a 44px tap area; bar emoji 36px, 44px on phones.",
+      "accessibility": [
+        "Group named “Reactions”; chips are toggle buttons named “thumbs up, 2, yours”.",
+        "Quick bar is role=toolbar with roving tabindex (Left / Right, Home / End); Escape returns focus to the smiley.",
+        "Reduced motion: no rise or lift."
+      ],
+      "tokens": {
+        "chip": [
+          "color-surface-sunken",
+          "color-list-selected",
+          "color-border-strong",
+          "color-text-secondary",
+          "color-text-primary",
+          "radius-full",
+          "space-6",
+          "space-8",
+          "size-target-min"
+        ],
+        "add": [
+          "color-border-subtle",
+          "color-list-hover",
+          "size-icon-sm"
+        ],
+        "bar": [
+          "color-surface-raised",
+          "color-border-subtle",
+          "shadow-md",
+          "radius-md",
+          "radius-xs",
+          "size-control-sm",
+          "z-dropdown",
+          "ease-spring",
+          "ease-pop"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ]
+      },
+      "dependsOn": [
+        "EmojiPicker",
+        "IconButton"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Emoji names as in the prototype (thumbs up, red heart…). “Add reaction”, “More reactions”, “React to this message”."
+      },
+      "figma": "Components `Reaction` (Yours, Interactive, Size 24 / 32), `ReactionAdd`, `ReactionBar` (Placement).",
+      "documentation": "components/docs/Reactions.md",
+      "preview": "components/previews/Reactions.html",
+      "screenshot": "visual-reference/screenshots/Reactions.png"
+    },
+    {
+      "name": "ReplyQuote",
+      "group": "Conversation",
+      "export": "ReplyQuote",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "What a reply answers: a quote inside the reply's bubble (who + text, clamped) and the “Replying to Maya Torres” bar above the composer.",
+      "source": "Added Dec 2026. Rooms PR #18 rm-replyq, rm-replybar (round 13). Name in ink, not green (green now means Pippa).",
+      "anatomy": "Quote: tile → who → text (1 or 2 lines). Bar: quote tile (“Replying to {name}”) → close IconButton.",
+      "properties": [
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "in bubble · bar"
+        },
+        {
+          "name": "lines",
+          "figmaType": "Variant",
+          "values": "1 · 2"
+        },
+        {
+          "name": "who",
+          "figmaType": "Text",
+          "values": "name or You"
+        },
+        {
+          "name": "tone",
+          "figmaType": "Variant",
+          "values": "default · assistant"
+        },
+        {
+          "name": "interactive",
+          "figmaType": "Boolean",
+          "values": "goes to the original message"
+        }
+      ],
+      "states": "Static; interactive quote has hover and focus; bar close as IconButton.",
+      "responsive": "Never widens its bubble (text truncates). Bar spans the composer; close keeps a 44px tap area.",
+      "accessibility": [
+        "In a bubble: blockquote with the name in cite.",
+        "Interactive quote has one name: “Go to the message from Maya Torres: …”.",
+        "Close is “Cancel reply”; focus returns to the composer; Escape also cancels."
+      ],
+      "tokens": {
+        "quote": [
+          "color-surface-sunken",
+          "color-surface-raised",
+          "radius-xs",
+          "space-1",
+          "space-2",
+          "color-text-primary",
+          "color-text-secondary",
+          "color-assistant-fg"
+        ],
+        "bar": [
+          "color-bg-canvas",
+          "space-2",
+          "space-3",
+          "size-control-sm",
+          "size-target-min"
+        ],
+        "interactive": [
+          "color-list-selected",
+          "color-focus-ring",
+          "duration-fast"
+        ]
+      },
+      "dependsOn": [
+        "IconButton",
+        "ChatMessage",
+        "Composer"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "“Replying to {name}” in the bar, the name (or You) in the bubble; quoted text cut, never rewritten. Close: “Cancel reply”."
+      },
+      "figma": "Component `ReplyQuote`: Placement × Lines × Tone.",
+      "documentation": "components/docs/ReplyQuote.md",
+      "preview": "components/previews/ReplyQuote.html",
+      "screenshot": "visual-reference/screenshots/ReplyQuote.png"
+    },
+    {
       "name": "Screens",
       "group": "Screens",
       "export": null,
@@ -1971,7 +3843,7 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Compact switch between 2–4 modes or ranges, with a sliding ink thumb.",
-      "source": "PDF: Type / Speak switch with dark thumb. Added: sizes, icon-only, full width, disabled option, view vs value modes.",
+      "source": "PDF: Type / Speak switch with dark thumb. Added: sizes, icon-only, full width, disabled option, view vs value modes. Dec 2026: fix for the highlight at z-index −1 disappearing inside white cards; quiet filter row and floating glass variants with counts.",
       "anatomy": "Sunken track → sliding thumb → options (icon · label).",
       "properties": [
         {
@@ -1993,14 +3865,25 @@
           "name": "mode",
           "figmaType": "Variant",
           "values": "value (radiogroup) · view (tablist)"
+        },
+        {
+          "name": "treatment",
+          "figmaType": "Variant",
+          "values": "default · quiet (`pp-seg--quiet`, filter row) · glass (`pp-seg--glass`, floating)"
+        },
+        {
+          "name": "count",
+          "figmaType": "Number",
+          "values": "Optional per option (`pp-seg__count`), tabular"
         }
       ],
-      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. The thumb slides between options in 200ms (none with reduced motion).",
-      "responsive": "Hug by default; fullWidth on mobile forms and sheets. More than 4 options or long labels → use Tabs.",
+      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. The thumb slides between options in 200ms (none with reduced motion). Dec 2026. Fix: the thumb is at z-index 0 and the options at 1, so the highlight no longer slips behind a white card. Quiet: no track or thumb, 36px options, hover `color-list-hover`, chosen `color-list-selected` with primary text. Glass: `color-surface-glass` with blur, glass edge and shadow. Counts are 12px tertiary, inherited at 72% on the chosen option.",
+      "responsive": "Hug by default; fullWidth on mobile forms and sheets. More than 4 options or long labels → use Tabs. Quiet rows can scroll sideways on phones; keep labels short.",
       "accessibility": [
         "Value mode: `role=radiogroup` + `aria-checked`. View mode: `role=tablist` + `aria-selected`.",
         "Arrow keys move and select; one tab stop.",
-        "Icon-only options need a label."
+        "Icon-only options need a label.",
+        "Counts are part of the option's name ('Unread 3'); keep them in the button so they are read."
       ],
       "tokens": {
         "track": [
@@ -2014,6 +3897,17 @@
         ],
         "rest": [
           "color-text-secondary"
+        ],
+        "quiet": [
+          "color-list-hover",
+          "color-list-selected",
+          "size-control-sm"
+        ],
+        "glass": [
+          "color-surface-glass",
+          "blur-sm",
+          "shadow-glass",
+          "color-border-glass"
         ]
       },
       "dependsOn": [],
@@ -2115,13 +4009,13 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Panel that slides in from the bottom (mobile) or side (desktop) for options, filters and secondary tasks.",
-      "source": "PDF: bottom-anchored voice and plan surfaces. Added: side drawers, glass option. The expressive-glass voice sheet is a stage 3d component built on this.",
+      "source": "PDF: bottom-anchored voice and plan surfaces. Added: side drawers, glass option. The expressive-glass voice sheet is a stage 3d component built on this. Dec 2026 (PR #19 Whisper on phones): right side at partial width (78%, 'Right, partial'), a non-modal half-height drawer from below (the Whisper drawer, 56dvh), sub-views with Back and a sticky search, keyboard inset.",
       "anatomy": "Scrim → sheet (grab handle on bottom → title · close → scrolling body → sticky footer).",
       "properties": [
         {
           "name": "side",
           "figmaType": "Variant",
-          "values": "bottom · right · left"
+          "values": "bottom · right · left; right may be partial (`pp-sheet--partial`, 78%)"
         },
         {
           "name": "open / onClose",
@@ -2142,13 +4036,25 @@
           "name": "treatment",
           "figmaType": "Variant",
           "values": "solid (default) · glass (subtle, over imagery)"
+        },
+        {
+          "name": "modal",
+          "figmaType": "Boolean",
+          "values": "true (scrim, focus trap) · false: `pp-sheet--half`, 56dvh drawer, no scrim, the room stays live"
+        },
+        {
+          "name": "subview",
+          "figmaType": "Slot",
+          "values": "`pp-sheet__subhead`: Back + title, then a search that stays on top"
         }
       ],
-      "states": "Slides in over 320ms; scrim click, close or Esc dismisses.",
-      "responsive": "Phones: bottom, full width, max 85% height. Desktop: right drawer 420px. Left drawer for navigation on tablets.",
+      "states": "Slides in over 320ms; scrim click, close or Esc dismisses. Dec 2026. Half: fixed to the bottom, 56dvh, grab handle, `shadow-lg`, no scrim; the content above stays scrollable and tappable (`pp-sheet--contained` keeps it inside a frame). Partial right: `min(78%, 420px)` so the room shows at the left edge. Sub-view: Back returns to the first level without closing the sheet; the subhead is sticky with a hairline under it.",
+      "responsive": "Phones: bottom, full width, max 85% height. Desktop: right drawer 420px. Left drawer for navigation on tablets. Bottom and half sheets pad for the on-screen keyboard where the browser reports it (`env(keyboard-inset-height)`, VirtualKeyboard API) as well as the safe area.",
       "accessibility": [
         "Same dialog behaviour as Modal (focus trap, Esc, return focus, scroll lock).",
-        "Grab handle is decorative; a labelled close button is always present."
+        "Grab handle is decorative; a labelled close button is always present.",
+        "Half (non-modal): `role=\"dialog\"` `aria-modal=\"false\"`, no focus trap; focus moves in on open, Esc closes and returns focus to the trigger.",
+        "Sub-view Back is labelled with where it goes ('Back to Room settings')."
       ],
       "tokens": {
         "surface": [
@@ -2167,6 +4073,18 @@
         ],
         "footer": [
           "color-border-subtle"
+        ],
+        "half": [
+          "shadow-lg",
+          "radius-xl",
+          "z-overlay",
+          "duration-slow"
+        ],
+        "subview": [
+          "size-control-md",
+          "color-border-subtle",
+          "space-2",
+          "space-4"
         ]
       },
       "dependsOn": [
@@ -2606,6 +4524,96 @@
       "screenshot": "visual-reference/screenshots/Switch.png"
     },
     {
+      "name": "Table",
+      "group": "Data",
+      "export": "Table",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "A simple data table: caption, labels, numbers right-aligned, an optional extra line under a row and a source line; rows become labelled cards on phones.",
+      "source": "Added Dec 2026. Reskin gap-table (Settings API keys, Privacy permissions) and the PR #17 plan comparison table (Operator, To, Time, Fare).",
+      "anatomy": "[caption] → head row → body rows ([row header] · cells) → [extra line row] → [source line outside the table].",
+      "properties": [
+        {
+          "name": "caption",
+          "figmaType": "Text",
+          "values": "Visible or visually hidden"
+        },
+        {
+          "name": "lines",
+          "figmaType": "Variant",
+          "values": "rows · plain"
+        },
+        {
+          "name": "wrap",
+          "figmaType": "Variant",
+          "values": "wrap · nowrap"
+        },
+        {
+          "name": "numeric",
+          "figmaType": "Boolean",
+          "values": "Per column: right-aligned tabular figures"
+        },
+        {
+          "name": "extra",
+          "figmaType": "Boolean",
+          "values": "Per row: a line under it"
+        },
+        {
+          "name": "source",
+          "figmaType": "Text",
+          "values": "Label: links"
+        },
+        {
+          "name": "phone",
+          "figmaType": "Variant",
+          "values": "stack · cards · scroll"
+        }
+      ],
+      "states": "Static; no hover or selection.",
+      "responsive": "Under 600px with pp-table--stack (or always with --cards) each row becomes a card: first cell as title, other cells labelled from data-label, the extra line inside its row's card. Otherwise the wrapper scrolls (focusable region).",
+      "accessibility": [
+        "Real table with caption, th scope=col and scope=row.",
+        "data-label on each body cell for the stacked layout; the head stays for screen readers, visually hidden.",
+        "A scrolling wrapper is role=region, tabindex=0, labelled by the caption."
+      ],
+      "tokens": {
+        "cells": [
+          "space-2",
+          "space-3",
+          "stroke-hairline",
+          "color-border-subtle"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-tertiary",
+          "color-text-secondary",
+          "font-mono"
+        ],
+        "phone cards": [
+          "color-surface-raised",
+          "radius-md",
+          "space-4"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ]
+      },
+      "dependsOn": [
+        "Link",
+        "Badge"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Short noun labels in sentence case; units with values (70 min, €14); an extra line starts with how it follows on (Then the People Mover to Piazzale Roma, €1.50); source line Times and fares: links."
+      },
+      "figma": "Components `Table / Row` (Header · Body · Extra), `Table / Cell` (Text · Numeric · Mono · Badge), `Table / Card` for phones.",
+      "documentation": "components/docs/Table.md",
+      "preview": "components/previews/Table.html",
+      "screenshot": "visual-reference/screenshots/Table.png"
+    },
+    {
       "name": "Tabs",
       "group": "Navigation",
       "export": "Tabs",
@@ -2762,7 +4770,7 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "Single-line input with label, optional icons, helper or error text and a character count.",
-      "source": "PDF: labelled 'Name' field with focus border. Added: error, read-only, icons, required/optional marks, count, sizes.",
+      "source": "PDF: labelled 'Name' field with focus border. Added: error, read-only, icons, required/optional marks, count, sizes. Dec 2026 fix: 16px text below 600px (it was 15px, which makes iOS zoom into the field).",
       "anatomy": "Label (+ Required/Optional) → control [icon start · input · icon end] → helper or error · count.",
       "properties": [
         {
@@ -2801,8 +4809,8 @@
           "values": ""
         }
       ],
-      "states": "Hover darkens the border. Focus: border becomes `color-focus-ring` with a soft green halo. Error: terracotta border, icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text.",
-      "responsive": "Fields fill their column. In forms, one column below `bp-md`; two max on desktop. Labels stay above the field at every width.",
+      "states": "Hover darkens the border. Focus: border becomes `color-focus-ring` with a soft green halo. Error: terracotta border, icon and message. Disabled: flat fill, no border. Read-only: sunken fill, selectable text. Dec 2026. Below 600px every field input is 16px (TextField, TextArea, Select, SearchField, Listbox, sm included); desktop keeps 15px (sm 13px).",
+      "responsive": "Fields fill their column. In forms, one column below `bp-md`; two max on desktop. Labels stay above the field at every width. Phones: 16px text in every field (`field.css`, `@media (max-width: 599px)`).",
       "accessibility": [
         "Every field has a visible label; placeholder is never the label.",
         "Helper and error text are linked with `aria-describedby`; errors set `aria-invalid`.",
@@ -2849,14 +4857,116 @@
       "screenshot": "visual-reference/screenshots/TextField.png"
     },
     {
+      "name": "TimeSlotPicker",
+      "group": "Pippa",
+      "export": "TimeSlotPicker",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "Times that work as cards side by side (3 per row): a number that turns into a check when picked, the day as an overline, the time large.",
+      "source": "Added Dec 2026. PR #19 rooms on mobile + scheduling (Slots, rk-slots; round 10 side-by-side layout). Busy, conflict, partial, day grouping and roving focus added from the Dec 2026 audit.",
+      "anatomy": "Radio group (or list) → 3-column grid of cards → number disc (check when picked) · day overline · time (t-display-sm) · optional note · optional avatars of who's missing. Optional day headers and a More times button.",
+      "properties": [
+        {
+          "name": "slots",
+          "figmaType": "List",
+          "values": "id, day, time, state, note, missing"
+        },
+        {
+          "name": "value",
+          "figmaType": "Text",
+          "values": "picked slot id or none"
+        },
+        {
+          "name": "readOnly",
+          "figmaType": "Boolean",
+          "values": "role=list, not interactive"
+        },
+        {
+          "name": "slot.state",
+          "figmaType": "Variant",
+          "values": "default · busy · conflict · partial"
+        },
+        {
+          "name": "groupByDay",
+          "figmaType": "Boolean",
+          "values": "day headers; cards drop the overline"
+        },
+        {
+          "name": "more",
+          "figmaType": "Boolean",
+          "values": "More times button"
+        },
+        {
+          "name": "label",
+          "figmaType": "Text",
+          "values": "default 'Times that work'"
+        }
+      ],
+      "states": "Selected: validated ring, lifted 2px, the disc fills and shows a check. Busy: aria-disabled, muted, struck, skipped by arrows. Conflict: pickable, warning glyph + 'Clashes with …'. Partial: pickable, 'Works for 3 of 4' + avatars. Read-only: role=list.",
+      "responsive": "Three across at every width (two below 340px); tighter padding and a 20px time on phones. The card is the touch target.",
+      "accessibility": [
+        "role=radiogroup (aria-label 'Times that work'), each card button role=radio aria-checked; read-only role=list/listitem.",
+        "Roving tabindex: one card in the tab order (picked, else first pickable); arrows move and pick (wrapping), Home/End, Space; busy cards skipped.",
+        "Number disc aria-hidden; name = day + time + note. Day headers aria-hidden with the day in each card's hidden text.",
+        "Busy uses aria-disabled so it is still announced. Reduced motion: no lift or pop."
+      ],
+      "tokens": {
+        "card": [
+          "color-surface-default",
+          "color-border-subtle",
+          "shadow-sm",
+          "shadow-md",
+          "radius-md",
+          "color-list-hover",
+          "size-target-min"
+        ],
+        "selected": [
+          "color-validated-solid",
+          "color-text-inverse",
+          "ease-pop",
+          "duration-slow"
+        ],
+        "busy": [
+          "color-surface-sunken",
+          "color-text-disabled"
+        ],
+        "conflict": [
+          "color-feedback-warning-fg"
+        ],
+        "text": [
+          "t-overline",
+          "t-display-sm",
+          "t-body-sm",
+          "color-text-tertiary"
+        ],
+        "focus": [
+          "color-focus-ring",
+          "stroke-focus"
+        ]
+      },
+      "dependsOn": [
+        "Avatar",
+        "Button"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "Find a time (pattern): consent → AssistantActivity → TimeSlotPicker → Book (primary, full width) → ConfirmationCard; via Pippa privately or via the Room Agent in the room.",
+        "rule": "Day as 'Mon 7', time as the start only ('11:00'); notes short: 'Busy', 'Clashes with Design sync', 'Works for 3 of 4'. No names on cards. Find a time copy (PR #19 PippaSchedule) in the README."
+      },
+      "figma": "Component `TimeSlot`: State (default · selected · busy · conflict · partial) × Interactive. `TimeSlotPicker`: 3-column grid, gap 8, optional day headers and More times.",
+      "documentation": "components/docs/TimeSlotPicker.md",
+      "preview": "components/previews/TimeSlotPicker.html",
+      "screenshot": "visual-reference/screenshots/TimeSlotPicker.png"
+    },
+    {
       "name": "Toast",
       "group": "Feedback",
       "export": "Toast",
       "kind": "component",
       "origin": "PDF",
       "summary": "Brief confirmation after an action, with optional undo; floats above everything.",
-      "source": "PDF: 'Voice note saved' ink pill with a sage check and close. Added: tones, description, undo action, queue (`ToastProvider` + `useToast`).",
-      "anatomy": "Inverse pill → tone icon in a circle → title (+ description) → action → close.",
+      "source": "PDF: 'Voice note saved' ink pill with a sage check and close. Added: tones, description, undo action, queue (`ToastProvider` + `useToast`). Dec 2026: anchored variant that sits on the composer (PR #19 `rm-catch`: the Room Agent's catch-up), with Ask and close.",
+      "anatomy": "Inverse pill → tone icon in a circle → title (+ description) → action → close. Dec 2026, anchored: agent mark (dashed rounded square) → text (2 lines, 3 on phones) → Ask (soft xs pill) → close.",
       "properties": [
         {
           "name": "tone",
@@ -2882,14 +4992,20 @@
           "name": "duration",
           "figmaType": "Number",
           "values": "Queue default 5s, 8s with an action"
+        },
+        {
+          "name": "placement",
+          "figmaType": "Variant",
+          "values": "queue (default, `pp-toaster`) · anchored (`pp-toast--anchored`, on the composer, exactly its width)"
         }
       ],
-      "states": "Enters with a 240ms rise; max 3 visible, newest at the bottom. Timer pauses on hover and focus.",
-      "responsive": "Bottom centre on every size, above the safe area and BottomNav. Max 440px wide; long text wraps into the rounded multi-line form.",
+      "states": "Enters with a 240ms rise; max 3 visible, newest at the bottom. Timer pauses on hover and focus. Dec 2026. Anchored: white card (`color-surface-raised`, `shadow-sm`, hairline), 24px corners, 8px above its anchor, rises in over 320ms (`ease-spring`; a fade with reduced motion). Auto-dismiss pauses on hover and focus: stop the timer on `mouseenter` / `focusin`, restart it on `mouseleave` / `focusout` (PR #19 used 10s, 12s with reduced motion). It steps aside while the mention menu or private pill is open.",
+      "responsive": "Bottom centre on every size, above the safe area and BottomNav. Max 440px wide; long text wraps into the rounded multi-line form. Below 600px the anchored toast becomes a grid: mark and text on the first row (3 lines), Ask and close on the second.",
       "accessibility": [
         "Toaster is an `aria-live=polite` region; error toasts use `role=alert`.",
         "Never put the only path to an action in a toast; undo must also exist elsewhere.",
-        "Close and action are real buttons, reachable by keyboard."
+        "Close and action are real buttons, reachable by keyboard.",
+        "Anchored: `role=\"status\"` `aria-live=\"polite\"`; close is labelled ('Close catch-up'); never auto-dismiss while focus is inside."
       ],
       "tokens": {
         "surface": [
@@ -2908,15 +5024,25 @@
           "color-action-on-accent",
           "color-feedback-*-bg",
           "color-feedback-*-fg"
+        ],
+        "anchored": [
+          "color-surface-raised",
+          "shadow-sm",
+          "color-border-subtle",
+          "radius-lg",
+          "duration-slow",
+          "ease-spring",
+          "color-list-hover"
         ]
       },
       "dependsOn": [
-        "Icon"
+        "Icon",
+        "Button"
       ],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§7",
-        "rule": "Confirms, never asks. Understated success ('Voice note saved'), Undo when reversible."
+        "rule": "Confirms, never asks. Understated success ('Voice note saved'), Undo when reversible. Dec 2026: Catch-up: 'Catch-up, just for you · ' then one or two sentences; action 'Ask'."
       },
       "figma": "Component set `Toast`: Tone × Lines (1/2) × Action × Close. Auto Layout horizontal, Hug × Hug (min 52), padding 8/8/8/10, gap 12, radius full (2 lines: lg).",
       "documentation": "components/docs/Toast.md",
@@ -2991,8 +5117,8 @@
       "kind": "component",
       "origin": "PDF",
       "summary": "The top of every screen: identity, navigation and a few actions; mobile and desktop forms.",
-      "source": "PDF: floating glass bar with wordmark and pill links, mobile header with back. Added: large-title variant, responsive collapse, search slot, avatar.",
-      "anatomy": "Mobile: lead (back) · title (+ subtitle) · actions (≤ 2). Large: same row + 28px title block. Desktop: wordmark · nav links · search · actions · avatar.",
+      "source": "PDF: floating glass bar with wordmark and pill links, mobile header with back. Added: large-title variant, responsive collapse, search slot, avatar. Dec 2026 (reskin README 'DS issues', PR #18): bar height fixed to the 56px spec (it rendered 60), large title + back arrow placement fixed, rich subtitle slot (PR #18 `rm-presence`, `rm-level`, encryption line), actions that carry tooltips and menus.",
+      "anatomy": "Mobile: lead (back) · title (+ subtitle) · actions (≤ 2). Large: same row + 28px title block. Desktop: wordmark · nav links · search · actions · avatar. Dec 2026: the subtitle line can be `pp-topbar__sub` holding a presence button (faces + text) or a quiet `pp-topbar__meta` line with an icon.",
       "properties": [
         {
           "name": "variant",
@@ -3017,7 +5143,7 @@
         {
           "name": "title / subtitle",
           "figmaType": "Text",
-          "values": ""
+          "values": "Text; subtitle may be a slot (`pp-topbar__sub`): presence button, sharing level, encryption line"
         },
         {
           "name": "back",
@@ -3033,14 +5159,21 @@
           "name": "search / avatar",
           "figmaType": "Boolean",
           "values": ""
+        },
+        {
+          "name": "actions",
+          "figmaType": "Slot",
+          "values": "IconButtons; each may sit in a Tooltip (`pp-tipwrap`) or Menu (`pp-menuwrap`)"
         }
       ],
-      "states": "Nav link current = ink pill, `aria-current=page`. Hover = sunken fill. Icon actions use IconButton ghost.",
-      "responsive": "Desktop bar container-queries itself: below 760px the links and search collapse into icon buttons (search, menu). Below `bp-md` use the mobile variant. Height 56 mobile, 64 desktop.",
+      "states": "Nav link current = ink pill, `aria-current=page`. Hover = sunken fill. Icon actions use IconButton ghost. Dec 2026. Mobile row: 6px padding around the 44px controls = 56px (was 8px = 60px); 57 with the solid bar's hairline. Large: a back button stays top-left in its own cell and pushes the large title to a second row; without one, title and actions share the first row as before (an empty lead spacer is dropped). Presence button: hover sunken fill, focus ring; 20px faces overlap by 5px with a 1.5px surface ring, the agent mark is a dashed rounded square. Tooltips in the bar open below; the last action's tooltip and menu align to the right edge.",
+      "responsive": "Desktop bar container-queries itself: below 760px the links and search collapse into icon buttons (search, menu). Below `bp-md` use the mobile variant. Height 56 mobile, 64 desktop. The rich subtitle is 20px tall so the bar stays 56px; its text truncates with an ellipsis. Presence keeps a 44px hit area on touch.",
       "accessibility": [
         "`<header>` landmark with a `<nav aria-label=Main>` for links.",
         "Large title is the page `<h1>`.",
-        "Max two actions; overflow goes into a Menu."
+        "Max two actions; overflow goes into a Menu.",
+        "Presence is a button (`aria-haspopup=\"dialog\"`) whose text names who is there ('4 people and the Room Agent'); the faces are `aria-hidden`.",
+        "Sharing level and encryption are plain text with a decorative icon."
       ],
       "tokens": {
         "solid": [
@@ -3063,16 +5196,30 @@
           "title-sm",
           "title-lg",
           "body-sm"
+        ],
+        "subtitle": [
+          "color-text-tertiary",
+          "color-text-secondary",
+          "color-surface-sunken",
+          "color-surface-default",
+          "color-border-strong",
+          "space-5"
+        ],
+        "height": [
+          "size-control-md (56 − 44) / 2 padding"
         ]
       },
       "dependsOn": [
         "IconButton",
-        "SearchField"
+        "SearchField",
+        "Avatar",
+        "Tooltip",
+        "Menu"
       ],
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§6",
-        "rule": "Titles match the navigation item. Subtitles add time or scope: 'Saturday', '3 this week'."
+        "rule": "Titles match the navigation item. Subtitles add time or scope: 'Saturday', '3 this week'. Dec 2026: Presence: 'N people and the Room Agent'. Sharing level: 'Other agents can't ask'. Encryption: 'End-to-end encrypted'."
       },
       "figma": "Component `TopBar`: Variant × Treatment. Row Auto Layout horizontal, Fill × Fixed 56/64, padding H 12/24, gap 8/24, space-between. Desktop nav = horizontal Auto Layout of `NavLink` (Current × State). Large title adds a vertical child with padding 4/20/16.",
       "documentation": "components/docs/TopBar.md",
@@ -3287,9 +5434,9 @@
       "export": "Avatar",
       "kind": "component",
       "origin": "Added",
-      "summary": "A person or Pippa in a circle: uploaded photo, initials or a generic fallback; Pippa is the Pipon mark.",
-      "source": "Added (Nov 2026). Promoted from the TopBar account button (.pp-avatar), which keeps its look.",
-      "anatomy": "Circle → initials (or fallback icon, or Pipon mark) → [photo on top].",
+      "summary": "A person, room or agent: photo, initials, fallback or glyph. People are circles, rooms and places rounded squares, dashed means an agent; Pippa is the Pipon mark. Tints, corner badges, status and AvatarStack.",
+      "source": "Added (Nov 2026). Promoted from the TopBar account button (.pp-avatar). Extended Dec 2026 from Rooms PR #18 (rm-sp-tile, rm-echo, rm-agentmark), reskin gap-avatar--1..6 and rk-avbadge, Life Ring .r-stack.",
+      "anatomy": "Circle (person) or rounded square (room) → initials (or fallback icon, Pipon mark, agent glyph) → [photo on top]. Badged wrapper adds a corner badge and status dot; a stack overlaps avatars and ends with +N.",
       "properties": [
         {
           "name": "src",
@@ -3309,14 +5456,36 @@
         {
           "name": "kind",
           "figmaType": "Variant",
-          "values": "person · fallback · brand"
+          "values": "person · fallback · brand · room · agent · room agent"
+        },
+        {
+          "name": "tint",
+          "figmaType": "Variant",
+          "values": "default · tint-1 … tint-6"
+        },
+        {
+          "name": "badge",
+          "figmaType": "Instance swap",
+          "values": "none · brain · camera · other glyph"
+        },
+        {
+          "name": "status",
+          "figmaType": "Variant",
+          "values": "none · available · busy"
+        },
+        {
+          "name": "AvatarStack max",
+          "figmaType": "Number",
+          "values": "Shown before +N (3)"
         }
       ],
-      "states": "A photo that fails to load is hidden (js/avatar.js) and the initials show. No photo and no name: the user icon on a sunken fill. Pippa: the Pipon files, swapped by theme.",
-      "responsive": "Fixed sizes from size and space tokens; xs takes an icon's place in navigation.",
+      "states": "A photo that fails to load is hidden (js/avatar.js) and the initials show. No photo and no name: the user icon on a sunken fill. Pippa: the Pipon files, swapped by theme. Agents are hollow and dashed; a room's agent shows the agent glyph.",
+      "responsive": "Fixed sizes from size and space tokens; xs takes an icon's place in navigation. Room radius scales with size (28%).",
       "accessibility": [
         "Decorative next to a visible name (aria-hidden, alt=\"\").",
-        "Alone: role=img with the person's name as aria-label."
+        "Alone: role=img with the person's name as aria-label.",
+        "Badges and status are aria-hidden; say the state in text. A camera badge that acts is a named button.",
+        "A stack is one role=img naming everyone (Maya Torres, Sam, Ines and 4 others)."
       ],
       "tokens": {
         "shape": [
@@ -3333,6 +5502,31 @@
         "text": [
           "color-text-primary",
           "color-text-secondary"
+        ],
+        "tints": [
+          "color-tint-1",
+          "color-tint-2",
+          "color-tint-3",
+          "color-tint-4",
+          "color-tint-5",
+          "color-tint-6",
+          "color-tint-ink"
+        ],
+        "agent": [
+          "stroke-control",
+          "stroke-hairline",
+          "color-border-strong"
+        ],
+        "badges": [
+          "color-surface-raised",
+          "color-validated-solid",
+          "color-text-tertiary",
+          "space-4",
+          "size-icon-md",
+          "space-8"
+        ],
+        "stack": [
+          "radius-full"
         ]
       },
       "dependsOn": [
@@ -3341,9 +5535,9 @@
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "",
-        "rule": "Initials from the person's name; never a placeholder letter for Pippa."
+        "rule": "Initials from the person's or room's name; never a placeholder letter for Pippa; a room's agent never shows the room's initials."
       },
-      "figma": "Component `Avatar`: Kind × Size × Photo boolean.",
+      "figma": "Component `Avatar`: Kind × Size × Tint, Photo boolean; `Avatar / Badged` with Badge and Status slots; `AvatarStack` with negative spacing and a +N pill.",
       "documentation": "components/Avatar/README.md",
       "preview": "components/Avatar/index.html",
       "screenshot": ""

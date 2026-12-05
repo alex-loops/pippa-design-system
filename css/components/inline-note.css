@@ -1,0 +1,25 @@
+/* inline-note · added Dec 2026 (see docs/audit-2026-12-05.md).
+   An icon and one line inside content: a caveat, a fact about where something came from, an agent that can't answer.
+   Not a Banner (no container, no dismiss) and not a Toast (it stays with what it's about).
+   Markup: p.pp-note.pp-note--{warning|info|neutral|agent-down}(.pp-note--md) > svg.pp-icon.pp-note__icon + span.pp-note__text
+   From PR #17 gap-deck__warn, PR #19 rk-card__note, PR #18 rm-agentdown and the reskin's inline notes. Tokens only. */
+
+.pp-note{display:flex;align-items:flex-start;gap:6px;margin:0;font-family:var(--font-text);font-size:13px;line-height:18px;color:var(--color-text-secondary)}
+.pp-note__icon.pp-icon{flex:none;width:var(--size-icon-sm);height:var(--size-icon-sm);margin-top:1px;color:var(--color-text-tertiary)}
+.pp-note__text{min-width:0;text-wrap:pretty}
+/* md: 15/22 body text, 20px icon */
+.pp-note--md{gap:var(--space-2);font-size:15px;line-height:22px}
+.pp-note--md .pp-note__icon.pp-icon{width:var(--size-icon-md);height:var(--size-icon-md);margin-top:1px}
+
+/* tones: only the icon carries colour; the text stays readable secondary */
+.pp-note--warning .pp-note__icon.pp-icon{color:var(--color-feedback-warning-fg)}
+.pp-note--info .pp-note__icon.pp-icon{color:var(--color-feedback-info-fg)}
+.pp-note--neutral .pp-note__icon.pp-icon{color:var(--color-text-tertiary)}
+/* agent-down: an agent (dashed means agent) that can't answer right now; a dashed box around the line */
+.pp-note--agent-down{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);
+  border:var(--stroke-hairline) dashed var(--color-border-strong)}
+.pp-note--agent-down .pp-note__icon.pp-icon{margin-top:0}
+
+@media (max-width:600px){
+  .pp-note--agent-down{display:flex}
+}

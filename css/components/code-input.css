@@ -1,0 +1,35 @@
+/* code-input · added Dec 2026 (see docs/audit-2026-12-05.md). */
+/* Pippa Design System v2 · CodeInput. Values come from tokens.css custom properties only (no raw hex, no palette-* in components).
+   The 6-digit sign-in code: ONE real <input autocomplete="one-time-code" inputmode="numeric" maxlength="6"> laid over six
+   painted cells. The input keeps native typing, deleting, paste and SMS / email autofill, and is one field for screen readers;
+   the cells are aria-hidden and mirror its value (a few lines of script). Replaces the reskin's six inputs on #/verify. */
+.pp-code{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;min-width:0}
+.pp-code__box{position:relative;display:flex;align-items:flex-start;gap:var(--space-2);width:calc(6 * 52px + 5 * var(--space-2));max-width:100%}
+.pp-code__cell{flex:1 1 0;display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:var(--radius-xs);border:var(--stroke-hairline) solid var(--color-text-primary);background:var(--color-surface-raised);color:var(--color-text-primary);font-family:var(--font-text);font-size:22px;line-height:28px;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none;transition:border-color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+/* the six cells share the width, up to 52px each (phones and narrow cards too) */
+/* the real input covers the cells: transparent text and caret, so only the cells show */
+.pp-code__input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:transparent;color:transparent;caret-color:transparent;font-size:16px;letter-spacing:0;cursor:text;-webkit-text-fill-color:transparent}
+.pp-code__input::selection{background:transparent}
+/* focus (.is-focus shows it on a static page): the cell the next digit goes into gets the field's halo and a caret */
+.pp-code__box:focus-within .pp-code__cell.is-active,.pp-code.is-focus .pp-code__cell.is-active{box-shadow:0 0 0 3px var(--color-focus-halo)}
+:is(.pp-code__box:focus-within,.pp-code.is-focus .pp-code__box) .pp-code__cell.is-active:empty::after{content:"";width:var(--stroke-focus);height:26px;background:var(--color-text-primary);animation:pp-code-caret 1s steps(1) infinite}
+@keyframes pp-code-caret{50%{opacity:0}}
+/* error */
+.pp-code.is-invalid .pp-code__cell{border-color:var(--color-feedback-error-fg)}
+.pp-code.is-invalid .pp-code__box:focus-within .pp-code__cell.is-active,.pp-code.is-invalid.is-focus .pp-code__cell.is-active{box-shadow:0 0 0 3px var(--color-feedback-error-bg)}
+/* verified: a validated ring for the moment before the app moves on */
+.pp-code.is-verified .pp-code__cell{border-color:var(--color-validated-solid);box-shadow:0 0 0 3px var(--color-validated-bg)}
+/* disabled (checking, or locked after too many tries) */
+.pp-code.is-disabled .pp-code__cell{background:var(--color-action-disabled);border-color:transparent;color:var(--color-action-on-disabled)}
+.pp-code.is-disabled .pp-code__input{cursor:not-allowed}
+.pp-code__msg{display:flex;flex-direction:column}
+.pp-code__msg[hidden]{display:none}
+/* resend: a text button; while counting down it is disabled and says how long */
+.pp-code__resend{margin:var(--space-2) 0 0;color:var(--color-text-secondary)}
+.pp-code__link{all:unset;position:relative;color:var(--color-text-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;border-radius:var(--radius-xs)}
+.pp-code__link:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
+.pp-code__link:disabled{color:var(--color-text-tertiary);text-decoration:none;cursor:default}
+@media (pointer:coarse){.pp-code__link::after{content:"";position:absolute;inset:-12px -8px}}
+/* phones: tighter gaps so the cells stay as large as possible */
+@media (max-width:600px){.pp-code__box{gap:6px;width:calc(6 * 52px + 5 * 6px)}}
+@media (prefers-reduced-motion:reduce){.pp-code__cell{transition:none}.pp-code__cell::after{animation:none!important}}
