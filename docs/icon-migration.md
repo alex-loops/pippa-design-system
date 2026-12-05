@@ -11,45 +11,49 @@ Inline icons in `components/<Name>/index.html` (the Icon page itself is already 
 <!-- ds-usage:start -->
 | Asked for | Uses | Today | Becomes | Pages |
 |---|---|---|---|---|
-| `voice` | 37 | kit 64 | `mic` (Pippa) | VoiceButton 11, Button 7, Screens 4, BottomNav 2, Composer 2, IconButton 2, VoiceSheet 2, Badge 1, EmptyState 1, NavigationPatterns 1, PermissionRequest 1, StatCard 1, Toast 1, Tooltip 1 |
-| `check` | 32 | kit 64 | `check` (Phosphor check) | Chip 11, Button 3, Listbox 3, ApprovalCard 2, Banner 2, RadialMenu 2, Screens 2, Toast 2, VoiceButton 2, Badge 1, IconButton 1, PlanFlow 1 |
+| `check` | 40 | kit 64, other | `check` (Phosphor check) | Chip 19, Button 3, Listbox 3, ApprovalCard 2, Banner 2, RadialMenu 2, Screens 2, Toast 2, VoiceButton 2, Badge 1, IconButton 1, PlanFlow 1 |
+| `voice` | 39 | kit 64, other | `mic` (Pippa) | VoiceButton 11, Button 7, Composer 4, Screens 4, BottomNav 2, IconButton 2, VoiceSheet 2, Badge 1, EmptyState 1, NavigationPatterns 1, PermissionRequest 1, StatCard 1, Toast 1, Tooltip 1 |
 | `arrow-right` | 32 | kit 64 | `arrow-right` (Phosphor arrow-right) | IconButton 10, Button 8, Surface 6, ButtonGroup 3, OverviewCard 2, Banner 1, Modal 1, Screens 1 |
-| `plan` | 24 | kit 64 | `calendar` (Phosphor calendar-blank) | Screens 5, BottomNav 4, Sidebar 3, Composer 2, NavigationPatterns 2, RadialMenu 2, ApprovalCard 1, Chip 1, EmptyState 1, Modal 1, StatCard 1, Tabs 1 |
 | `plus` | 24 | kit 64 | `plus` (Phosphor plus) | Button 7, IconButton 4, Screens 4, MediaCard 2, Menu 2, ButtonGroup 1, EmptyState 1, NavigationPatterns 1, PlanFlow 1, TopBar 1 |
 | `x` | 21 | kit 64 | `x` (Phosphor x) | Toast 5, Chip 3, Modal 3, Sheet 3, Banner 2, VoiceSheet 2, Popover 1, Screens 1, SearchField 1 |
 | `more` | 21 | kit 64 | `more` (Phosphor dots-three) | Screens 8, TopBar 5, PlanFlow 3, Breadcrumbs 2, IconButton 1, Menu 1, NavigationPatterns 1 |
-| `connect` | 17 | v1 24 | `users` (Phosphor users) | ApprovalCard 3, BottomNav 3, Sidebar 3, NavigationPatterns 2, RadialMenu 2, Badge 1, PlanFlow 1, Screens 1, StatCard 1 |
-| `search` | 16 | v1 24 | `search` (Phosphor magnifying-glass) | SearchField 5, TopBar 5, NavigationPatterns 3, Screens 2, EmptyState 1 |
-| `discover` | 14 | kit 64 | `compass` (Phosphor compass) | BottomNav 3, Sidebar 3, NavigationPatterns 2, RadialMenu 2, Screens 1, Sheet 1, StatCard 1, Tabs 1 |
-| `chevron-right` | 14 | v1 24 | `chevron-right` (Phosphor caret-right) | Breadcrumbs 9, NavigationPatterns 2, Screens 2, Sidebar 1 |
+| `plan` | 20 | kit 64, other | `calendar` (Phosphor calendar-blank) | Screens 5, BottomNav 4, NavigationPatterns 2, RadialMenu 2, ApprovalCard 1, Chip 1, Composer 1, EmptyState 1, Modal 1, StatCard 1, Tabs 1 |
+| `search` | 18 | v1 24, other | `search` (Phosphor magnifying-glass) | SearchField 7, TopBar 5, NavigationPatterns 3, Screens 2, EmptyState 1 |
+| `connect` | 14 | v1 24 | `users` (Phosphor users) | ApprovalCard 3, BottomNav 3, NavigationPatterns 2, RadialMenu 2, Badge 1, PlanFlow 1, Screens 1, StatCard 1 |
+| `send` | 14 | other, kit 64 | `send` (Phosphor paper-plane-right) | Composer 11, VoiceSheet 2, Screens 1 |
 | `pause` | 14 | kit 64 | `pause` (Pippa) | VoiceButton 7, IconButton 5, Tooltip 1, VoiceSheet 1 |
+| `chevron-right` | 13 | v1 24 | `chevron-right` (Phosphor caret-right) | Breadcrumbs 9, NavigationPatterns 2, Screens 2 |
 | `lock` | 12 | v1 24 | `lock` (Phosphor lock) | PermissionRequest 3, Screens 3, ApprovalCard 1, Badge 1, Banner 1, Listbox 1, Select 1, TextField 1 |
 | `arrow-left` | 12 | v1 24 | `arrow-left` (Phosphor arrow-left) | Breadcrumbs 4, Screens 3, TopBar 3, NavigationPatterns 2 |
 | `chevron-down` | 12 | v1 24 | `chevron-down` (Phosphor caret-down) | Listbox 5, Select 4, Menu 2, Modal 1 |
 | `alert` | 11 | v1 24 | `alert` (Phosphor warning-circle) | Banner 3, Badge 2, Toast 2, Listbox 1, Select 1, TextArea 1, TextField 1 |
+| `discover` | 11 | kit 64 | `compass` (Phosphor compass) | BottomNav 3, NavigationPatterns 2, RadialMenu 2, Screens 1, Sheet 1, StatCard 1, Tabs 1 |
 | `spark` | 11 | kit 64 | Part of the Checkbox mark and Switch knob materials, not a library icon. Unchanged. | Switch 9, Sheet 2 |
-| `file` | 10 | v1 24 | `file` (Phosphor file) | Sidebar 3, ApprovalCard 1, Badge 1, BottomNav 1, Menu 1, NavigationPatterns 1, SegmentedControl 1, Tooltip 1 |
-| `home` | 10 | v1 24 | `home` (Phosphor house) | Breadcrumbs 3, Sidebar 3, Screens 2, NavigationPatterns 1, PlanFlow 1 |
 | `create` | 9 | v1 24 | `pen` (Phosphor pencil-simple) | BottomNav 3, RadialMenu 2, Menu 1, NavigationPatterns 1, Screens 1, Tabs 1 |
 | `trash` | 9 | v1 24 | `trash` (Phosphor trash) | Button 6, Modal 2, Menu 1 |
-| `reflect` | 8 | kit 64 | `brain` (Phosphor brain) | Sidebar 3, Chip 2, Composer 2, Screens 1 |
-| `mic` | 8 | kit 64 | `mic` (Pippa) | Sidebar 3, SegmentedControl 2, Slider 2, IconButton 1 |
+| `chat` | 8 | other | `chat` (Phosphor chat-circle) | Sidebar 8 |
+| `file` | 7 | v1 24 | `file` (Phosphor file) | ApprovalCard 1, Badge 1, BottomNav 1, Menu 1, NavigationPatterns 1, SegmentedControl 1, Tooltip 1 |
+| `home` | 7 | v1 24 | `home` (Phosphor house) | Breadcrumbs 3, Screens 2, NavigationPatterns 1, PlanFlow 1 |
+| `reflect` | 7 | kit 64, other | `brain` (Phosphor brain) | Sidebar 3, Chip 2, Composer 1, Screens 1 |
 | `calendar` | 6 | kit 64 | `calendar` (Phosphor calendar-blank) | Screens 2, ApprovalCard 1, PermissionRequest 1, SegmentedControl 1, TextField 1 |
-| `settings` | 6 | kit 64 | `settings` (Phosphor gear) | Sidebar 3, Menu 1, PermissionRequest 1, TopBar 1 |
+| `users` | 6 | v1 24, other | `users` (Phosphor users) | Sidebar 3, Listbox 1, Menu 1, Tooltip 1 |
 | `pipon` | 6 | kit 64 | Pipon is a brand identity asset, not an interface icon. The correct asset is integrated separately. | RadialMenu 2, TrustDial 2, Screens 1, VoiceSheet 1 |
 | `bell` | 5 | v1 24 | `bell` (Phosphor bell) | Badge 2, Popover 1, Screens 1, TopBar 1 |
 | `info` | 5 | v1 24 | `info` (Phosphor info) | Banner 2, Popover 1, Screens 1, Toast 1 |
-| `explore` | 5 | kit 64 | `compass` (Phosphor compass) | RadialMenu 2, Chip 1, Composer 1, Screens 1 |
-| `send` | 5 | kit 64 | `send` (Phosphor paper-plane-right) | Composer 2, VoiceSheet 2, Screens 1 |
+| `explore` | 5 | kit 64, other | `compass` (Phosphor compass) | RadialMenu 2, Chip 1, Composer 1, Screens 1 |
+| `mic` | 5 | kit 64 | `mic` (Pippa) | SegmentedControl 2, Slider 2, IconButton 1 |
 | `pen` | 5 | v1 24 | `pen` (Phosphor pencil-simple) | SegmentedControl 2, PlanFlow 1, Screens 1, Tooltip 1 |
+| `attach` | 4 | other | `attach` (Phosphor paperclip) | Composer 4 |
+| `emoji` | 4 | other | `emoji` (Phosphor smiley) | Composer 4 |
 | `leaf` | 4 | kit 64 | `leaf` (Phosphor leaf) | Screens 2, PlanFlow 1, Sheet 1 |
+| `user` | 3 | other | `user` (Phosphor user) | ConversationItem 2, Avatar 1 |
 | `request` | 3 | v1 24 | `bell` (Phosphor bell) | BottomNav 1, EmptyState 1, StatCard 1 |
 | `notes` | 3 | v1 24 | `file` (Phosphor file) | BottomNav 1, EmptyState 1, Screens 1 |
-| `users` | 3 | v1 24 | `users` (Phosphor users) | Listbox 1, Menu 1, Tooltip 1 |
+| `settings` | 3 | kit 64 | `settings` (Phosphor gear) | Menu 1, PermissionRequest 1, TopBar 1 |
 | `heart` | 3 | v1 24 | `heart` (Phosphor heart) | Screens 2, PlanFlow 1 |
+| `sidebar` | 3 | other | `sidebar` (Phosphor sidebar-simple) | Sidebar 3 |
 | `play` | 2 | kit 64 | `play` (Pippa) | MediaCard 1, Screens 1 |
 | `image` | 2 | v1 24 | `image` (Phosphor image) | Popover 1, SegmentedControl 1 |
-| `chevron-left` | 2 | v1 24 | `chevron-left` (Phosphor caret-left) | Sidebar 2 |
 | `mic-off` | 2 | kit 64 | `mic-off` (Pippa) | Slider 2 |
 | `overview` | 1 | v1 24 | `home` (Phosphor house) | BottomNav 1 |
 | `stop` | 1 | kit 64 | `stop` (Pippa) | IconButton 1 |
@@ -109,7 +113,7 @@ The reskin draws every icon through `PippaDS.Icon` from its `ds/` copy, so most 
 
 Drawn by DS components (change with the `ds/` refresh, no app edits): TopBar back `arrow-left` (7 screens), Composer `voice` (stays Pippa `mic`) and `send`, menu trigger `more`, menu `chevron-down`, SearchField `search` and clear `x`, Select `chevron-down`, field error `alert`, selected filter chip `check`, Modal and Sheet close `x`, toasts `check`/`info` with dismiss `x`, warning Banner `alert`, Switch knob `spark` (unchanged).
 
-Previously dropped for lack of an icon (README Decisions), now in the registry: `eye`, `download`, `copy`, `share`, `user-plus`, `camera`, `key`, `sign-out` (log-out). Still missing, and available in Phosphor if needed: emoji (`smiley`), apps (`squares-four`), block (`prohibit`), report (`flag`), timer (`timer`), megaphone (`megaphone`). Add them to `data/icons.json` before using them.
+Previously dropped for lack of an icon (README Decisions), now in the registry: `eye`, `download`, `copy`, `share`, `user-plus`, `camera`, `key`, `sign-out` (log-out). Still missing, and available in Phosphor if needed: apps (`squares-four`), block (`prohibit`), report (`flag`), timer (`timer`), megaphone (`megaphone`). Add them to `data/icons.json` before using them.
 
 Also check: README.md:127 and :131 describe the old collapse toggle (footer, mirrored chevron); `app.css:39` sizes the wordmark with `size-icon-lg` (use a logo or space token instead).
 

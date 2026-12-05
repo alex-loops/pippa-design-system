@@ -13,6 +13,7 @@ Pill search input with a leading search icon and a clear button.
 | `placeholder` | Text |  |
 | `size` | Variant | sm · md |
 | `state` | Variant | default · focus · filled |
+| `helperText` | Text | Optional, off by default. Only when the scope isn't clear from the placeholder |
 
 ## States
 

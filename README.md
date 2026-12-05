@@ -5,7 +5,7 @@ The Pippa Design System v2 as plain HTML and CSS, one file per component, no bui
 ## What's in the folder
 
 ```
-index.html                 catalogue of all 46 components and the DotMatrix type treatment
+index.html                 catalogue of all 48 components and the DotMatrix type treatment
 css/
   pippa.css                links everything below, in the right order (use this one file to start)
   tokens.css               colours (light + dark), spacing, radius, size, shadow, blur, type classes, Hanken Grotesk @font-face
@@ -71,6 +71,6 @@ HANDOFF.md                 what's left to build, written for Claude Code
 
 ## Status
 
-- **Styles and markup:** complete for all 46 components and DotMatrix. Each demo page matches the React version pixel for pixel.
+- **Styles and markup:** complete for all 48 components and DotMatrix. Each demo page matches the React version pixel for pixel.
 - **Behaviour:** static. The demo pages show every state, but clicking does not change anything yet: menus don't open, tabs don't switch, dialogs don't close. Native controls (text inputs, selects, checkboxes, radios, sliders) work as normal browser controls. `HANDOFF.md` lists the JavaScript still to write, per component.
 - **Open brand decisions** carried from the design system: display type weights (300 in tokens vs 400/500/700 in the brand guidelines), logo clear space and minimum size, the app-icon treatment, the voice icon family.

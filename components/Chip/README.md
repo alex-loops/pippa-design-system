@@ -19,7 +19,7 @@ Compact pill for filtering, quick suggestions or removable entries.
 
 ## States
 
-Filter selected = lilac fill, check mark, medium weight, `aria-pressed=true`. Suggestion chips perform an action and are never selected.
+Filter selected = lilac fill, check mark, medium weight, `aria-pressed=true`. Unselected: ink hairline; hover sunken; focus ring; disabled subtle border and disabled text. Selected: hover keeps the lilac and gains a `color-selection-fg` edge; disabled loses the lilac. Filters never use the ink fill of primary actions. Suggestion chips perform an action and are never selected.
 
 ## Responsive
 

@@ -304,6 +304,14 @@
       "use": "Attach a file to a message."
     },
     {
+      "name": "emoji",
+      "set": "phosphor",
+      "glyph": "smiley",
+      "group": "actions",
+      "action": "Emoji",
+      "use": "Open the emoji picker in a composer."
+    },
+    {
       "name": "settings",
       "set": "phosphor",
       "glyph": "gear",

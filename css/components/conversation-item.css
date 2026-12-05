@@ -1,0 +1,22 @@
+/* Pippa Design System v2 · conversation item. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
+/* One row for every conversation list: Pippa chats (title · "6 messages") and Messages (avatar · name · badge · preview).
+   [Avatar] → title line (title · [badge] · time) → secondary line (preview or count · [unread dot]). */
+.pp-convolist{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.pp-convo{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--size-control-lg);padding:var(--space-2) var(--space-3);border:0;border-radius:var(--radius-md);background:none;color:var(--color-text-primary);font-family:var(--font-text);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .12s cubic-bezier(.2,0,0,1)}
+.pp-convo:hover,.pp-convo.is-hover{background:var(--color-state-hover)}
+.pp-convo:focus-visible,.pp-convo.is-focus{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:-2px}
+/* current (the open conversation): a quiet sunken fill, never the ink fill */
+.pp-convo[aria-current="page"],.pp-convo[aria-current="true"]{background:var(--color-surface-sunken)}
+.pp-convo__main{flex:1;min-width:0;display:grid}
+.pp-convo__top{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.pp-convo__title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:500}
+.pp-convo__top .pp-badge{flex:none}
+.pp-convo__time{flex:none;margin-left:auto;font-size:12px;line-height:16px;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
+.pp-convo__bottom{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.pp-convo__text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:18px;color:var(--color-text-secondary)}
+/* unread: semibold title, primary time and a dot; never colour alone */
+.pp-convo__dot{flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-text-primary)}
+.pp-convo.is-unread .pp-convo__title{font-weight:600}
+.pp-convo.is-unread .pp-convo__time{color:var(--color-text-primary)}
+.pp-convo[aria-disabled="true"]{color:var(--color-text-disabled);cursor:not-allowed;background:none}
+.pp-convo[aria-disabled="true"] .pp-convo__text,.pp-convo[aria-disabled="true"] .pp-convo__time{color:var(--color-text-disabled)}

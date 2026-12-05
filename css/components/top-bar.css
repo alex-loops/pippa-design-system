@@ -24,7 +24,6 @@
 .pp-navlink:focus-visible{outline:var(--stroke-focus) solid var(--color-focus-ring);outline-offset:2px}
 .pp-topbar__search{width:240px;flex:none}
 .pp-topbar__menu{display:none}
-.pp-avatar{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--color-surface-accent);color:var(--color-text-primary);font-size:13px;font-weight:500;flex:none;border:0}
 @container (max-width: 760px){
   .pp-topbar--desktop .pp-topbar__nav,.pp-topbar--desktop .pp-topbar__search{display:none}
   .pp-topbar--desktop .pp-topbar__menu{display:inline-flex}

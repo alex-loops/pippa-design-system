@@ -668,9 +668,9 @@
       "export": "Composer",
       "kind": "component",
       "origin": "PDF",
-      "summary": "Text input for talking to Pip, with a voice switch and suggestion chips.",
+      "summary": "Text input for talking to Pip, in one compact row: attach, emoji, text, voice and send; suggestion chips fill it. Used in Pippa conversations and Messages.",
       "source": "PDF: 'What's on your mind?' composer with mic and send, and Reflect / Plan / Explore chips.",
-      "anatomy": "Sunken rounded box → auto-growing textarea → hint · voice IconButton · send IconButton → suggestion chips.",
+      "anatomy": "Sunken rounded box, one row: [attach · emoji] → auto-growing textarea → [voice] · send → suggestion chips.",
       "properties": [
         {
           "name": "placeholder",
@@ -691,10 +691,15 @@
           "name": "hint",
           "figmaType": "Text",
           "values": ""
+        },
+        {
+          "name": "lead / voice / layout / sending",
+          "figmaType": "Slot / Boolean / Variant / Boolean",
+          "values": "attach, emoji · on/off · compact, stacked · send loading"
         }
       ],
-      "states": "Focus raises the box with the focus ring. Send is disabled until there's text. Enter sends, Shift + Enter adds a line.",
-      "responsive": "Full width; grows to 200px then scrolls.",
+      "states": "Focus raises the box with the focus ring. Send: enabled, hover, focus, disabled until there's text, loading. Enter sends, Shift + Enter adds a line.",
+      "responsive": "One row, about 58px; grows to 8 lines then scrolls. Up to 720px wide, centred; full width on phones.",
       "accessibility": [
         "Visually hidden label; keyboard hint linked with `aria-describedby`.",
         "Chips fill the box rather than sending, so people stay in control."
@@ -836,9 +841,9 @@
       "copy": {
         "guideline": "pippa-voice-and-tone.md",
         "sections": "§13",
-        "rule": "Icons never carry meaning alone; an accessible name or visible label always does. Brand icons name Pippa concepts (voice, plan, discover), so their labels use the same words."
+        "rule": "Icons never carry meaning alone; an accessible name or visible label always does. Concepts name Pippa ideas (voice, plan, discover), so their labels use the same words."
       },
-      "figma": "Two component sets. `Icon/Utility` (property `Name`) is the stable set. `Icon/Brand` (property `Name`) holds one variant per brand concept; today each variant contains a nested `Icon/Utility` instance, so replacing a brand icon means editing one variant and every component updates. Components that show a brand concept (voice button, suggestion chips, bottom nav destinations) use `Icon/Brand` instances; everything else uses `Icon/Utility`.",
+      "figma": "Today: Icon/Utility and Icon/Brand. Proposed: Icon/Pippa (the six Pippa Brand Icons) and Icon/Standard (Phosphor regular), with Icon/Concept variants nesting one instance from either set.",
       "documentation": "components/docs/Icon.md",
       "preview": "components/previews/Icon.html",
       "screenshot": "visual-reference/screenshots/Icon.png"
@@ -1923,6 +1928,11 @@
           "name": "state",
           "figmaType": "Variant",
           "values": "default · focus · filled"
+        },
+        {
+          "name": "helperText",
+          "figmaType": "Text",
+          "values": "Optional, off by default"
         }
       ],
       "states": "Rests on a sunken fill with no border. Focus raises to `color-surface-raised` with the focus border. Clear appears once there is text.",
@@ -2180,7 +2190,7 @@
       "origin": "Added",
       "summary": "Desktop navigation with grouped destinations, counts and a collapsible rail.",
       "source": "Added. The PDF shows only mobile and floating navigation; the sidebar carries the same ink current pill to desktop.",
-      "anatomy": "Header (wordmark · collapse) → sections (title · items: icon · label · count) → footer (settings, account).",
+      "anatomy": "Header (wordmark image · collapse toggle) → sections (title · items: icon · label · count) → footer (account: Avatar · name).",
       "properties": [
         {
           "name": "sections",
@@ -2203,7 +2213,7 @@
           "values": ""
         }
       ],
-      "states": "Current = ink fill (`color-current-bg` / `color-current-fg`) plus medium weight, exposed as `aria-current` or `aria-selected`. Collapsed: labels hidden, item names in tooltips and accessible labels.",
+      "states": "Default secondary; hover sunken; focus ring; current raised pill with bold icon; disabled (aria-disabled). Collapse toggle: the sidebar icon, aria-expanded.",
       "responsive": "≥ `bp-lg` expanded (264px); between `bp-md` and `bp-lg` collapsed rail; below `bp-md` replaced by BottomNav plus a menu. Always solid: it's a core content surface.",
       "accessibility": [
         "`<nav>` with group labels per section.",
@@ -2228,6 +2238,7 @@
         ]
       },
       "dependsOn": [
+        "Avatar",
         "Icon",
         "IconButton"
       ],
@@ -3269,6 +3280,146 @@
       "documentation": "components/docs/VoiceSheet.md",
       "preview": "components/previews/VoiceSheet.html",
       "screenshot": "visual-reference/screenshots/VoiceSheet.png"
+    },
+    {
+      "name": "Avatar",
+      "group": "Foundations",
+      "export": "Avatar",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "A person or Pippa in a circle: uploaded photo, initials or a generic fallback; Pippa is the Pipon mark.",
+      "source": "Added (Nov 2026). Promoted from the TopBar account button (.pp-avatar), which keeps its look.",
+      "anatomy": "Circle → initials (or fallback icon, or Pipon mark) → [photo on top].",
+      "properties": [
+        {
+          "name": "src",
+          "figmaType": "Image",
+          "values": "Uploaded photo; covers the initials"
+        },
+        {
+          "name": "initials",
+          "figmaType": "Text",
+          "values": "1–2 letters"
+        },
+        {
+          "name": "size",
+          "figmaType": "Variant",
+          "values": "xs 24 · sm 32 · md 36 · lg 44 · xl 96"
+        },
+        {
+          "name": "kind",
+          "figmaType": "Variant",
+          "values": "person · fallback · brand"
+        }
+      ],
+      "states": "A photo that fails to load is hidden (js/avatar.js) and the initials show. No photo and no name: the user icon on a sunken fill. Pippa: the Pipon files, swapped by theme.",
+      "responsive": "Fixed sizes from size and space tokens; xs takes an icon's place in navigation.",
+      "accessibility": [
+        "Decorative next to a visible name (aria-hidden, alt=\"\").",
+        "Alone: role=img with the person's name as aria-label."
+      ],
+      "tokens": {
+        "shape": [
+          "size-icon-lg",
+          "size-icon-xl",
+          "size-control-sm",
+          "size-control-md",
+          "space-24"
+        ],
+        "fill": [
+          "color-surface-accent",
+          "color-surface-sunken"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary"
+        ]
+      },
+      "dependsOn": [
+        "Icon"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Initials from the person's name; never a placeholder letter for Pippa."
+      },
+      "figma": "Component `Avatar`: Kind × Size × Photo boolean.",
+      "documentation": "components/Avatar/README.md",
+      "preview": "components/Avatar/index.html",
+      "screenshot": ""
+    },
+    {
+      "name": "ConversationItem",
+      "group": "Pippa",
+      "export": "ConversationItem",
+      "kind": "component",
+      "origin": "Added",
+      "summary": "One row in a conversation list, for Pippa chats and Messages: title, time, preview or count, optional avatar and badge.",
+      "source": "Added (Nov 2026), from the conversation lists in the Pippa app.",
+      "anatomy": "[Avatar] → title line (title · [badge] · time) → secondary line (preview or count · [unread dot]).",
+      "properties": [
+        {
+          "name": "avatar",
+          "figmaType": "Instance swap",
+          "values": "Avatar lg, optional"
+        },
+        {
+          "name": "title / time / text",
+          "figmaType": "Text",
+          "values": ""
+        },
+        {
+          "name": "badge",
+          "figmaType": "Instance swap",
+          "values": "Badge neutral sm, optional"
+        },
+        {
+          "name": "current",
+          "figmaType": "Boolean",
+          "values": "aria-current=page"
+        },
+        {
+          "name": "unread",
+          "figmaType": "Boolean",
+          "values": "is-unread"
+        }
+      ],
+      "states": "Hover tint, focus ring, current sunken fill (never ink), unread semibold title with dot, disabled.",
+      "responsive": "Fills its list: a 320–380px column on desktop, the full screen on phones.",
+      "accessibility": [
+        "One link per row; avatar decorative.",
+        "Current row aria-current=page.",
+        "Unread also in the accessible name, not only the dot."
+      ],
+      "tokens": {
+        "row": [
+          "size-control-lg",
+          "space-2",
+          "space-3",
+          "radius-md",
+          "color-state-hover",
+          "color-surface-sunken",
+          "color-focus-ring"
+        ],
+        "text": [
+          "color-text-primary",
+          "color-text-secondary",
+          "color-text-tertiary"
+        ]
+      },
+      "dependsOn": [
+        "Avatar",
+        "Badge"
+      ],
+      "copy": {
+        "guideline": "pippa-voice-and-tone.md",
+        "sections": "",
+        "rule": "Preview starts with 'You:' for your own last message; times are short ('Friday', '3 Oct')."
+      },
+      "figma": "Component `ConversationItem`: Avatar × Badge × State.",
+      "documentation": "components/ConversationItem/README.md",
+      "preview": "components/ConversationItem/index.html",
+      "screenshot": ""
     }
   ],
   "subExports": {

@@ -1,8 +1,18 @@
 /* Pippa Design System v2 · composer. Values come from tokens.css custom properties only (no raw hex, no palette-* in components). */
-.pp-composer{display:grid;gap:var(--space-3)}
-.pp-composer__box{display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);border-radius:var(--radius-xl);background:var(--color-surface-sunken);border:var(--stroke-hairline) solid transparent;transition:border-color .12s,box-shadow .12s,background-color .12s}
+/* One composer for Pippa conversations and Messages. Default: a single compact row (about 58px):
+   [lead: attach, emoji] · auto-growing textarea · [bar: voice, send]. It grows with the text to 8 lines, then scrolls.
+   720px wide at most, centred in its column; full width below that. */
+.pp-composer{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);width:100%;max-width:720px;margin-inline:auto}
+.pp-composer__box{position:relative;display:flex;align-items:flex-end;gap:var(--space-1);padding:var(--space-2);border-radius:var(--radius-lg);background:var(--color-surface-sunken);border:var(--stroke-hairline) solid transparent;transition:border-color .12s,box-shadow .12s,background-color .12s}
 .pp-composer__box:focus-within{background:var(--color-surface-raised);border-color:var(--color-focus-ring);box-shadow:0 0 0 4px var(--color-feedback-success-bg)}
-.pp-composer textarea{border:0;outline:0;background:none;resize:none;font:inherit;font-size:16px;line-height:24px;color:var(--color-text-primary);min-height:48px;max-height:200px;padding:4px 0 0}
+.pp-composer textarea{flex:1;min-width:0;border:0;outline:0;background:none;resize:none;font:inherit;font-size:16px;line-height:24px;color:var(--color-text-primary);min-height:var(--space-10);max-height:calc(var(--space-8) * 6);padding:var(--space-2);overflow-y:auto}
 .pp-composer textarea::placeholder{color:var(--color-text-tertiary)}
-.pp-composer__bar{display:flex;align-items:center;gap:var(--space-2)}
-.pp-composer__hint{flex:1;font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
+/* action groups are one text line tall, so their buttons stay on the bottom line as the text grows */
+.pp-composer__lead,.pp-composer__bar{display:flex;align-items:center;gap:var(--space-1);flex:none;min-height:var(--space-10)}
+/* the keyboard hint stays linked to the textarea (aria-describedby) but is not shown in the compact row */
+.pp-composer__hint{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* stacked: the earlier two-row layout (textarea, then hint · voice · send), for long-form writing */
+.pp-composer--stacked .pp-composer__box{display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);border-radius:var(--radius-xl)}
+.pp-composer--stacked textarea{min-height:48px;padding:var(--space-1) 0 0}
+.pp-composer--stacked .pp-composer__hint{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;flex:1;font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
