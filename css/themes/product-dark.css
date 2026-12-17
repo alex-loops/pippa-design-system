@@ -1,0 +1,96 @@
+/* Pippa Design System: dark theme for product screens (proposal).
+   The existing [data-theme="dark"] (tokens.css) is the flat look for widget boards. This file is the dark look for
+   product screens (chat, lists, settings, apps), as shipped in the app reskin. It is scoped to
+   [data-theme="dark"][data-surface="product"], so loading it never changes widget boards.
+   Not loaded by css/pippa.css yet: add it to pippa.css when you want it in the DS.
+   1. Depth by lightness: nav darkest, list, then the conversation lightest.
+   2. Quieter neutrals: less olive chroma, softer off-white text, hairlines instead of fills.
+   3. One accent (sage), spent on what is yours or needs action. The primary button is the inverse of light. */
+
+[data-theme="dark"][data-surface="product"] {
+  /* Softer primary text: titles, wordmark and icons step down from #E8E6E0 so the brightest things on screen are not the chrome */
+  --color-text-primary: #D6D4CC;
+  --palette-neutral-25: #F2F1EC;
+  --palette-neutral-50: #E8E6E0;
+  --palette-neutral-100: #D3D1C9;
+  --palette-neutral-200: #B2B0A8;
+  --palette-neutral-300: #97958D;
+  --palette-neutral-400: #7C7A73;
+  --palette-neutral-500: #5F5E58;
+  --palette-neutral-600: #454641;
+  --palette-neutral-700: #363733;
+  --palette-neutral-800: #2B2C28;
+  --palette-neutral-900: #1E1F1C;
+  --palette-neutral-950: #151613;
+  --color-bg-canvas: #1A1B18;
+  --color-border-subtle: rgba(255,255,255,.07);
+  --color-border-default: rgba(255,255,255,.13);
+}
+/* Fields: a quiet strong-border instead of the full-contrast cream outline; sage on focus */
+/* Fields sit a faint step above whatever they are on (translucent white), never darker: a recessed #1C1D1A read as a black hole on cards */
+[data-theme="dark"][data-surface="product"] .pp-control { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+[data-theme="dark"][data-surface="product"] .pp-control:hover { border-color: rgba(255,255,255,.30); background: rgba(255,255,255,.07); }
+[data-theme="dark"][data-surface="product"] .pp-control:focus-within { border-color: var(--palette-green-300); background: rgba(255,255,255,.06); box-shadow: 0 0 0 3px rgba(179,194,159,.25); }
+/* Unread count: one step softer than the primary (neutral 200, dark ink 8:1), so the list is not full of white dots and Send stays the brightest thing */
+[data-theme="dark"][data-surface="product"] .pp-badge--count { background: var(--palette-neutral-200); color: #1B1D18; }
+/* Chips and empty-state discs: lighter than the card they sit on, not black holes */
+[data-theme="dark"][data-surface="product"] .pp-badge--neutral { background: #3A3B36; border-color: transparent; color: var(--palette-neutral-100); }
+[data-theme="dark"][data-surface="product"] .pp-empty__art { background: #3A3B36; color: var(--palette-neutral-100); }
+/* Dropdowns: the popover is a step above the card; the selected option is the same tonal row as light (fill, check, weight 500), just deep enough to see on dark; hover sits between. */
+[data-theme="dark"][data-surface="product"] .pp-popover { background: #30312C; border-color: rgba(255,255,255,.12); }
+[data-theme="dark"][data-surface="product"] .pp-popover[role="listbox"] .pp-mitem.is-active, [data-theme="dark"][data-surface="product"] .pp-popover[role="listbox"] .pp-mitem:hover { background: #3A3B36; }
+[data-theme="dark"][data-surface="product"] .pp-popover[role="listbox"] .pp-mitem[aria-selected="true"], [data-theme="dark"][data-surface="product"] .pp-popover[role="listbox"] .pp-mitem[aria-selected="true"].is-active, [data-theme="dark"][data-surface="product"] .pp-popover[role="listbox"] .pp-mitem[aria-selected="true"]:hover { background: #4A4B45; color: var(--palette-neutral-25); font-weight: 500; box-shadow: none; }
+[data-theme="dark"][data-surface="product"] .pp-popover[role="menu"] .pp-mitem:not(.pp-mitem--danger):not([aria-disabled="true"]).is-active, [data-theme="dark"][data-surface="product"] .pp-popover[role="menu"] .pp-mitem:not(.pp-mitem--danger):not([aria-disabled="true"]):hover { background: #3A3B36; }
+/* Phone bottom nav: the current item is a tonal pill, not an off-white one (off-white is reserved for the primary action) */
+[data-theme="dark"][data-surface="product"] .pp-bnitem[aria-current] { background: rgba(255,255,255,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); color: var(--color-text-primary); }
+/* Notifications. One idea: feedback is a quiet tinted surface with its tone in the icon and a hairline, never a saturated slab.
+   Banners (blocked notifications, errors, info): the tone mixed at ~11% into the card, a 28% hairline, tone on the icon only. */
+[data-theme="dark"][data-surface="product"] .pp-banner { border-color: transparent; }
+[data-theme="dark"][data-surface="product"] .pp-banner--warning { background: color-mix(in oklch, var(--color-feedback-warning-fg) 11%, #2B2C28); border-color: color-mix(in oklch, var(--color-feedback-warning-fg) 26%, transparent); }
+[data-theme="dark"][data-surface="product"] .pp-banner--error { background: color-mix(in oklch, var(--color-feedback-error-fg) 11%, #2B2C28); border-color: color-mix(in oklch, var(--color-feedback-error-fg) 26%, transparent); }
+[data-theme="dark"][data-surface="product"] .pp-banner--info { background: color-mix(in oklch, var(--color-feedback-info-fg) 9%, #2B2C28); border-color: color-mix(in oklch, var(--color-feedback-info-fg) 22%, transparent); }
+[data-theme="dark"][data-surface="product"] .pp-banner--success { background: color-mix(in oklch, var(--palette-green-300) 11%, #2B2C28); border-color: color-mix(in oklch, var(--palette-green-300) 26%, transparent); }
+[data-theme="dark"][data-surface="product"] .pp-banner--success .pp-banner__icon { color: var(--palette-green-300); }
+/* Toasts float over the header, so they need to be lighter than it: a raised surface, a hairline and a real shadow. Success = the deep sage of "yours". */
+[data-theme="dark"][data-surface="product"] .pp-toast { background: #34352F; color: var(--color-text-primary); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3); }
+[data-theme="dark"][data-surface="product"] .pp-toast--success .pp-toast__ic, [data-theme="dark"][data-surface="product"] .pp-toast:not(.pp-toast--error):not(.pp-toast--warning):not(.pp-toast--info) .pp-toast__ic { background: #3B5238; color: #E3EAD9; }
+[data-theme="dark"][data-surface="product"] .pp-toast__action { color: var(--color-text-primary); }
+[data-theme="dark"][data-surface="product"] .pp-toast__action:hover, [data-theme="dark"][data-surface="product"] .pp-toast__close:hover { background: rgba(255,255,255,.10); }
+/* Switches: the off track needs to read as a control on a card (non-text contrast), not melt into it */
+[data-theme="dark"][data-surface="product"] .pp-switch[aria-checked="false"]:not(:disabled) .pp-switch__track { background: #4A4B45; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+/* Floating bottom nav, liquid glass as in light: a frosted pane that really blurs and saturates what scrolls under it, with a soft sheen,
+   a lit top edge and a floating shadow. Light mode frosts with white; dark frosts with a lifted neutral, enough body that icons stay legible. */
+[data-theme="dark"][data-surface="product"] .pp-bottomnav--glass .pp-bottomnav__bar { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)), rgba(52,53,48,.50); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); border-color: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05), 0 12px 32px rgba(0,0,0,.35); }
+[data-theme="dark"][data-surface="product"] .pp-bnitem:not([aria-current]) { color: var(--palette-neutral-200); }
+[data-theme="dark"][data-surface="product"] .pp-bnitem:not([aria-current]):hover { background: rgba(255,255,255,.07); color: var(--color-text-primary); }
+/* The active tab keeps the light-mode "current" ink on its icon (dark on the new dark pill = invisible Pippa symbol): icon and label share one light colour */
+[data-theme="dark"][data-surface="product"] .pp-bnitem[aria-current] .pp-icon, [data-theme="dark"][data-surface="product"] .pp-bnitem[aria-current] svg, [data-theme="dark"][data-surface="product"] .pp-bnitem[aria-current] .pp-bnitem__ind { color: var(--color-text-primary); }
+/* Radio-style segmented controls (Memory debug ledger) used the bright sage thumb: same quiet tonal lift as the rest */
+[data-theme="dark"][data-surface="product"] .pp-seg[role="radiogroup"] .pp-seg__thumb { background: #4A4B45; }
+[data-theme="dark"][data-surface="product"] .pp-seg[role="radiogroup"] .pp-seg__opt[aria-checked="true"] { color: var(--color-text-primary); }
+/* The big default profile picture is a pale illustration: dim it a touch so it does not out-shine the page (standard for images in dark UI) */
+[data-theme="dark"][data-surface="product"] .pp-avatar--xl .pp-avatar__img { filter: brightness(.84) saturate(.92); }
+[data-theme="dark"][data-surface="product"] .pp-control--search input::placeholder { color: var(--palette-neutral-200); opacity: 1; }
+[data-theme="dark"][data-surface="product"] .pp-control--search .pp-icon, [data-theme="dark"][data-surface="product"] .pp-control--search svg { color: var(--palette-neutral-200); }
+[data-theme="dark"][data-surface="product"] .pp-control:focus-within, [data-theme="dark"][data-surface="product"] .pp-control.is-focus { border-color: var(--color-border-strong); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+/* the destructive button in dark: a calm solid red with white text, not a maroon block with salmon text */
+[data-theme="dark"][data-surface="product"] .pp-btn--danger { background: oklch(0.56 0.15 27); color: #fff; }
+[data-theme="dark"][data-surface="product"] .pp-btn--danger:hover { background: oklch(0.6 0.15 27); box-shadow: none; }
+[data-theme="dark"][data-surface="product"] .pp-btn--danger:active { background: oklch(0.52 0.15 27); box-shadow: none; }
+/* primary buttons in sheets, dialogs and modals: same pale neutral as on pages */
+[data-theme="dark"][data-surface="product"] .pp-sheet .pp-btn--primary:not(:disabled),
+[data-theme="dark"][data-surface="product"] .pp-modal .pp-btn--primary:not(:disabled) { background: var(--palette-neutral-50); border-color: transparent; color: #1B1D18; -webkit-text-fill-color: #1B1D18; }
+[data-theme="dark"][data-surface="product"] .pp-sheet .pp-btn--primary:not(:disabled) > *,
+[data-theme="dark"][data-surface="product"] .pp-modal .pp-btn--primary:not(:disabled) > * { color: #1B1D18; -webkit-text-fill-color: #1B1D18; }
+[data-theme="dark"][data-surface="product"] .pp-sheet .pp-btn--primary:hover:not(:disabled),
+[data-theme="dark"][data-surface="product"] .pp-modal .pp-btn--primary:hover:not(:disabled) { background: var(--palette-neutral-25); }
+[data-theme="dark"][data-surface="product"] .pp-sheet .pp-btn--primary:active:not(:disabled),
+[data-theme="dark"][data-surface="product"] .pp-modal .pp-btn--primary:active:not(:disabled) { background: var(--palette-neutral-100); }
+/* toasts, dark: lifted clearly off the page, a green-tinted panel with pale text */
+[data-theme="dark"][data-surface="product"] .pp-toaster:not(.pp-toaster--inline) .pp-toast { background: oklch(0.4 0.05 150); border-color: rgba(255, 255, 255, .18); color: #F1F3EA; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+[data-theme="dark"][data-surface="product"] .pp-toaster:not(.pp-toaster--inline) .pp-toast .pp-toast__ic { background: oklch(0.72 0.13 150); color: #10200F; }
+[data-theme="dark"][data-surface="product"] .pp-toaster:not(.pp-toaster--inline) .pp-toast { background: rgba(44, 44, 46, .78); border: 0.5px solid rgba(255, 255, 255, .12); color: var(--color-text-primary); box-shadow: 0 8px 28px rgba(0, 0, 0, .5); }
+[data-theme="dark"][data-surface="product"] .pp-toaster:not(.pp-toaster--inline) .pp-toast .pp-toast__ic { background: transparent; color: var(--color-text-primary); }
+[data-theme="dark"][data-surface="product"] .pp-toaster .pp-toast:not(.pp-toast--error):not(.pp-toast--warning):not(.pp-toast--info) .pp-toast__ic { background: transparent; color: var(--color-text-primary); }
+[data-theme="dark"][data-surface="product"] .pp-toaster:not(.pp-toaster--inline) .pp-toast { background: rgba(52, 53, 48, .86); border: 0.5px solid rgba(255, 255, 255, .14); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 12px 32px rgba(0, 0, 0, .5); }
+[data-theme="dark"][data-surface="product"] .pp-toaster .pp-toast:not(.pp-toast--error):not(.pp-toast--warning):not(.pp-toast--info) .pp-toast__ic { background: rgba(255, 255, 255, .1); color: var(--color-text-primary); }
